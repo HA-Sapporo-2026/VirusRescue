@@ -6,7 +6,7 @@ namespace VirusRescue
 {
     public class RescueeManager : SingletonMonoBehaviour<RescueeManager>
     {
-        [SerializeField] Rescuee[] rescuees;
+        /*[SerializeField]*/public Rescuee[] rescuees { get; private set; }
         [SerializeField] Rescuee[] variants;
         [SerializeField] Rescuee prefab;
 
@@ -17,8 +17,12 @@ namespace VirusRescue
         // 要救助者がマップに現れるまでのタイマー変数
         [SerializeField] float appearTimer;
         [SerializeField] float appearTime;
+
+
+
         // マップ上に出せる要救助者の最大数
-        [SerializeField] int maxRescueesCanAppear;
+        //public int MaxRescueesCanAppear { get; private set; }
+        [SerializeField] int maxRescueesCanAppear = 4;
         // 一度に出てくる要救助者の数
         [SerializeField] int rescueesAppearNum;
         // 要救助者が出てくる確率
@@ -131,6 +135,10 @@ namespace VirusRescue
             }
             Vector3 position = new Vector3(UnityEngine.Random.Range(appearRangeMinus[Range].x, appearRangePlus[Range].x), UnityEngine.Random.Range(appearRangeMinus[Range].y, appearRangePlus[Range].y), 0);
             rescuees[Num].gameObject.transform.position = position;
+        }
+        public int GetMaxCanAppear()
+        {
+            return maxRescueesCanAppear;
         }
     }
 }
