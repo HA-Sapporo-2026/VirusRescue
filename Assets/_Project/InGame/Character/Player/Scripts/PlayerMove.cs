@@ -16,7 +16,7 @@ namespace VirusRescue
         [SerializeField] InputAction moveAction;
 
         // 移動速度
-        [SerializeField] float moveSpeed = 5.0f;
+        [SerializeField] float baseSpeed = 5.0f;
 
         void Awake()
         {
@@ -41,7 +41,7 @@ namespace VirusRescue
             Vector2 moveInput = moveAction.ReadValue<Vector2>();
 
             // PlayerStatusの移動倍率をかける
-            moveSpeed = moveSpeed * playerStatus.MoveMultiplier;
+            var moveSpeed = baseSpeed * playerStatus.MoveMultiplier;
             rigidbody.linearVelocity = moveInput * moveSpeed;
         }
     }
