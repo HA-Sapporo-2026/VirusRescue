@@ -12,12 +12,6 @@ namespace VirusRescue
         // チャージ用の入力
         [SerializeField] InputActionReference chargeActionRef;
 
-        // チャージ時間
-        // PlayerStatusからもらってくる
-        //float maxChargeTime;
-        //float mediumChargeTime;
-        //float smallChargeTime;
-
         // チャージ用のタイマー
         public float ChargeTimer { get; private set; } = 0.0f;
 
@@ -72,24 +66,28 @@ namespace VirusRescue
                 if(chargeTime >= playerStatus.MaxChargeTime)
                 {
                     Debug.Log("maxCharge");
+                    swordAttack.StartSlash(4);
                 }
 
                 // MediumChargeTimeに到達していたら
                 else if(chargeTime >= playerStatus.MediumChargeTime)
                 {
                     Debug.Log("mediumCharge");
+                    swordAttack.StartSlash(3);
                 }
 
                 // SmallChargeTimeに到達していたら
                 else if (chargeTime >= playerStatus.SmallChargeTime)
                 {
                     Debug.Log("smallCharge");
+                    swordAttack.StartSlash(2);
                 }
 
                 // いずれも違うなら、
                 else
                 {
                     Debug.Log("minCharge");
+                    swordAttack.StartSlash(1);
                 }
             }
         }

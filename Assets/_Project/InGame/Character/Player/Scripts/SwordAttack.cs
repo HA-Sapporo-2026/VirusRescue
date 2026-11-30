@@ -1,3 +1,4 @@
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -10,7 +11,7 @@ namespace VirusRescue
     {
         VirusRescue.PlayerStatus playerStatus;
 
-        BoxCollider2D boxCollider;
+        [SerializeField]BoxCollider2D boxCollider;
 
         // 剣の方向の入力
         [SerializeField] InputActionReference mousePosRef;
@@ -21,6 +22,24 @@ namespace VirusRescue
         [SerializeField] int smallAttack = 20;
         [SerializeField] int mediumAttack = 30;
         [SerializeField] int maxAttack = 50;
+
+        float baseAttackPower = 0;
+
+        [SerializeField] float attackAngle = 180.0f;
+        [SerializeField] float attackTime = 0.5f;
+
+        [Header("コライダーの大きさ")]
+        [SerializeField] Vector2 normalSet = new Vector2(2.5f, 0.0f);
+        [SerializeField] Vector2 normalSize = new Vector2(1.5f, 0.5f);
+
+        [SerializeField] Vector2 smallSet = new Vector2(2.7f, 0.0f);
+        [SerializeField] Vector2 smallSize = new Vector2(2.7f, 0.8f);
+
+        [SerializeField] Vector2 mediumSet = new Vector2(3.0f, -0.1f);
+        [SerializeField] Vector2 mediumSize = new Vector2(3.3f, 0.9f);
+
+        [SerializeField] Vector2 maxSet = new Vector2(3.0f, -0.1f);
+        [SerializeField] Vector2 maxSize = new Vector2(4.5f, 1.0f);
 
         // 攻撃しているかどうか
         public bool IsAttack { get; private set; } = false;
@@ -56,24 +75,113 @@ namespace VirusRescue
         // Update is called once per frame
         void Update()
         {
+            SlashTarget();
+        }
+
+        void SlashTarget()
+        {
             if (IsAttack)
                 return;
 
             // normalizedとまとめてしまったのでうまくかなかったら分けよう
             Vector2 attackDirection = stickActionRef.action.ReadValue<Vector2>().normalized;
 
-            if(attackDirection != Vector2.zero)
+            if (attackDirection != Vector2.zero)
             {
-                float targetAngle = Mathf.Atan2(attackDirection.y, attackDirection.x) * Mathf.Rad2Deg;
-                transform.rotation = Quaternion.Euler(0, 0, targetAngle);
+                SwordRotation(attackDirection.x, attackDirection.y);
             }
             else
             {
                 Vector2 mouseScreenPos = mousePosRef.action.ReadValue<Vector2>();
+                Vector2 screenCenter = new Vector2(Screen.width / 2.0f, Screen.height / 2.0f);
+                Vector2 direction = (mouseScreenPos - screenCenter).normalized;
 
-
-
+                SwordRotation(direction.x, direction.y);
             }
+        }
+
+        // 剣の向き(角度)
+        void SwordRotation(float x, float y)
+        {
+            float targetAngle = Mathf.Atan2(y, x) * Mathf.Rad2Deg;
+            transform.rotation = Quaternion.Euler(0, 0, targetAngle);
+        }
+
+        /// <summary>
+        /// 攻撃開始前の準備
+        /// </summary>
+        /// <param name="number"></param>
+        public void StartSlash(int number)
+        {
+            if (IsAttack)
+                return;
+
+            // チャージ時間に応じて、colliderの大きさと場所を調整する
+            switch(number)
+            {
+                case 1:
+                    boxCollider.offset = normalSet;
+                    boxCollider.size = normalSize;
+                    baseAttackPower = normalAttack;
+                    break;
+
+                case 2:
+                    boxCollider.offset = smallSet;
+                    boxCollider.size = smallSize;
+                    baseAttackPower = smallAttack;
+                    break;
+
+                case 3:
+                    boxCollider.offset = mediumSet;
+                    boxCollider.size = mediumSize;
+                    baseAttackPower = mediumAttack;
+                    break;
+
+                case 4:
+                    boxCollider.offset = maxSet;
+                    boxCollider.size = maxSize;
+                    baseAttackPower = maxAttack;
+                    break;
+            }
+
+            StartCoroutine(SwingRoutine());
+        }
+
+        // 剣を振る関数
+        IEnumerator SwingRoutine()
+        {
+            // 攻撃中にする
+            // colliderを有効にする
+            IsAttack = true;
+            boxCollider.enabled = true;
+
+            // 角度を設定する
+            float baseAngle = transform.eulerAngles.z;
+
+            float startAngle = baseAngle + (attackAngle / 2.0f);
+            float lastAngle = baseAngle - (attackAngle / 2.0f);
+
+            // 剣を振るためのタイマーを設定する
+            float timer = 0.0f;
+
+            while(timer < attackTime)
+            {
+                timer += Time.deltaTime;
+
+                // 剣を振る(角度を変える)
+                float currentAngle = Mathf.Lerp(startAngle, lastAngle, (timer / attackTime));
+                transform.rotation = Quaternion.Euler(0, 0, currentAngle);
+
+                yield return null;
+            }
+
+            // 振り終わったらcolliderを無効にする
+            transform.rotation = Quaternion.Euler(0, 0, lastAngle);
+            boxCollider.enabled = false;
+
+            IsAttack = false;
+
+            gameObject.SetActive(false);
         }
     }
 }

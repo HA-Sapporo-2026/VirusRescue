@@ -41,7 +41,7 @@
                 {
                     "name": "",
                     "id": "b454722d-d6fe-4376-9941-dae903c2cffa",
-                    "path": "<Gamepad>/rightTrigger",
+                    "path": "<Gamepad>/leftTrigger",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -53,6 +53,17 @@
                     "name": "",
                     "id": "d5b151f5-f153-4b9c-bf17-209922500e8e",
                     "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Charge",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c7596f3e-33a8-4b77-b6f2-c2c116194e59",
+                    "path": "<Gamepad>/rightTrigger",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
