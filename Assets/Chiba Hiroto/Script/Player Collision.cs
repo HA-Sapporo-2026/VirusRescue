@@ -18,7 +18,7 @@ public class PlayerCollision : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        Human human = collision.gameObject.GetComponent<Human>();
+        //Human human = collision.gameObject.GetComponent<Human>();
         VirusRescue.Rescuee rescuee = collision.gameObject.GetComponent<VirusRescue.Rescuee>();
         if (collision.gameObject.tag == "Human")
         {

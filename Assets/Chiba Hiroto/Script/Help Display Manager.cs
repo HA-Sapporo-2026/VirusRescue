@@ -62,9 +62,9 @@ public class HelpDisplayManager : MonoBehaviour
             {
                 displays[i].gameObject.SetActive(true);
                 displays[i].targetHuman = RescueeManager.Instance.Rescuees[i].gameObject;
-                RescueeManager.Instance.Rescuees[i].OnTargeted();
+                RescueeManager.Instance.Targeted(i);
                 displays[i].isTarget = true;
-                return displays[i];
+                    return displays[i];
             }
             //else
             //{
@@ -79,6 +79,6 @@ public class HelpDisplayManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        GetDisplay();
+        //GetDisplay();
     }
 }
