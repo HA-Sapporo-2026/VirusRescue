@@ -22,6 +22,10 @@ namespace VirusRescue
         public float SmallChargeTime { get; private set; } = 0.6f;
         // 血清所持数
         public int Serums { get; private set; } = 1;
+        // ウイルスを受ける間隔(秒数)
+        public float VirusDamageTime { get; private set; } = 2.0f;
+        // 血清使用時の回復量
+        public int SerumRecovery { get; private set; } = 40;
         // 感染率
         public float Infection { get; private set; } = 0.0f;
         // レベル
@@ -133,13 +137,14 @@ namespace VirusRescue
         void IncreaseLevel()
         {
             Level = Mathf.Min(Level + 1, MaxLevel);
+            Debug.Log($"レベルが{Level}に上昇");
 
             OnLevelChanged();
         }
 
+        // レベルの上昇に伴うボーナス
         void OnLevelChanged()
         {
-
             switch (Level)
             {
                 case 5:
@@ -149,14 +154,17 @@ namespace VirusRescue
 
                 case 10:
                     // 血清所持数が4個に増加
+                    Serums = 4;
                     break;
 
                 case 15:
                     // 移動速度5%上昇
+                    MoveMultiplier = 1.05f;
                     break;
 
                 case 20:
                     // 攻撃力10%上昇
+                    AttackMultiplier = 1.2f;
                     break;
 
                 case 25:
@@ -166,16 +174,83 @@ namespace VirusRescue
 
                 case 30:
                     // 毎秒受けるウイルスが2秒から4秒に変わる
+                    VirusDamageTime = 4.0f;
                     break;
 
                 case 35:
                     // クリティカル率が2%上昇
+                    Critical += 2;
                     break;
 
                 case 40:
+                    // 血清の回復量が10上昇
+                    SerumRecovery += 10;
                     break;
 
-                // 該当しない場合
+                case 45:
+                    // クリティカル率が1%上昇
+                    Critical += 1;
+                    break;
+
+                case 50:
+                    // 移動速度が5%上昇
+                    MoveMultiplier = 1.1f;
+                    break;
+
+                case 55:
+                    // 血清の回復量が5上昇
+                    SerumRecovery += 5;
+                    break;
+
+                case 60:
+                    // 移動速度が5%上昇
+                    MoveMultiplier = 1.15f;
+                    break;
+
+                case 65:
+                    // チャージ時間の短縮
+                    MaxChargeTime = 2.0f;
+                    MediumChargeTime = 1.2f;
+                    break;
+
+                case 70:
+                    // 攻撃力10%上昇
+                    AttackMultiplier = 1.3f;
+                    break;
+
+                case 75:
+                    // 移動速度が5%上昇
+                    MoveMultiplier = 1.2f;
+                    break;
+
+                case 80:
+                    // 血清所持数が5個に増加
+                    Serums = 5;
+                    break;
+
+                case 85:
+                    // 攻撃力10%上昇
+                    AttackMultiplier = 1.4f;
+                    break;
+
+                case 90:
+                    // 攻撃力10%上昇
+                    AttackMultiplier = 1.5f;
+                    break;
+
+                case 95:
+                    // 攻撃力10%上昇
+                    AttackMultiplier = 1.6f;
+                    break;
+
+                case 99:
+                    // ウイルスによるダメージ無効
+                    // ？？？
+                    // クリティカル率が100%になる
+                    Critical = 100;
+                    break;
+
+                // 該当しない場合は何も無し
                 default:
                     break;
             }
