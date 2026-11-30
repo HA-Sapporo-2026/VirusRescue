@@ -7,10 +7,19 @@ public class Pause : MonoBehaviour
 
     public InputAction PauseButton;
 
-    public GameObject screen;
+    public GameObject[] pauseObj;
     public GameObject level;
     public bool Paused;
+
+    public string TitleSceneName;
+    public Select[] selects;
+    public static Pause Instance;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Awake()
+    {
+        Instance = this;
+    }
+
     void Start()
     {
         PauseButton.Enable();
@@ -23,7 +32,16 @@ public class Pause : MonoBehaviour
         {
             // ポーズされていたら
             // ポーズ画面を表示
-            screen.SetActive(true);
+            if (pauseObj != null)
+            {
+                for (int j = 0; j < pauseObj.Length; j++)
+                {
+                    if (pauseObj[j] != null)
+                        pauseObj[j].SetActive(true);
+                }
+            }
+            //screen.SetActive(true);
+            ChangeSelect(0);
             // レベルを左上に表示
             level.SetActive(true);
             // 時を止める
@@ -32,7 +50,15 @@ public class Pause : MonoBehaviour
         else
         {
             // ポーズされていなかったら
-            screen.SetActive(false);
+            if (pauseObj != null)
+            {
+                for (int j = 0; j < pauseObj.Length; j++)
+                {
+                    if (pauseObj[j] != null)
+                        pauseObj[j].SetActive(false);
+                }
+            }
+            //screen.SetActive(false);
             level.SetActive(false);
             Time.timeScale = 1.0f;
         }
@@ -54,5 +80,28 @@ public class Pause : MonoBehaviour
                 return;
             }}
         //}
+    }
+    public void ChangeSelect(int index)
+    {
+        if (selects == null)
+            return;
+
+        for (int i = 0; i < selects.Length; i++)
+        {
+            if (selects[i] != null)
+            {
+                selects[i].enabled = false;
+            }
+        }
+
+        if (index >= 0 && index < selects.Length)
+        {
+            if (selects[index] != null)
+            {
+                selects[index].gameObject.SetActive(true);
+                selects[index].enabled = true;
+                selects[index].ResetSelection();
+            }
+        }
     }
 }

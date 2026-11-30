@@ -86,7 +86,7 @@ public class Button : MonoBehaviour
     // リスタート確認 → YES
     public void PauseRestartYes()
     {
-        // 必要なリスタート処理
+        StartRequest();
     }
 
     // リスタート確認 → NO
@@ -206,6 +206,7 @@ public class Button : MonoBehaviour
     {
         if (startProcess != null)
         {
+            Debug.Log("Starting fade process.");
             startProcess.StartFade();
         }
     }
