@@ -10,6 +10,8 @@ namespace VirusRescue
         // 要救助者の種類
         public int variant;
 
+        public bool IsTargeted { get; private set; }
+
         // Update is called once per frame
         void Update()
         {
@@ -28,6 +30,22 @@ namespace VirusRescue
             {
                 callTimer -= Time.deltaTime;
             }
+        }
+        public void OnEnable()
+        {
+
+        }
+        public void OnDisable()
+        {
+            OffTargeted();
+        }
+        public void OnTargeted()
+        {
+            IsTargeted = true;
+        }
+        public void OffTargeted()
+        {
+            IsTargeted = false;
         }
     }
 }

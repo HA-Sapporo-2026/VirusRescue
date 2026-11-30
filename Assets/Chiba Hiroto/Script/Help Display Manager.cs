@@ -36,7 +36,7 @@ public class HelpDisplayManager : MonoBehaviour
         for (int i = 0; i < 1; i++)
         {
             // このループで生成するプレハブを取得する
-            DisplayPrefab = prefabs[i];
+            //DisplayPrefab = prefabs[i];
 
             for (int j = 0; j < displays.Length; j++)
             {
@@ -56,13 +56,13 @@ public class HelpDisplayManager : MonoBehaviour
     {
         for (int i = 0; i < displays.Length; i++)
         {
-            if (RescueeManager.Instance.rescuees[i] != null)
-            if (RescueeManager.Instance.rescuees[i].gameObject.activeInHierarchy/*enabled*/ 
-                    /*&&                !RescueeManager.Instance.rescuees[i].isTargeted*/)
+            if (RescueeManager.Instance.Rescuees[i] != null)
+            if (RescueeManager.Instance.Rescuees[i].gameObject.activeInHierarchy
+                    && !RescueeManager.Instance.Rescuees[i].IsTargeted)
             {
                 displays[i].gameObject.SetActive(true);
-                displays[i].targetHuman = RescueeManager.Instance.rescuees[i].gameObject;
-                //humanManager.human[i].isTargeted = true;
+                displays[i].targetHuman = RescueeManager.Instance.Rescuees[i].gameObject;
+                RescueeManager.Instance.Rescuees[i].OnTargeted();
                 displays[i].isTarget = true;
                 return displays[i];
             }
