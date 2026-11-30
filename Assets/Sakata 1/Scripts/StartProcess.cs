@@ -23,8 +23,11 @@ public class StartProcess : MonoBehaviour
     {
         if (fade != null)
         {
+            Debug.Log("Starting fade process.");
             fade.FadeIn(fadeTime);
+            Debug.Log("fade transition started.");
             Invoke(nameof(StartTransition), fadeTime);
+            Debug.Log("fade done.");
         }
     }
 

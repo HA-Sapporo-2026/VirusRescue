@@ -252,6 +252,7 @@ MonoBehaviour:
       m_Action: Select Move
       m_Flags: 8
     m_Flags: 0
+    m_Priority: 0
   decisionAction:
     m_Name: Decision
     m_Type: 0
@@ -277,6 +278,7 @@ MonoBehaviour:
       m_Action: Decision
       m_Flags: 0
     m_Flags: 0
+    m_Priority: 0
   selectIndex: 0
 --- !u!1 &131375615
 GameObject:
@@ -1188,6 +1190,7 @@ MonoBehaviour:
       m_Action: Select Move
       m_Flags: 8
     m_Flags: 0
+    m_Priority: 0
   decisionAction:
     m_Name: Decision
     m_Type: 0
@@ -1213,6 +1216,7 @@ MonoBehaviour:
       m_Action: Decision
       m_Flags: 0
     m_Flags: 0
+    m_Priority: 0
   selectIndex: 0
 --- !u!1 &1662985114
 GameObject:
@@ -1928,7 +1932,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6942148648751062214, guid: 24b68e6c4215a144884f58fd40a8ba92, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -540.08624
+      value: -390.0862
       objectReference: {fileID: 0}
     - target: {fileID: 6942148648751062214, guid: 24b68e6c4215a144884f58fd40a8ba92, type: 3}
       propertyPath: m_LocalPosition.z

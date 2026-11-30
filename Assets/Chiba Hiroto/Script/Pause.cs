@@ -10,7 +10,7 @@ public class Pause : MonoBehaviour
     public GameObject[] pauseObj;
     public GameObject level;
     public bool Paused;
-
+    public GameObject mainSelect;
     public string TitleSceneName;
     public Select[] selects;
     public static Pause Instance;
@@ -23,13 +23,14 @@ public class Pause : MonoBehaviour
     void Start()
     {
         PauseButton.Enable();
+        ChangeSelect(0);
     }
 
     // Update is called once per frame
     void Update()
     {
         if (Paused)
-        {
+        {   
             // ポーズされていたら
             // ポーズ画面を表示
             if (pauseObj != null)
@@ -41,7 +42,6 @@ public class Pause : MonoBehaviour
                 }
             }
             //screen.SetActive(true);
-            ChangeSelect(0);
             // レベルを左上に表示
             level.SetActive(true);
             // 時を止める

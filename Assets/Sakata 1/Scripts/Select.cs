@@ -7,7 +7,7 @@ public class Select : MonoBehaviour
     public UnityEngine.UI.Button[] buttons;
 
     // 選択中の矢印
-    public RectTransform arrow;
+    [SerializeField] RectTransform arrow;
 
     // 上下移動用Input
     public InputAction selectMoveAction;
@@ -16,7 +16,7 @@ public class Select : MonoBehaviour
     public InputAction decisionAction;
 
     // 現在選択しているButton番号
-    public int selectIndex = 0;
+    [SerializeField] int selectIndex = 0;
 
     // 決定入力の連続実行防止
     bool decisionLock = true;

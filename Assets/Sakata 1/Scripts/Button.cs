@@ -1,21 +1,22 @@
+using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class Button : MonoBehaviour
 {
     TitleManager titleManager;
-    PauseManager pauseManager;
+    Pause pauseManager;
     ResultManager resultManager;
 
-    public NoEndReqObj noEndReq;
+    [SerializeField] NoEndReqObj noEndReq;
     Fade fade;
-    public StartProcess startProcess;
+    [SerializeField] StartProcess startProcess;
 
 
     void Awake()
     {
         titleManager = FindAnyObjectByType<TitleManager>();
-        pauseManager = FindAnyObjectByType<PauseManager>();
+        pauseManager = FindAnyObjectByType<Pause>();
         resultManager = FindAnyObjectByType<ResultManager>();
     }
 
@@ -69,6 +70,10 @@ public class Button : MonoBehaviour
     // PauseScene
     // =========================
 
+    public void PauseContinue()
+    {
+        pauseManager.Paused = false;
+    }
     // リスタート確認画面を表示
     public void PauseRestartRequest()
     {
@@ -206,7 +211,6 @@ public class Button : MonoBehaviour
     {
         if (startProcess != null)
         {
-            Debug.Log("Starting fade process.");
             startProcess.StartFade();
         }
     }
