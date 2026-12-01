@@ -328,9 +328,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tent
   rescueeGauge: {fileID: 948630477351572105}
-  GaugeFill: {fileID: 8163314914119119056}
   rescueeInThis: 0
   maxRescuee: 15
+  timerToRescue: 0
+  timePerARescuee: 5
 --- !u!1 &4311051475763080461
 GameObject:
   m_ObjectHideFlags: 0
