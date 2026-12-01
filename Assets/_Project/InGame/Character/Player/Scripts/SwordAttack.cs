@@ -11,7 +11,16 @@ namespace VirusRescue
     {
         VirusRescue.PlayerStatus playerStatus;
 
-        [SerializeField] BoxCollider2D boxCollider;
+        BoxCollider2D boxCollider;
+
+        [SerializeField] VirusRescue.SwordView swordView;
+
+        // チャージ用のタイマー
+        public float ChargeTimer { get; private set; } = 0.0f;
+        // チャージしているかどうか
+        public bool IsCharging { get; private set; } = false;
+        // 攻撃しているかどうか
+        public bool IsAttacking { get; private set; } = false;
 
         // 剣の方向の入力
         [SerializeField] InputActionReference mousePosRef;
@@ -24,11 +33,11 @@ namespace VirusRescue
         [SerializeField] int maxAttack = 50;
 
         float baseAttackPower = 0;
+        public float Distance { get; private set; } = 0.1f;
 
         [Header("攻撃範囲、速度")]
         [SerializeField] float attackAngle = 180.0f;
         [SerializeField] float attackTime = 0.5f;
-        [SerializeField] float distance = 1.0f;
 
         [Header("コライダーの大きさ")]
         [SerializeField] Vector2 normalSet = new Vector2(2.5f, 0.0f);
@@ -43,14 +52,15 @@ namespace VirusRescue
         [SerializeField] Vector2 maxSet = new Vector2(3.0f, -0.1f);
         [SerializeField] Vector2 maxSize = new Vector2(4.5f, 1.0f);
 
-        // 攻撃しているかどうか
-        public bool IsAttack { get; private set; } = false;
-
         void Awake()
         {
             playerStatus = GetComponent<VirusRescue.PlayerStatus>();
+            boxCollider = GetComponent<BoxCollider2D>();
 
             boxCollider.enabled = false;
+
+            // 剣は最初非表示
+            gameObject.SetActive(false);
         }
 
         void OnEnable()
@@ -71,12 +81,60 @@ namespace VirusRescue
             SlashTarget();
         }
 
+
+        public void OnCharging()
+        {
+            // オブジェクトを表示する
+            gameObject.SetActive(true);
+
+            IsCharging = true;
+            ChargeTimer += Time.deltaTime;
+
+            // 剣の見た目を変える
+            swordView.ChangeView();
+        }
+
+        public void GetChargeTime()
+        {
+            IsCharging = false;
+            float chargeTime = ChargeTimer;
+            ChargeTimer = 0.0f;
+
+            // チャージした時間が、MaxChargeTimeに到達していたら
+            if (chargeTime >= playerStatus.MaxChargeTime)
+            {
+                Debug.Log("maxCharge");
+                StartSlash(4);
+            }
+
+            // MediumChargeTimeに到達していたら
+            else if (chargeTime >= playerStatus.MediumChargeTime)
+            {
+                Debug.Log("mediumCharge");
+                StartSlash(3);
+            }
+
+            // SmallChargeTimeに到達していたら
+            else if (chargeTime >= playerStatus.SmallChargeTime)
+            {
+                Debug.Log("smallCharge");
+                StartSlash(2);
+            }
+
+            // いずれも違うなら、
+            else
+            {
+                Debug.Log("minCharge");
+                StartSlash(1);
+            }
+        }
+
         void SlashTarget()
         {
-            if (IsAttack)
+            if (IsAttacking)
                 return;
 
-            // normalizedとまとめてしまったのでうまくかなかったら分けよう
+            // コントローラーからの入力があればそちらを、無ければマウスを
             Vector2 attackDirection = stickActionRef.action.ReadValue<Vector2>().normalized;
 
             if (attackDirection != Vector2.zero)
@@ -100,17 +158,14 @@ namespace VirusRescue
             transform.rotation = Quaternion.Euler(0, 0, targetAngle);
 
             // プレイヤーと剣との距離
-            swordVector = swordVector.normalized * distance;
+            swordVector = swordVector.normalized * Distance;
             transform.position = (Vector2)transform.parent.position + swordVector;
         }
 
-        /// <summary>
-        /// 攻撃開始前の準備
-        /// </summary>
-        /// <param name="number"></param>
-        public void StartSlash(int number)
+        void StartSlash(int number)
         {
-            if (IsAttack)
+            // 攻撃中ならreturn
+            if (IsAttacking)
                 return;
 
             // チャージ時間に応じて、colliderの大きさと場所を調整する
@@ -149,7 +204,7 @@ namespace VirusRescue
         {
             // 攻撃中にする
             // colliderを有効にする
-            IsAttack = true;
+            IsAttacking = true;
             boxCollider.enabled = true;
 
             // 角度を設定する
@@ -176,10 +231,13 @@ namespace VirusRescue
             transform.rotation = Quaternion.Euler(0, 0, lastAngle);
             boxCollider.enabled = false;
 
-            IsAttack = false;
+            IsAttacking = false;
 
             gameObject.SetActive(false);
+
+            swordView.ResetView();
         }
+
         private void OnTriggerEnter2D(Collider2D collision)
         {
             // ここに攻撃時の処理を書く
