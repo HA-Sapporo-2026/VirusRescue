@@ -622746,6 +622746,77 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2915412068322787947, guid: f7fccc9dc0ec75a4f8f35663eb5ed1b1, type: 3}
   m_PrefabInstance: {fileID: 1216825637}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &840076695
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 840076697}
+  - component: {fileID: 840076696}
+  m_Layer: 0
+  m_Name: CallingBus
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &840076696
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 840076695}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d6f38754591c694abfadc2a42d73052, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CallingBus
+  interact:
+    m_Name: Interact
+    m_Type: 1
+    m_ExpectedControlType: Button
+    m_Id: 0dcd129d-c798-442f-805c-f00e4611e80a
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: f1befa60-c658-45de-98b2-71668ceb8241
+      m_Path: <Keyboard>/e
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Interact
+      m_Flags: 0
+    - m_Name: 
+      m_Id: 68e1a648-e7c8-42eb-ac56-ac7c6d79e6ef
+      m_Path: <Gamepad>/buttonSouth
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Interact
+      m_Flags: 0
+    m_Flags: 0
+    m_Priority: 0
+  tent: {fileID: 1276717513}
+--- !u!4 &840076697
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 840076695}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.35248, y: -1.9768, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &840902096
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1211214,6 +1211285,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 948630477351572105, guid: f7fccc9dc0ec75a4f8f35663eb5ed1b1, type: 3}
+      propertyPath: m_Value
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2915412068322787947, guid: f7fccc9dc0ec75a4f8f35663eb5ed1b1, type: 3}
       propertyPath: m_Name
       value: Tent
@@ -1211222,6 +1211297,22 @@ PrefabInstance:
       propertyPath: m_SortingOrder
       value: -100
       objectReference: {fileID: 0}
+    - target: {fileID: 4730863377935336631, guid: f7fccc9dc0ec75a4f8f35663eb5ed1b1, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4730863377935336631, guid: f7fccc9dc0ec75a4f8f35663eb5ed1b1, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7219524330958769965, guid: f7fccc9dc0ec75a4f8f35663eb5ed1b1, type: 3}
+      propertyPath: m_FillAmount
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8018438851836456640, guid: f7fccc9dc0ec75a4f8f35663eb5ed1b1, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 519420031}
     - target: {fileID: 9046326449882928907, guid: f7fccc9dc0ec75a4f8f35663eb5ed1b1, type: 3}
       propertyPath: m_ExcludeLayers.m_Bits
       value: 0
@@ -1211302,6 +1211393,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 423892672172336854, guid: f7fccc9dc0ec75a4f8f35663eb5ed1b1, type: 3}
   m_PrefabInstance: {fileID: 1216825637}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1276717513 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5030925383278828488, guid: f7fccc9dc0ec75a4f8f35663eb5ed1b1, type: 3}
+  m_PrefabInstance: {fileID: 1216825637}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 787110934}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ed3d737c3f6b2e44a9febe9b4b14ef6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tent
 --- !u!1 &1316852557
 GameObject:
   m_ObjectHideFlags: 0
@@ -1213675,6 +1213777,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 3763418472295027436, guid: c5c29b5d71d52a34398e31aa2aceef76, type: 3}
+      propertyPath: m_Value
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3870401433784597021, guid: c5c29b5d71d52a34398e31aa2aceef76, type: 3}
       propertyPath: m_Layer
       value: 8
@@ -1213780,6 +1213886,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8587251267776934520, guid: c5c29b5d71d52a34398e31aa2aceef76, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8587251267776934520, guid: c5c29b5d71d52a34398e31aa2aceef76, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
       objectReference: {fileID: 0}
@@ -1213793,7 +1213903,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9202277377844492278, guid: c5c29b5d71d52a34398e31aa2aceef76, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1214292,6 +1214402,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tent (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 4730863377935336631, guid: f7fccc9dc0ec75a4f8f35663eb5ed1b1, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4730863377935336631, guid: f7fccc9dc0ec75a4f8f35663eb5ed1b1, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7219524330958769965, guid: f7fccc9dc0ec75a4f8f35663eb5ed1b1, type: 3}
+      propertyPath: m_FillAmount
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8018438851836456640, guid: f7fccc9dc0ec75a4f8f35663eb5ed1b1, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 519420031}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1214598,6 +1214724,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tent (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 4730863377935336631, guid: f7fccc9dc0ec75a4f8f35663eb5ed1b1, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4730863377935336631, guid: f7fccc9dc0ec75a4f8f35663eb5ed1b1, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7219524330958769965, guid: f7fccc9dc0ec75a4f8f35663eb5ed1b1, type: 3}
+      propertyPath: m_FillAmount
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8018438851836456640, guid: f7fccc9dc0ec75a4f8f35663eb5ed1b1, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 519420031}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1214875,3 +1215017,4 @@ SceneRoots:
   - {fileID: 3139637900049020338}
   - {fileID: 1766544991}
   - {fileID: 596087464}
+  - {fileID: 840076697}

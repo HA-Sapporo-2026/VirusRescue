@@ -51,7 +51,8 @@ public class Tent : MonoBehaviour
     public void StartRescue()
     {
             timerToRescue = timePerARescuee * rescueeInThis;
-            isRescuing = true;
+        rescueeInThis = 0;
+        isRescuing = true;
     }
 
 
