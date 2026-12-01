@@ -65,6 +65,11 @@ namespace VirusRescue
             {
                 // 要救助者がアクティブであれば、加算します。
                 if (Rescuees[i].gameObject.activeInHierarchy) appearedRescuee++;
+                //if (Rescuees[i].gameObject.activeInHierarchy && !Rescuees[i].IsTargeted)
+                //{
+                //    // ここに処理を追加
+                //    RescueDirectionManager.Instance.GetTarget();
+                //}
             }
 
             for (int f = 0; f < rangeDontSelect.Length; f++)
@@ -139,6 +144,10 @@ namespace VirusRescue
         public int GetMaxCanAppear()
         {
             return maxRescueesCanAppear;
+        }
+        public void Targeted(int num)
+        {
+            Rescuees[num].OnTargeted();
         }
     }
 }

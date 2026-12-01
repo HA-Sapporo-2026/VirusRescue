@@ -33,7 +33,7 @@ namespace VirusRescue
         }
         public void OnEnable()
         {
-
+            RescueDirectionManager.Instance.GetTarget();
         }
         public void OnDisable()
         {
