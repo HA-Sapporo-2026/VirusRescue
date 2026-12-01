@@ -43,14 +43,14 @@ namespace VirusRescue
         [SerializeField] Vector2 normalSet = new Vector2(2.5f, 0.0f);
         [SerializeField] Vector2 normalSize = new Vector2(1.5f, 0.5f);
 
-        [SerializeField] Vector2 smallSet = new Vector2(2.7f, 0.0f);
-        [SerializeField] Vector2 smallSize = new Vector2(2.7f, 0.8f);
+        [SerializeField] Vector2 smallSet = new Vector2(2.8f, 0.0f);
+        [SerializeField] Vector2 smallSize = new Vector2(2.0f, 0.5f);
 
-        [SerializeField] Vector2 mediumSet = new Vector2(3.0f, -0.1f);
-        [SerializeField] Vector2 mediumSize = new Vector2(3.3f, 0.9f);
+        [SerializeField] Vector2 mediumSet = new Vector2(4.2f, -0.3f);
+        [SerializeField] Vector2 mediumSize = new Vector2(2.8f, 0.7f);
 
-        [SerializeField] Vector2 maxSet = new Vector2(3.0f, -0.1f);
-        [SerializeField] Vector2 maxSize = new Vector2(4.5f, 1.0f);
+        [SerializeField] Vector2 maxSet = new Vector2(4.2f, -0.5f);
+        [SerializeField] Vector2 maxSize = new Vector2(3.5f, 1.0f);
 
         void Awake()
         {

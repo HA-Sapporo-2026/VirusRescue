@@ -29,7 +29,7 @@ namespace VirusRescue
         }
 
         /// <summary>
-        /// 剣の見た目を変える関数
+        /// チャージ時間に応じて剣の見た目を変える関数
         /// </summary>
         public void ChangeView()
         {
