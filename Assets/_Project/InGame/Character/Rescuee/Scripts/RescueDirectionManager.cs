@@ -9,8 +9,6 @@ namespace VirusRescue
         // このスクリプトはカメラ外のPlayerから一定距離にいる要救助者(Human)を、
         // 何らかのマークで表示するためのものです。
 
-        // プレイヤーにオブジェクト追加し、そこにつけてもよいでしょう。
-
         public GameObject player;
 
         // 表示されるマーク
@@ -18,13 +16,6 @@ namespace VirusRescue
 
         public RescueDirection[] direction;
 
-        // マークを表示できる要救助者の距離
-
-        // 表示するマークの最大数
-        // HumanManagerのmaxHumanで調整します
-        //public int maxDisplay;
-
-        //public HumanManager humanManager;
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
@@ -53,12 +44,13 @@ namespace VirusRescue
                 }
             }
         }
-
+        // 方角を示すべき要救助者を検索する関数
         public void GetTarget()
         {
             int directionIndex = 0;
             for (int i = 0; i < direction.Length; i++)
             {
+                // プレハブが無効だったら、そこに方角を示すべき要救助者を格納する
                 if (!direction[i].gameObject.activeInHierarchy)
                 {
                     directionIndex = i;
@@ -68,6 +60,8 @@ namespace VirusRescue
             for (int i = 0; i < RescueeManager.Instance.GetMaxCanAppear(); i++)
             {
                 if (RescueeManager.Instance.Rescuees[i] != null)
+                {
+                    // 要救助者が有効で、かつまだ方角を示されていなければ、方角を示す
                     if (RescueeManager.Instance.Rescuees[i].gameObject.activeInHierarchy
                             && !RescueeManager.Instance.Rescuees[i].IsTargeted)
                     {
@@ -75,22 +69,9 @@ namespace VirusRescue
                         direction[directionIndex].targetHuman = RescueeManager.Instance.Rescuees[i].gameObject;
                         RescueeManager.Instance.Targeted(i);
                         direction[directionIndex].isTarget = true;
-                        //return direction[i];
                     }
-                //else
-                //{
-                //    displays[i].isTarget = false;
-                //    humanManager.human[i].isTargeted = false;
-                //}
+                }
             }
-
-            //return null;
-        }
-
-        // Update is called once per frame
-        void Update()
-        {
-            //GetDisplay();
         }
     }
 }

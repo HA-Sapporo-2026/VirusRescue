@@ -1,5 +1,4 @@
 using System;
-using Unity.VisualScripting;
 using UnityEngine;
 
 namespace VirusRescue
@@ -7,12 +6,10 @@ namespace VirusRescue
     /// <summary>
     /// キャラクターのHPを管理するクラスです。
     /// </summary>
-    public class HP : MonoBehaviour
+    public class Health : MonoBehaviour
     {
         [SerializeField] float max = 100f;
         [SerializeField] float current = 100f;
-        //public float Max{ get; private set;}
-        //public float Current{ get; private set;}
         public enum CharaType
         {
             human,
@@ -20,24 +17,17 @@ namespace VirusRescue
             zombie
         }
         [SerializeField] CharaType thisType;
-        //public CharaType thisType { get; private set; }
-        // 時間経過ダメージのタイマー変数
-        [SerializeField] float timer = 0f;
-        [SerializeField] float time = 0f;
-        // 時間経過ダメージの値を設定する変数
-        [SerializeField] float infectionDamage = 0.5f;
         float timerInc = 1f;
 
-        void Start()
+        void OnEnable()
         {
+            // 有効化されたら、HPを最大値に戻す
             current = max;
-            if(thisType != CharaType.human)
-            {
-                time = float.PositiveInfinity;
-                infectionDamage = 0f;
-                timerInc = 0f;
-            }
         }
+        // ダメージを受ける関数
+        // (プレイヤーがレベルアップによってダメージを受けなくなった場合、)
+        // (Damageスクリプトを消すという手法を想定していますので、)
+        // (エネミーがプレイヤーを攻撃する場合、Damageスクリプトを通して呼んでほしいです)
         public void TakeDamage(float damage)
         {
             if(damage < 0)
@@ -47,6 +37,9 @@ namespace VirusRescue
             }
             current -= damage;
         }
+        // 回復する関数
+        // 血清を使用した時に呼んでください。
+        // また、TakeDamageに負の数を渡して回復はできません。
         public void Cure(float heal)
         {
             if (heal < 0)
@@ -64,20 +57,9 @@ namespace VirusRescue
                 Debug.Log("死亡");
 
             }
-            //if(thisType == CharaType.human)
-            //{
-                if(timer > time)
-                {
-                    TakeDamage(infectionDamage);
-                    timer -= time;
-                }
-                else
-                {
-                    timer += Time.deltaTime * timerInc;
-                }
-            //}
         }
-        public HP.CharaType GetType()
+        // この関数の戻り値で、そのヘルスのタイプが何かを取得することができる
+        public Health.CharaType GetType()
         {
             return thisType;
         }

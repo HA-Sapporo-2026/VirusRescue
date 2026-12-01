@@ -4,7 +4,7 @@ namespace VirusRescue
 {
     public class Damage : MonoBehaviour
     {
-        public void Hurt(HP target, float damage)
+        public void Hurt(Health target, float damage)
         {
             target.TakeDamage(damage);
         }

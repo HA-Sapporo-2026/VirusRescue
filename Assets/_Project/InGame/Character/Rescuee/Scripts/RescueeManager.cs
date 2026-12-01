@@ -98,9 +98,11 @@ namespace VirusRescue
                     {
                         per = UnityEngine.Random.Range(0, 100f);
                     }
+                    // 生成される確率のチェック
                     if (per >= 100 - appearProbability)
                     {
                         int rescueesAppeared = 0;
+                        // 生成可能な要救助者を検索
                         for (int i = 0; i < Rescuees.Length; i++)
                         {
                             if (!Rescuees[i].gameObject.activeInHierarchy)
@@ -110,6 +112,7 @@ namespace VirusRescue
                                 rescueesAppeared++;
                                 Rescuees[i].gameObject.SetActive(true);
                             }
+                            // 1度に出てくる要救助者の数を超えたら、ループを抜ける
                             if (rescueesAppeared >= rescueesAppearNum)
                             {
                                 break;
@@ -126,6 +129,7 @@ namespace VirusRescue
         }
         public void PositionSearch(int num)
         {
+            // 要救助者が生成されてよい範囲の中から、ランダムで座標を決定する
             int range = UnityEngine.Random.Range(0, rangeCanSelect);
             for (; !rangeDontSelect[range];)
             {
@@ -138,13 +142,17 @@ namespace VirusRescue
                     break;
                 }
             }
+            // ランダムで座標を決める
             Vector3 position = new Vector3(UnityEngine.Random.Range(appearRangeMinus[range].x, appearRangePlus[range].x), UnityEngine.Random.Range(appearRangeMinus[range].y, appearRangePlus[range].y), 0);
             Rescuees[num].gameObject.transform.position = position;
         }
+        // 同時に有効化していられる要救助者の最大数を返す関数
         public int GetMaxCanAppear()
         {
             return maxRescueesCanAppear;
         }
+        // 指定された要救助者がすでに方角を示されているかどうかを返す関数
+        // ※　プレイヤー、エネミーには影響しません。
         public void Targeted(int num)
         {
             Rescuees[num].OnTargeted();
