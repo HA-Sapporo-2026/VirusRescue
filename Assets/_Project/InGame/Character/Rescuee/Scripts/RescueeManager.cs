@@ -140,5 +140,9 @@ namespace VirusRescue
         {
             return maxRescueesCanAppear;
         }
+        public void Targeted(int num)
+        {
+            Rescuees[num].OnTargeted();
+        }
     }
 }
