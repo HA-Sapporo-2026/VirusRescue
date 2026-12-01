@@ -622035,6 +622035,54 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4297805481137774133, guid: b19b73109dfea8143bb067376db496ec, type: 3}
   m_PrefabInstance: {fileID: 575457730}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &596087462
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 596087464}
+  - component: {fileID: 596087463}
+  m_Layer: 0
+  m_Name: RescueDirectionManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &596087463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 596087462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a8eddc6b477b6747b616815b6ebd5b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VirusRescue.RescueDirectionManager
+  dontDestroyOnLoad: 0
+  player: {fileID: 1789293487}
+  directionPrefab: {fileID: 6554606159285331190, guid: 2e3dde2a23e3e644283c5e9b8e854b12, type: 3}
+  direction: []
+--- !u!4 &596087464
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 596087462}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.66252, y: 6.58217, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &597615309
 GameObject:
   m_ObjectHideFlags: 0
@@ -1214007,22 +1214055,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStatus
   humanManager: {fileID: 1724559263}
   nowEscorted: 0
-  EscortedHumanNum: 0
+  escortedHumanNum: 0
   escorted_Hp: 
+  maxCanEscort: 5
   human_Hp: 5
   human_damage: 1
-  Experience: 0
-  Score: 0
-  Saved: 0
-  ExpFor_A_Human: 200
-  ScoreFor_A_Human: 200
+  experience: 0
+  score: 0
+  saved: 0
+  expFor_A_Human: 200
+  scoreFor_A_Human: 200
   status_Display: {fileID: 1130552363}
   playerLevel: 1
   levelUpBorder: 500
-  BorderOnTen: 1000
-  BorderOnFive: 800
-  BorderOnOthers: 500
-  Clear: 0
+  borderOnTen: 1000
+  borderOnFive: 800
+  borderOnOthers: 500
+  clear: 0
   playerMove: {fileID: 1789293494}
   sword: {fileID: 891189444}
   cameraMoving: {fileID: 519420033}
@@ -1214396,7 +1214445,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1908454590
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1214825,3 +1214874,4 @@ SceneRoots:
   - {fileID: 1159403072}
   - {fileID: 3139637900049020338}
   - {fileID: 1766544991}
+  - {fileID: 596087464}

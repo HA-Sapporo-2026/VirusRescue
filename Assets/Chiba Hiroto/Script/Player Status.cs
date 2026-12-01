@@ -146,14 +146,24 @@ public class PlayerStatus : MonoBehaviour
     }
     public void Escape(Collider2D tent)
     {
-        for (int i = 0; i < escorted_Hp.Length; i++)
+        Tent tentScript = tent.gameObject.GetComponent<Tent>();
+        if (tentScript != null)
         {
-            if (escorted_Hp[i] > 0)
+            for (int i = 0; i < escorted_Hp.Length; i++)
             {
-                escorted_Hp[i] = -99;
-                experience += expFor_A_Human;
-                score += scoreFor_A_Human;
-                saved++;
+                if (escorted_Hp[i] > 0)
+                {
+                    if(tentScript.GetRescueeCount() >= tentScript.GetMaxRescuee())
+                    {
+                        Debug.Log("テントが満員です");
+                        return;
+                    }
+                    escorted_Hp[i] = -99;
+                    experience += expFor_A_Human;
+                    score += scoreFor_A_Human;
+                    saved++;
+                    tentScript.PlusRescuee(1);
+                }
             }
         }
     }
