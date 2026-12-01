@@ -11,7 +11,7 @@ namespace VirusRescue
     {
         VirusRescue.PlayerStatus playerStatus;
 
-        [SerializeField]BoxCollider2D boxCollider;
+        [SerializeField] BoxCollider2D boxCollider;
 
         // 剣の方向の入力
         [SerializeField] InputActionReference mousePosRef;
@@ -25,8 +25,10 @@ namespace VirusRescue
 
         float baseAttackPower = 0;
 
+        [Header("攻撃範囲、速度")]
         [SerializeField] float attackAngle = 180.0f;
         [SerializeField] float attackTime = 0.5f;
+        [SerializeField] float distance = 1.0f;
 
         [Header("コライダーの大きさ")]
         [SerializeField] Vector2 normalSet = new Vector2(2.5f, 0.0f);
@@ -62,15 +64,6 @@ namespace VirusRescue
             mousePosRef.action.Enable();
             stickActionRef.action.Disable();
         }
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
-        void Start()
-        {
-            // 剣の非表示
-            // 剣の向き(Renderer)
-            // 剣の動き
-
-            // まだ作業していないもの↑
-        }
 
         // Update is called once per frame
         void Update()
@@ -88,7 +81,7 @@ namespace VirusRescue
 
             if (attackDirection != Vector2.zero)
             {
-                SwordRotation(attackDirection.x, attackDirection.y);
+                SwordRotation(attackDirection);
             }
             else
             {
@@ -96,15 +89,19 @@ namespace VirusRescue
                 Vector2 screenCenter = new Vector2(Screen.width / 2.0f, Screen.height / 2.0f);
                 Vector2 direction = (mouseScreenPos - screenCenter).normalized;
 
-                SwordRotation(direction.x, direction.y);
+                SwordRotation(direction);
             }
         }
 
         // 剣の向き(角度)
-        void SwordRotation(float x, float y)
+        void SwordRotation(Vector2 swordVector)
         {
-            float targetAngle = Mathf.Atan2(y, x) * Mathf.Rad2Deg;
+            float targetAngle = Mathf.Atan2(swordVector.y, swordVector.x) * Mathf.Rad2Deg;
             transform.rotation = Quaternion.Euler(0, 0, targetAngle);
+
+            // プレイヤーと剣との距離
+            swordVector = swordVector.normalized * distance;
+            transform.position = (Vector2)transform.parent.position + swordVector;
         }
 
         /// <summary>
@@ -117,7 +114,7 @@ namespace VirusRescue
                 return;
 
             // チャージ時間に応じて、colliderの大きさと場所を調整する
-            switch(number)
+            switch (number)
             {
                 case 1:
                     boxCollider.offset = normalSet;
@@ -164,7 +161,7 @@ namespace VirusRescue
             // 剣を振るためのタイマーを設定する
             float timer = 0.0f;
 
-            while(timer < attackTime)
+            while (timer < attackTime)
             {
                 timer += Time.deltaTime;
 
@@ -182,6 +179,10 @@ namespace VirusRescue
             IsAttack = false;
 
             gameObject.SetActive(false);
+        }
+        private void OnTriggerEnter2D(Collider2D collision)
+        {
+            // ここに攻撃時の処理を書く
         }
     }
 }
