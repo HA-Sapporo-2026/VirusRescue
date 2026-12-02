@@ -129,9 +129,7 @@ namespace VirusRescue
             player = GameObject.FindWithTag("Player");
             humanManager = FindAnyObjectByType<HumanManager>();
             humans = new GameObject[humanManager.maxHuman * 6];
-            /// <summary>
-            /// ターゲットたちを一つの配列にまとめます。
-            /// </summary>
+            // ターゲットたちを一つの配列にまとめます。
             for (int i = 0; i < humanManager.maxHuman * 6; i++)
             {
                 humans[i] = humanManager.human[i].gameObject;
