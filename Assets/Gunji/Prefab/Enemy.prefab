@@ -282,9 +282,6 @@ MonoBehaviour:
   playerDistanceAverage: 5
   target: {fileID: 0}
   targetList: []
-  player: {fileID: 0}
-  humans: []
-  tents: []
 --- !u!114 &946449198820408150
 MonoBehaviour:
   m_ObjectHideFlags: 0

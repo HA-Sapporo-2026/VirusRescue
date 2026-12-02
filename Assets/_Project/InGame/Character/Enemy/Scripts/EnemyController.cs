@@ -1,13 +1,9 @@
 using UnityEngine;
 
-
 namespace VirusRescue
 {
-
     public class MoveState : IState
     {
-        
-
         Rigidbody2D rigidbody;
         Transform transform;
         float moveSpeed;
@@ -21,7 +17,6 @@ namespace VirusRescue
         GameObject player;
         GameObject[] humans;
         GameObject[] tents;
-
 
         // 敵の進行方向
         Vector2 direction;
@@ -47,17 +42,14 @@ namespace VirusRescue
             this.tents = tents;
             this.targetList = targetList; 
         }
-
         public void Enter()
         {
 
         }
-
         public void Exit()
         {
 
         }
-
         public void Update(StateMachine stateMachine)
         {
             SetTarget();
@@ -66,9 +58,7 @@ namespace VirusRescue
             Vector2 targetPos = (Vector2)target.transform.position;
 
             // プレイヤーとの距離
-            float distance = Vector2.Distance(enemyPos, targetPos);
-
-           
+            float distance = Vector2.Distance(enemyPos, targetPos);           
 
             direction = (targetPos - enemyPos).normalized;
             rigidbody.linearVelocity = direction * moveSpeed;
@@ -120,15 +110,14 @@ namespace VirusRescue
         [SerializeField] GameObject target;
         [SerializeField] GameObject[] targetList;
 
-        [SerializeField] GameObject player;
-        [SerializeField] GameObject[] humans;
-        [SerializeField] GameObject[] tents;
+        GameObject player;
+        GameObject[] humans;
+        GameObject[] tents;
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
             stateMachine = new StateMachine();
-
             
             player = GameObject.FindWithTag("Player");
             humanManager = FindAnyObjectByType<HumanManager>();
@@ -147,7 +136,6 @@ namespace VirusRescue
             {
                 targetList[i] = humanManager.human[i].gameObject;
             }
-            tents = new GameObject[3];
             for (int i = humanManager.maxHuman * 6; i < humanManager.maxHuman * 6 + 3; i++)
             {
                 targetList[i] = humanManager.tents[i - humanManager.maxHuman * 6];
