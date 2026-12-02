@@ -15,11 +15,15 @@ public class Tent : MonoBehaviour
     [SerializeField] float timePerARescuee = 3.0f;
     [SerializeField] bool isRescuing = false;
 
+    void Start()
+    {
+        rescueeInThis = 0;
+        rescueeGauge.maxValue = maxRescuee;
+        rescueeGauge.value = rescueeInThis;
+    }
     // Update is called once per frame
     void Update()
     {
-        rescueeGauge.maxValue = maxRescuee;
-        rescueeGauge.value = rescueeInThis ;
         if(rescueeInThis <= 0)
         {
             rescueeGauge.gameObject.SetActive(false);
@@ -38,26 +42,36 @@ public class Tent : MonoBehaviour
             timerToRescue -= Time.deltaTime;
             if(timerToRescue <= 0)
             {
-                rescueeInThis = 0;
                 // 救助完了 
                 Debug.Log("要救助者が全員救助されました。");
+                // プレイヤーに経験値を与える処理
             }
         }
     }
+    /// <summary>
+    /// 引数の分、テントに要救助者を避難させます。
+    /// </summary>
+    /// <param name="num"></param>
     public void PlusRescuee(int num)
     {
-        rescueeInThis += num;
+        if (!isRescuing)
+        {
+            rescueeInThis += num;
+            rescueeGauge.value = rescueeInThis;
+        }
     }
+    /// <summary>
+    /// バスを呼び出し、救助開始させる関数です。
+    /// </summary>
     public void StartRescue()
     {
+        if (!isRescuing && rescueeInThis > 0)
+        {
             timerToRescue = timePerARescuee * rescueeInThis;
-        rescueeInThis = 0;
-        isRescuing = true;
+            rescueeInThis = 0;
+            isRescuing = true;
+        }
     }
-
-
-
-
     public int GetRescueeCount()
     {
         return rescueeInThis;

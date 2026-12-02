@@ -4,27 +4,26 @@ using VirusRescue;
 
 namespace VirusRescue
 {
-    public class RescueDirectionManager : SingletonMonoBehaviour<RescueDirectionManager>
+    public class RescueeDirectionManager : SingletonMonoBehaviour<RescueeDirectionManager>
     {
         // このスクリプトはカメラ外のPlayerから一定距離にいる要救助者(Human)を、
         // 何らかのマークで表示するためのものです。
-
         public GameObject player;
 
         // 表示されるマーク
-        public RescueDirection directionPrefab;
+        public RescueeDirection directionPrefab;
 
-        public RescueDirection[] direction;
+        public RescueeDirection[] direction;
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
             player = GameObject.FindWithTag("Player");
             // 指定された最大人数分の配列を生成する
-            direction = new RescueDirection[RescueeManager.Instance.GetMaxCanAppear()];
+            direction = new RescueeDirection[RescueeManager.Instance.GetMaxCanAppear()];
 
             // 要救助者用のプレハブを一つの配列に格納する
-            RescueDirection[] prefabs =
+            RescueeDirection[] prefabs =
                 { directionPrefab };
             for (int i = 0; i < 1; i++)
             {

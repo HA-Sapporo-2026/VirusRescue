@@ -11,7 +11,7 @@ namespace VirusRescue
         // 要救助者の種類
         // 今後、この変数を使って、要救助者の種類ごとに
         // 異なるボイスを再生するようにする予定です。
-        public int variant;
+        [SerializeField] int variant;
 
         // この要救助者が生成されたとき、すでに
         // RescueeDirectionスクリプトがその方角を示しているかどうかを示す変数
@@ -23,11 +23,6 @@ namespace VirusRescue
         {
             if (callTimer <= 0)
             {
-                //switch (variant)
-                //{
-                //    case == 1
-                //}
-                // ここでボイス再生
                 SoundManager.Instance.PlaySE("HELPBoySE");
                 // ここでボイス再生
                 callTimer = callTime;
@@ -40,7 +35,7 @@ namespace VirusRescue
         public void OnEnable()
         {
             // 有効化されたとき、方角を示されるように関数を呼び出す
-            RescueDirectionManager.Instance.GetTarget();
+            RescueeDirectionManager.Instance.GetTarget();
         }
         public void OnDisable()
         {

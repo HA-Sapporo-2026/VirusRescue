@@ -68,7 +68,7 @@ namespace VirusRescue
                 //if (Rescuees[i].gameObject.activeInHierarchy && !Rescuees[i].IsTargeted)
                 //{
                 //    // ここに処理を追加
-                //    RescueDirectionManager.Instance.GetTarget();
+                //    RescueeDirectionManager.Instance.GetTarget();
                 //}
             }
 

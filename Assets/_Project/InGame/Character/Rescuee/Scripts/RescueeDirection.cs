@@ -2,11 +2,12 @@ using UnityEngine;
 
 namespace VirusRescue
 {
-    public class RescueDirection : MonoBehaviour
+    /// <summary>
+    /// こちらが要救助者を表示するためのマークです。これがプレイヤーの周りに表示され、
+    /// 要救助者がいる方向を示します。
+    /// </summary>
+    public class RescueeDirection : MonoBehaviour
     {
-        // こちらが要救助者を表示するためのマークです。これがプレイヤーの周りに表示され、
-        // 要救助者がいる方向を示します。
-
         public GameObject targetHuman;
 
         public bool isTarget = false;
@@ -47,7 +48,7 @@ namespace VirusRescue
             }
             if (!isTarget)
             {
-                RescueDirectionManager.Instance.GetTarget();
+                RescueeDirectionManager.Instance.GetTarget();
             }
             if (targetHuman == null || player == null) return;
             // ここで一定距離離れたら表示を消したい
