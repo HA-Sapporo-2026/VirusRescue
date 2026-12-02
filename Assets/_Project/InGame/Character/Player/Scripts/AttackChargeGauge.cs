@@ -15,6 +15,8 @@ namespace VirusRescue
 
         // ゲージの伸びる最大時間?
         [SerializeField] float maxTime = 3.0f;
+        // ゲージとプレイヤーとの距離(少し離す)
+        [SerializeField] Vector3 offset = new Vector3(0.0f, 0.0f, 0.0f);
 
         [Header("ゲージの色")]
         [SerializeField] Color normalColor;
@@ -25,6 +27,8 @@ namespace VirusRescue
         void Awake()
         {
             playerStatus = GetComponent<VirusRescue.PlayerStatus>();
+
+            sliderObject.SetActive(false);
         }
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -41,6 +45,9 @@ namespace VirusRescue
         /// </summary>
         public void SetChargeGauge()
         {
+            // 一定距離を保ちつつプレイヤーが移動したら一緒に動くようにする    
+            sliderObject.transform.position = transform.position + offset;
+
             // ゲージを表示
             sliderObject.SetActive(true);
 
