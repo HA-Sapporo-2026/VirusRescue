@@ -21,10 +21,6 @@ namespace VirusRescue
             player = GameObject.FindWithTag("Player");
             // 指定された最大人数分の配列を生成する
             direction = new RescueeDirection[RescueeManager.Instance.GetMaxCanAppear()];
-
-            // 要救助者用のプレハブを一つの配列に格納する
-            RescueeDirection[] prefabs =
-                { directionPrefab };
             for (int i = 0; i < 1; i++)
             {
                 // このループで生成するプレハブを取得する
