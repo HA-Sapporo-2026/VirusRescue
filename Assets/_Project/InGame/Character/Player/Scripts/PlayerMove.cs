@@ -13,7 +13,7 @@ namespace VirusRescue
 
         VirusRescue.PlayerStatus playerStatus;
 
-        [SerializeField] InputAction moveAction;
+        [SerializeField] InputActionReference moveActionRef;
 
         // 移動速度
         [SerializeField] float baseSpeed = 5.0f;
@@ -27,18 +27,18 @@ namespace VirusRescue
 
         private void OnEnable()
         {
-            moveAction.Enable();
+            moveActionRef.action.Enable();
         }
 
         private void OnDisable()
         {
-            moveAction.Disable();
+            moveActionRef.action.Disable();
         }
 
         // Update is called once per frame
         void Update()
         {
-            Vector2 moveInput = moveAction.ReadValue<Vector2>();
+            Vector2 moveInput = moveActionRef.action.ReadValue<Vector2>();
 
             // PlayerStatusの移動倍率をかける
             var moveSpeed = baseSpeed * playerStatus.MoveMultiplier;
