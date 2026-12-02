@@ -14,17 +14,68 @@ public class Tent : MonoBehaviour
     // 要救助者1人分のタイマーの値を設定する変数
     [SerializeField] float timePerARescuee = 3.0f;
     [SerializeField] bool isRescuing = false;
+    /// <summary>
+    /// インタラクトボタンをわかりやすくするため、
+    /// UIを点滅させボタン・キーを伝えます。
+    /// </summary>
+    [SerializeField] GameObject interactTutorial;
+    // UIを点滅させるためのタイマー変数
+    [SerializeField] float flashTimer = 0f;
+    //  UIを点滅させるタイマーの値を設定する変数
+    [SerializeField] float flashTime = 0.4f;
+    // UIが点滅中かを示す変数
+    [SerializeField] bool flashIsOn = false;
 
     void Start()
     {
         rescueeInThis = 0;
         rescueeGauge.maxValue = maxRescuee;
         rescueeGauge.value = rescueeInThis;
+        interactTutorial.SetActive(false);
+        flashIsOn = false;
+    }
+    /// <summary>
+    /// Is Triggerの当たり判定にプレイヤーが触れたら、
+    /// タイマーを作動させるため、flashIsOnをtrueにします。
+    /// </summary>
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            interactTutorial.SetActive(true);
+            flashIsOn = true;
+            flashTimer = 0f;
+        }
+
+    }
+    /// <summary>
+    /// プレイヤーが出ていったら、インタラクトボタンの
+    /// チュートリアルを非アクティブにします。
+    /// </summary>
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            interactTutorial.SetActive(false);
+            flashIsOn = false;
+            flashTimer = 0f;
+        }
+
     }
     // Update is called once per frame
     void Update()
     {
-        if(rescueeInThis <= 0)
+        if (flashIsOn)
+        {
+            // プレイヤーが触れている間、インタラクトボタンのチュートリアルを点滅させます。
+            flashTimer += Time.deltaTime;
+            if (flashTimer >= flashTime)
+            {
+                interactTutorial.SetActive(!interactTutorial.activeInHierarchy);
+                flashTimer = 0f;
+            }
+        }
+        if (rescueeInThis <= 0)
         {
             rescueeGauge.gameObject.SetActive(false);
             isRescuing = false;
