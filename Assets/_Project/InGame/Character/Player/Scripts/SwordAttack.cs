@@ -81,7 +81,6 @@ namespace VirusRescue
             SlashTarget();
         }
 
-
         public void OnCharging()
         {
             // オブジェクトを表示する
@@ -195,7 +194,6 @@ namespace VirusRescue
                     baseAttackPower = maxAttack;
                     break;
             }
-
             StartCoroutine(SwingRoutine());
         }
 

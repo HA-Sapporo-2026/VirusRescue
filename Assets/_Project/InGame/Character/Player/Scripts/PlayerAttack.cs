@@ -6,7 +6,7 @@ namespace VirusRescue
 {
     public class PlayerAttack : MonoBehaviour
     {
-        [SerializeField]VirusRescue.SwordAttack swordAttack;
+        [SerializeField] VirusRescue.SwordAttack swordAttack;
 
         // チャージ用の入力
         [SerializeField] InputActionReference chargeActionRef;  
@@ -28,17 +28,16 @@ namespace VirusRescue
                 return;
 
             // チャージ用の入力があればタイマーの開始
-            if(chargeActionRef.action.IsPressed())
+            if (chargeActionRef.action.IsPressed())
             {
                 swordAttack.OnCharging();
             }
 
             // 離されたら、タイマーをストップさせ時間を一時的に保存
-            if(chargeActionRef.action.WasReleasedThisFrame())
+            if (chargeActionRef.action.WasReleasedThisFrame())
             {
                 swordAttack.GetChargeTime();
             }
         }
-
     }
 }
