@@ -22,12 +22,12 @@ public class ProtoAttack : MonoBehaviour
         Damage damage = collision.GetComponent<Damage>();
         if (damage != null)
         {
-            HP targetHP = collision.GetComponent<HP>();
+            Health targetHP = collision.GetComponent<Health>();
             if (targetHP != null)
             {
-                //HP.CharaType targetType = HP.CharaType.notHuman;
+                //Health.CharaType targetType = Health.CharaType.notHuman;
                 //targetHP.GetType(targetType);
-                if (targetHP.GetType() != HP.CharaType.zombie)
+                if (targetHP.GetType() != Health.CharaType.zombie)
                 {
                     damage.Hurt(targetHP, 70f);
                 }

@@ -155,9 +155,6 @@ MonoBehaviour:
   max: 100
   current: 100
   thisType: 1
-  timer: 0
-  time: 2
-  infectionDamage: 0.5
 --- !u!212 &998429503
 SpriteRenderer:
   serializedVersion: 2
@@ -530,9 +527,6 @@ MonoBehaviour:
   max: 100
   current: 100
   thisType: 2
-  timer: 0
-  time: 2
-  infectionDamage: 0.5
 --- !u!212 &1687212290
 SpriteRenderer:
   serializedVersion: 2
@@ -800,6 +794,7 @@ GameObject:
   - component: {fileID: 1976104880}
   - component: {fileID: 1976104882}
   - component: {fileID: 1976104881}
+  - component: {fileID: 1976104883}
   m_Layer: 0
   m_Name: Human
   m_TagString: Untagged
@@ -822,9 +817,6 @@ MonoBehaviour:
   max: 100
   current: 100
   thisType: 0
-  timer: 0
-  time: 2
-  infectionDamage: 0.5
 --- !u!212 &1976104878
 SpriteRenderer:
   serializedVersion: 2
@@ -984,6 +976,22 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.26, y: 0.58000004}
   m_EdgeRadius: 0
+--- !u!114 &1976104883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1976104876}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2bba8efd613c3642af5968788f1ccc2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Infection
+  timer: 0
+  time: 2
+  infectionDamage: 0.5
+  health: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
