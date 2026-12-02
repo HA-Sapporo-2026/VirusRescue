@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace VirusRescue
@@ -8,6 +9,10 @@ namespace VirusRescue
         Transform transform;
         float moveSpeed;
 
+        /// <summary>
+        /// 要救助者の管理をするスクリプト
+        /// (後で新調したスクリプトに変更する)
+        /// </summary>
         HumanManager humanManager;
         // プレイヤーにのみ距離に補正値をかける
         float playerDistanceAverage = 5.0f;
@@ -40,7 +45,7 @@ namespace VirusRescue
             this.humanManager = humanManager;
             this.humans = humans;
             this.tents = tents;
-            this.targetList = targetList; 
+            this.targetList = targetList;
         }
         public void Enter()
         {
@@ -56,19 +61,18 @@ namespace VirusRescue
 
             Vector2 enemyPos = transform.position;
             Vector2 targetPos = (Vector2)target.transform.position;
-
-            // プレイヤーとの距離
-            float distance = Vector2.Distance(enemyPos, targetPos);           
-
             direction = (targetPos - enemyPos).normalized;
             rigidbody.linearVelocity = direction * moveSpeed;
             //loopSource.Play();
         }
+        /// <summary>
+        /// 追うべきターゲットを距離を参照して切り替える関数です。
+        /// </summary>
         void SetTarget()
         {
             float[] distance;
             //int distanceNum = 0;
-            float minDistance = 99999;
+            float minDistance = float.PositiveInfinity;
             int minDistanceIndex = 0;
             distance = new float[1/*player*/+ humans.Length + tents.Length];
             for (int i = 0; i < targetList.Length; i++)
@@ -76,6 +80,7 @@ namespace VirusRescue
                 if (targetList[i].activeInHierarchy)
                 {
                     distance[i] = Vector2.Distance(targetList[i].transform.position, transform.position);
+                    // プレイヤーにのみ距離に補正値をかける
                     if (targetList[i] == player)
                     {
                         distance[i] *= playerDistanceAverage;
@@ -92,6 +97,8 @@ namespace VirusRescue
                         minDistanceIndex = i;
                     }
             }
+            // 誰より近かったターゲットリストのオブジェクトを
+            // 追いかけるターゲットに設定する
             target = targetList[minDistanceIndex];
         }
     }
@@ -118,10 +125,13 @@ namespace VirusRescue
         void Start()
         {
             stateMachine = new StateMachine();
-            
+
             player = GameObject.FindWithTag("Player");
             humanManager = FindAnyObjectByType<HumanManager>();
             humans = new GameObject[humanManager.maxHuman * 6];
+            /// <summary>
+            /// ターゲットたちを一つの配列にまとめます。
+            /// </summary>
             for (int i = 0; i < humanManager.maxHuman * 6; i++)
             {
                 humans[i] = humanManager.human[i].gameObject;
@@ -144,7 +154,7 @@ namespace VirusRescue
             target = player;
 
             MoveState moveState = new MoveState(
-                rigidbody,               
+                rigidbody,
                 moveSpeed,
                 transform,
                 target,
