@@ -1214007,22 +1214007,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStatus
   humanManager: {fileID: 1724559263}
   nowEscorted: 0
-  EscortedHumanNum: 0
+  escortedHumanNum: 0
   escorted_Hp: 
+  maxCanEscort: 0
   human_Hp: 5
   human_damage: 1
-  Experience: 0
-  Score: 0
-  Saved: 0
-  ExpFor_A_Human: 200
-  ScoreFor_A_Human: 200
+  experience: 0
+  score: 0
+  saved: 0
+  expFor_A_Human: 200
+  scoreFor_A_Human: 200
   status_Display: {fileID: 1130552363}
   playerLevel: 1
   levelUpBorder: 500
-  BorderOnTen: 1000
-  BorderOnFive: 800
-  BorderOnOthers: 500
-  Clear: 0
+  borderOnTen: 1000
+  borderOnFive: 800
+  borderOnOthers: 500
+  clear: 0
   playerMove: {fileID: 1789293494}
   sword: {fileID: 891189444}
   cameraMoving: {fileID: 519420033}

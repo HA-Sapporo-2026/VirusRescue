@@ -19,7 +19,8 @@ namespace VirusRescue
             /// </summary>
         }
         /// <summary>
-        /// 今、ゲームオーバーの条件が揃っているか判定する関数です。
+        /// 今、ゲームオーバーの条件が揃っているか判定し、
+        /// そろっていればゲームオーバー画面に移行する関数を呼びます。
         /// </summary>
         public void CheckGameOver()
         {
@@ -28,7 +29,7 @@ namespace VirusRescue
             /// </summary>
             if (player == null || !player.activeInHierarchy)
             {
-                IsGameOver();
+                OnGameOver();
             }
             int tentsActiveNum = 0;
             for (int i = 0; i < tents.Length; i++)
@@ -43,13 +44,13 @@ namespace VirusRescue
             /// </summary>
             if (tentsActiveNum <= 0)
             {
-                IsGameOver();
+                OnGameOver();
             }
         }
         /// <summary>
         /// ゲームオーバーだとして、リザルト画面に移るための関数です。
         /// </summary>
-        public void IsGameOver()
+        public void OnGameOver()
         {
             // ここでリザルト画面に移る処理を入れる
             Debug.Log("GameOver");
