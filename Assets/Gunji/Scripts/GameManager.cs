@@ -9,12 +9,12 @@ public class GameManager : MonoBehaviour
     float enemySpawnTimer;
 
     // 敵の生成・管理を行うコンポーネント
-    EnemyManager enemyManager;
+    VirusRescue.EnemyManager enemyManager;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        enemyManager = FindAnyObjectByType<EnemyManager>();
+        enemyManager = FindAnyObjectByType<VirusRescue.EnemyManager>();
 
     }
 
@@ -25,7 +25,7 @@ public class GameManager : MonoBehaviour
         if (enemySpawnTimer == 0.0f)
         {
             // 敵をスポーンさせる
-            enemyManager.SpawnEnemy(enemyType());
+            enemyManager.SpawnEnemy((VirusRescue.EnemyType)enemyType());
         }
 
         // タイマーを加算する
@@ -57,10 +57,6 @@ public class GameManager : MonoBehaviour
                 }
 
         }
-
         return EnemyType.Zombi;
-
     }
-
-
 }
