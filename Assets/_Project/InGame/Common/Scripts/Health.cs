@@ -10,18 +10,6 @@ namespace VirusRescue
     {
         [SerializeField] float max = 100f;
         [SerializeField] float current = 100f;
-        /// <summary>
-        /// このスクリプトがついたオブジェクトが
-        /// 何であるかを示すタイプ
-        /// 攻撃していいのか、回復していいのかを判断するために使います。
-        /// </summary>
-        public enum CharaType
-        {
-            human,
-            notHuman,
-            zombie
-        }
-        [SerializeField] CharaType thisType;
         float timerInc = 1f;
 
         void OnEnable()
@@ -47,7 +35,6 @@ namespace VirusRescue
             {
                 // 死亡処理
                 Debug.Log("死亡");
-
             }
         }
         /// <summary>
@@ -63,13 +50,6 @@ namespace VirusRescue
                 return;
             }
             current = Mathf.Min(max, current + heal);
-        }
-        /// <summary>
-        /// この関数の戻り値で、そのヘルスのタイプが何かを取得することができる
-        /// </summary>
-        public Health.CharaType GetType()
-        {
-            return thisType;
         }
     }
 }

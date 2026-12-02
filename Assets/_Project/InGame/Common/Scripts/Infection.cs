@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using VirusRescue;
 
@@ -26,7 +27,7 @@ public class Infection : MonoBehaviour
         if (timer <= 0)
         {
             // 一定時間が経過したので経過ダメージを与える
-            damage.Hurt(health, infectionDamage);
+            damage.Hurt(health, infectionDamage, gameObject.layer);
             timer += time;
         }
         else

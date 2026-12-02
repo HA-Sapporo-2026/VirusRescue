@@ -15,9 +15,12 @@ namespace VirusRescue
         /// その仕様が残っている限りはプレイヤーには、
         /// このスクリプトを通してダメージを与えるようにしてください。
         /// </summary>
-        public void Hurt(Health target, float damage)
+        public void Hurt(Health target, float damage, LayerMask targetLayer)
         {
-            target.TakeDamage(damage);
+            if (target.gameObject.layer != targetLayer)
+            {
+                target.TakeDamage(damage);
+            }
         }
     }
 }
