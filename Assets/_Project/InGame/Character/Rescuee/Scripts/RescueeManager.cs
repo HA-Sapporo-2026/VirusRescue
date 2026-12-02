@@ -6,7 +6,7 @@ namespace VirusRescue
 {
     public class RescueeManager : SingletonMonoBehaviour<RescueeManager>
     {
-        [SerializeField] Rescuee[] rescuees;
+        /*[SerializeField]*/public Rescuee[] Rescuees { get; private set; }
         [SerializeField] Rescuee[] variants;
         [SerializeField] Rescuee prefab;
 
@@ -17,8 +17,12 @@ namespace VirusRescue
         // 要救助者がマップに現れるまでのタイマー変数
         [SerializeField] float appearTimer;
         [SerializeField] float appearTime;
+
+
+
         // マップ上に出せる要救助者の最大数
-        [SerializeField] int maxRescueesCanAppear;
+        //public int MaxRescueesCanAppear { get; private set; }
+        [SerializeField] int maxRescueesCanAppear = 4;
         // 一度に出てくる要救助者の数
         [SerializeField] int rescueesAppearNum;
         // 要救助者が出てくる確率
@@ -36,7 +40,7 @@ namespace VirusRescue
         void Start()
         {
             // 指定された最大人数分の配列を生成する
-            rescuees = new Rescuee[maxRescueesPerType * rescueesTypeNum];
+            Rescuees = new Rescuee[maxRescueesPerType * rescueesTypeNum];
 
             for (int i = 0; i < rescueesTypeNum; i++)
             {
@@ -44,8 +48,8 @@ namespace VirusRescue
                 for (int j = 0; j < maxRescueesPerType; j++)
                 {
                     int index = j + (i * maxRescueesPerType);
-                    rescuees[index] = Instantiate(prefab);
-                    rescuees[index].gameObject.SetActive(false);
+                    Rescuees[index] = Instantiate(prefab);
+                    Rescuees[index].gameObject.SetActive(false);
                 }
             }
             rangeDontSelect = new bool[maxRescueesPerType * rescueesTypeNum];
@@ -57,10 +61,10 @@ namespace VirusRescue
             // 現在の要救助者の数を測定するために、1度リセットします
             int appearedRescuee = 0;
 
-            for (int i = 0; i < rescuees.Length; i++)
+            for (int i = 0; i < Rescuees.Length; i++)
             {
                 // 要救助者がアクティブであれば、加算します。
-                if (rescuees[i].gameObject.activeInHierarchy) appearedRescuee++;
+                if (Rescuees[i].gameObject.activeInHierarchy) appearedRescuee++;
             }
 
             for (int f = 0; f < rangeDontSelect.Length; f++)
@@ -92,14 +96,14 @@ namespace VirusRescue
                     if (per >= 100 - appearProbability)
                     {
                         int rescueesAppeared = 0;
-                        for (int i = 0; i < rescuees.Length; i++)
+                        for (int i = 0; i < Rescuees.Length; i++)
                         {
-                            if (!rescuees[i].gameObject.activeInHierarchy)
+                            if (!Rescuees[i].gameObject.activeInHierarchy)
                             {
-                                //int index = UnityEngine.Random.Range(0, rescuees.Length);
+                                //int index = UnityEngine.Random.range(0, Rescuees.Length);
                                 PositionSearch(i);
-                                rescuees[i].gameObject.SetActive(true);
                                 rescueesAppeared++;
+                                Rescuees[i].gameObject.SetActive(true);
                             }
                             if (rescueesAppeared >= rescueesAppearNum)
                             {
@@ -115,22 +119,26 @@ namespace VirusRescue
                 }
             }
         }
-        public void PositionSearch(int Num)
+        public void PositionSearch(int num)
         {
-            int Range = UnityEngine.Random.Range(0, rangeCanSelect);
-            for (; !rangeDontSelect[Range];)
+            int range = UnityEngine.Random.Range(0, rangeCanSelect);
+            for (; !rangeDontSelect[range];)
             {
-                if (rangeDontSelect[Range])
+                if (rangeDontSelect[range])
                 {
-                    Range = UnityEngine.Random.Range(0, rangeCanSelect);
+                    range = UnityEngine.Random.Range(0, rangeCanSelect);
                 }
                 else
                 {
                     break;
                 }
             }
-            Vector3 position = new Vector3(UnityEngine.Random.Range(appearRangeMinus[Range].x, appearRangePlus[Range].x), UnityEngine.Random.Range(appearRangeMinus[Range].y, appearRangePlus[Range].y), 0);
-            rescuees[Num].gameObject.transform.position = position;
+            Vector3 position = new Vector3(UnityEngine.Random.Range(appearRangeMinus[range].x, appearRangePlus[range].x), UnityEngine.Random.Range(appearRangeMinus[range].y, appearRangePlus[range].y), 0);
+            Rescuees[num].gameObject.transform.position = position;
+        }
+        public int GetMaxCanAppear()
+        {
+            return maxRescueesCanAppear;
         }
     }
 }
