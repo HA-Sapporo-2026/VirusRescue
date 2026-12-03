@@ -6,50 +6,56 @@ namespace VirusRescue
     /// <summary>
     /// キャラクターのHPを管理するクラスです。
     /// </summary>
-    public class Health : MonoBehaviour
+    public class Health : MonoBehaviour, IDamageable
     {
-        [SerializeField] float max = 100f;
-        [SerializeField] float current = 100f;
-        float timerInc = 1f;
+        [SerializeField] protected float max = 100f;
+        public float Current { get; protected set; }
 
         void OnEnable()
         {
             // 有効化されたら、HPを最大値に戻す
-            current = max;
+            Current = max;
         }
         /// <summary>
         /// ダメージを受ける関数
-        /// (プレイヤーがレベルアップによってダメージを受けなくなった場合、)
-        /// (Damageスクリプトを消すという手法を想定していますので、)
-        /// (エネミーがプレイヤーを攻撃する場合、Damageスクリプトを通して呼んでほしいです)
         /// </summary>
         public void TakeDamage(float damage)
         {
-            if(damage < 0)
+            if (!CanDamage())
+            {
+                Debug.Log("ダメージを受けられません。");
+                return;
+            }
+
+            if (damage < 0)
             {
                 Debug.LogWarning("ダメージが0未満です。");
                 return;
             }
-            current = Mathf.Max(0, current - damage);
-            if (current <= 0)
+            Debug.Log("ダメージ前 HP: " + Current);
+            Current = Mathf.Max(0, Current - damage);
+            Debug.Log("ダメージ後 HP: " + Current);
+            if (Current <= 0)
             {
                 // 死亡処理
-                Debug.Log("死亡");
+                OnDead();
             }
         }
         /// <summary>
-        /// 回復する関数
-        /// 血清を使用した時に呼んでください。
-        /// また、TakeDamageに負の数を渡して回復はできません。
+        /// このスクリプトがついたオブジェクトが
+        /// ダメージを受けられるのか返す変数
         /// </summary>
-        public void Cure(float heal)
+        /// <returns></returns>
+        protected virtual bool CanDamage()
         {
-            if (heal < 0)
-            {
-                Debug.LogWarning("回復量が0未満です。");
-                return;
-            }
-            current = Mathf.Min(max, current + heal);
+            return true;
+        }
+        /// <summary>
+        /// 死亡時の処理を行う関数
+        /// </summary>
+        protected virtual void OnDead()
+        {
+            Debug.Log("死亡");
         }
     }
 }

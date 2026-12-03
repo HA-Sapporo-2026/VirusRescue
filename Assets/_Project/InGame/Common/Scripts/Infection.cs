@@ -10,14 +10,13 @@ public class Infection : MonoBehaviour
     // 時間経過ダメージの値を設定する変数
     [SerializeField] float infectionDamage = 0.5f;
     [SerializeField] Health health;
-    [SerializeField] Damage damage;
+    [SerializeField] IDamageable damageable;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         timer = time;
         health = gameObject.GetComponent<Health>();
-        damage = gameObject.GetComponent<Damage>();
     }
 
     // Update is called once per frame
@@ -27,7 +26,11 @@ public class Infection : MonoBehaviour
         if (timer <= 0)
         {
             // 一定時間が経過したので経過ダメージを与える
-            damage.Hurt(health, infectionDamage, gameObject.layer);
+            if (TryGetComponent(out IDamageable damageable))
+            {
+                // ダメージを与える
+                damageable.TakeDamage(infectionDamage);
+            }
             timer += time;
         }
         else

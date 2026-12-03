@@ -8,43 +8,41 @@ namespace VirusRescue
     /// </summary>
     public class RescueeDirection : MonoBehaviour
     {
-        public GameObject targetHuman;
+        [SerializeField] GameObject targetHuman;
 
-        public bool isTarget = false;
+        [SerializeField] bool isTarget = false;
 
-        public GameObject player;
+        [SerializeField] GameObject player;
 
-        public Vector2 direction;
+        [SerializeField] Vector2 direction;
 
         // カメラ外の表示されてよい要救助者の距離
-        public float displayRange = 20f;
+        [SerializeField] float displayRange = 20f;
 
-        public float displayDistance = 10;
-        public SpriteRenderer spriteRenderer;
+        [SerializeField] float displayDistance = 10;
+        [SerializeField] SpriteRenderer spriteRenderer;
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
-
-        }
-
-        private void OnEnable()
-        {
             spriteRenderer = GetComponent<SpriteRenderer>();
             player = GameObject.FindWithTag("Player");
+
+        }
+        /// <summary>
+        /// 非アクティブになったら、リセットする。
+        /// </summary>
+        void OnDisable()
+        {
+            targetHuman = null;
+            isTarget = false;
         }
         // Update is called once per frame
         void Update()
         {
-            if (targetHuman == null)
-            {
-                isTarget = false;
-                //spriteRenderer.enabled = false;
-            }
             if (!targetHuman.activeInHierarchy)
             {
                 gameObject.SetActive(false);
-                targetHuman = null;
             }
             if (!isTarget)
             {
@@ -64,10 +62,15 @@ namespace VirusRescue
             direction = direction.normalized * displayDistance;
 
             transform.position = direction + (Vector2)player.transform.position;
-            if (!targetHuman.activeInHierarchy)
-            {
-                gameObject.SetActive(false);
-            }
+        }
+        /// <summary>
+        /// 方角を示すターゲットを指定する関数。
+        /// </summary>
+        /// <param name="human"></param>
+        public void SetTarget(GameObject human)
+        {
+            targetHuman = human;
+            isTarget = true;
         }
     }
 }

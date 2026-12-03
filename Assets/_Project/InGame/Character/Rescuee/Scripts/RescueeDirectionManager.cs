@@ -61,9 +61,8 @@ namespace VirusRescue
                             && !RescueeManager.Instance.Rescuees[i].IsTargeted)
                     {
                         direction[directionIndex].gameObject.SetActive(true);
-                        direction[directionIndex].targetHuman = RescueeManager.Instance.Rescuees[i].gameObject;
+                        direction[directionIndex].SetTarget(RescueeManager.Instance.Rescuees[i].gameObject);
                         RescueeManager.Instance.Targeted(i);
-                        direction[directionIndex].isTarget = true;
                     }
                 }
             }
