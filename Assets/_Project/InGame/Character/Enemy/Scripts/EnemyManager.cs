@@ -5,11 +5,11 @@ namespace VirusRescue
 {
     public enum EnemyType
     {
-        Zombi,
+        Zombie,
         Teketeke
     }
 
-    public class EnemyManager : MonoBehaviour
+    public class EnemyManager : SingletonMonoBehaviour<EnemyManager>
     {
         // プールに生成する最大敵数
         public int maxEnemies = 16;

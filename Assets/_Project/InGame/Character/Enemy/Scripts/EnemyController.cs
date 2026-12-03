@@ -100,6 +100,8 @@ namespace VirusRescue
     {
         StateMachine stateMachine;
 
+        public Vector2 direction;
+
         [SerializeField] Rigidbody2D rigidbody;
 
         [SerializeField] float moveSpeed = 1.0f;
