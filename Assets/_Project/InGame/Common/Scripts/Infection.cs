@@ -10,8 +10,11 @@ public class Infection : MonoBehaviour
     // 時間経過ダメージの値を設定する変数
     [SerializeField] float infectionDamage = 0.5f;
     [SerializeField] Health health;
-    [SerializeField] IDamageable damageable;
-
+    private IDamageable damageable;
+    private void Awake()
+    {
+        damageable = GetComponent<IDamageable>();
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
