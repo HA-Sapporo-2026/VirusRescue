@@ -19,19 +19,19 @@ public class ProtoAttack : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        Damage damage = collision.GetComponent<Damage>();
-        if (damage != null)
-        {
-            Health targetHP = collision.GetComponent<Health>();
-            if (targetHP != null)
-            {
-                //Health.CharaType targetType = Health.CharaType.notHuman;
-                //targetHP.GetType(targetType);
-                if (targetHP.GetType() != Health.CharaType.zombie)
-                {
-                    damage.Hurt(targetHP, 70f);
-                }
-            }
-        }
+        //Damage damage = collision.GetComponent<Damage>();
+        //if (damage != null)
+        //{
+        //    Health targetHP = collision.GetComponent<Health>();
+        //    if (targetHP != null)
+        //    {
+        //        //Health.CharaType targetType = Health.CharaType.notHuman;
+        //        //targetHP.GetType(targetType);
+        //        if (targetHP.GetType() != Health.CharaType.zombie)
+        //        {
+        //            damage.Hurt(targetHP, 70f);
+        //        }
+        //    }
+        //}
     }
 }
