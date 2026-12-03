@@ -1,32 +1,50 @@
 using UnityEngine;
 
-public class AppearingBus : MonoBehaviour
+namespace VirusRescue
 {
-    [SerializeField] GameObject bus;
-    // バスの出現位置を調整するための高さの変数
-    [SerializeField] float height = 10f;
-
-    private void OnEnable()
+    public class AppearingBus : MonoBehaviour
     {
-        // バスが出現したときに、バスのSEを再生する
-        //SoundManager.Instance.PlaySE("BusSE");
-        bus.transform.position = new Vector3(bus.transform.position.x, gameObject.transform.position.y + height, bus.transform.position.z);
-    }
+        [SerializeField] GameObject bus;
+        // バスの出現位置を調整するための高さの変数
+        [SerializeField] float height = 10f;
+        // バスのバウンド高度を調整するための高さの変数
+        [SerializeField] float bounceHeight = 0.1f;
+        // バスが地面についたかどうかを記憶するための変数
+        [SerializeField] bool isOnGround = false;
 
-    // Update is called once per frame
-    void Update()
-    {
-        if (bus.transform.position.y <= gameObject.transform.position.y )
+        private void OnEnable()
         {
-            Vector3 settingposition = new Vector3(bus.transform.position.x, gameObject.transform.position.y, bus.transform.position.z);
-            bus.transform.position = settingposition;
-            Rigidbody2D busRigidbody = bus.GetComponent<Rigidbody2D>();
-            busRigidbody.gravityScale = 0;
-            busRigidbody.linearVelocity = Vector2.zero;
-            //// バスが出現したら、バスのSEを再生する
+            // バスが出現したときに、バスのSEを再生する
             //SoundManager.Instance.PlaySE("BusSE");
-            //// バスのSEを再生したら、このスクリプトを無効化する
-            //this.enabled = false;
+            isOnGround = false;
+            bus.transform.position = new Vector3(bus.transform.position.x, gameObject.transform.position.y + height, bus.transform.position.z);
+        }
+
+        // Update is called once per frame
+        void Update()
+        {
+            if (bus.transform.position.y <= gameObject.transform.position.y )
+            {
+                if(!isOnGround)
+                {
+                    isOnGround = true;
+                    // バスが地面についたときに、バスのSEを再生する
+                    //SoundManager.Instance.PlaySE("BusSE");
+                    Rigidbody2D rigidbody = bus.GetComponent<Rigidbody2D>();
+                    rigidbody.linearVelocity *= -bounceHeight;
+                    // 落ちて止まる地点より少しだけ高くする
+                    bus.transform.position = new Vector3(bus.transform.position.x, gameObject.transform.position.y+bounceHeight, bus.transform.position.z);
+                    return;
+                }
+                else
+                {
+                    Vector3 settingposition = new Vector3(bus.transform.position.x, gameObject.transform.position.y, bus.transform.position.z);
+                    bus.transform.position = settingposition;
+                    Rigidbody2D busRigidbody = bus.GetComponent<Rigidbody2D>();
+                    busRigidbody.gravityScale = 0;
+                    busRigidbody.linearVelocity = Vector2.zero;
+                }
+            }
         }
     }
 }
