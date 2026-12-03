@@ -33,7 +33,8 @@ public class Tent : MonoBehaviour
     [SerializeField] float flashTime = 0.4f;
     // UIが点滅中かを示す変数
     [SerializeField] bool flashIsOn = false;
-
+    // バスの出現アニメーションを制御するための変数
+    [SerializeField] GameObject appearingBus;
     void Start()
     {
         rescueeInThis = 0;
@@ -113,6 +114,7 @@ public class Tent : MonoBehaviour
                 // 救助完了 
                 Debug.Log("要救助者が全員救助されました。");
                 rescueeGauge.maxValue = maxRescuee;
+                appearingBus.SetActive(false);
                 // プレイヤーに経験値を与える処理
             }
         }
@@ -143,6 +145,7 @@ public class Tent : MonoBehaviour
             isRescuing = true;
             gaugeImage.color = rescuingGaugeColor;
             backGroundImage.color = escortingGaugeColor;
+            appearingBus.SetActive(true);
         }
     }
     public int GetRescueeCount()
