@@ -254,15 +254,19 @@ namespace VirusRescue
             swordView.ResetView();
         }
 
-        private void OnTriggerEnter2D(Collider2D collision)
+        private void OnTriggerEnter2D(Collider2D other)
         {
             // ここに攻撃時の処理を書く
+            if(other.TryGetComponent(out IDamageable damageable))
+            {
+                damageable.TakeDamage(baseAttackPower * playerStatus.AttackMultiplier);
+            }
 
             // 以下お試し用(後で消す)
-            Trial trial = collision.GetComponent<Trial>();
+            Trial trial = other.GetComponent<Trial>();
             if (trial != null)
             {
-                effectsManager.ShowEffect(transform.position,collision.transform.position);
+                effectsManager.ShowEffect(transform.position,other.transform.position);
             }
         }
     }
