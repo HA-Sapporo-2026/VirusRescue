@@ -49,6 +49,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VirusRescue.Rescuee
   callTimer: 0
   callTime: 5
+  variant: 0
 --- !u!212 &5173930384010118491
 SpriteRenderer:
   serializedVersion: 2

@@ -14,6 +14,14 @@ public class Tent : MonoBehaviour
     // 要救助者1人分のタイマーの値を設定する変数
     [SerializeField] float timePerARescuee = 3.0f;
     [SerializeField] bool isRescuing = false;
+    // ゲージの画像を入れておく変数
+    [SerializeField] Image gaugeImage;
+    // ゲージ背景の画像を入れておく変数
+    [SerializeField] Image backGroundImage;
+    // 中に要救助者が入っているときのゲージの色を設定する変数
+    [SerializeField] Color escortingGaugeColor;
+    // 救助要請イベント中のゲージの色を設定する変数
+    [SerializeField] Color rescuingGaugeColor;
     /// <summary>
     /// インタラクトボタンをわかりやすくするため、
     /// UIを点滅させボタン・キーを伝えます。
@@ -33,6 +41,8 @@ public class Tent : MonoBehaviour
         rescueeGauge.value = rescueeInThis;
         interactTutorial.SetActive(false);
         flashIsOn = false;
+        gaugeImage.color = escortingGaugeColor;
+        backGroundImage.color = rescuingGaugeColor;
     }
     /// <summary>
     /// Is Triggerの当たり判定にプレイヤーが触れたら、
@@ -75,7 +85,7 @@ public class Tent : MonoBehaviour
                 flashTimer = 0f;
             }
         }
-        if (rescueeInThis <= 0)
+        if (rescueeInThis <= 0 && timerToRescue <= 0)
         {
             rescueeGauge.gameObject.SetActive(false);
             isRescuing = false;
@@ -86,15 +96,23 @@ public class Tent : MonoBehaviour
         }
         if(isRescuing)
         {
-            Debug.Log("要救助者が救助中です。残り時間: " + timerToRescue + "秒");
+            // ゲージの色は状態の指定された色に、
+            // 背景は逆の状態の色にする
         }
         if (timerToRescue > 0)
         {
             timerToRescue -= Time.deltaTime;
-            if(timerToRescue <= 0)
+            rescueeGauge.value = timerToRescue;
+            if (timerToRescue <= 0)
             {
+                // ゲージの色は状態の指定された色に、
+                // 背景は逆の状態の色にする
+                gaugeImage.color = escortingGaugeColor;
+                backGroundImage.color = rescuingGaugeColor;
+                
                 // 救助完了 
                 Debug.Log("要救助者が全員救助されました。");
+                rescueeGauge.maxValue = maxRescuee;
                 // プレイヤーに経験値を与える処理
             }
         }
@@ -119,8 +137,12 @@ public class Tent : MonoBehaviour
         if (!isRescuing && rescueeInThis > 0)
         {
             timerToRescue = timePerARescuee * rescueeInThis;
+            rescueeGauge.maxValue = timerToRescue;
+            rescueeGauge.value = timerToRescue;
             rescueeInThis = 0;
             isRescuing = true;
+            gaugeImage.color = rescuingGaugeColor;
+            backGroundImage.color = escortingGaugeColor;
         }
     }
     public int GetRescueeCount()

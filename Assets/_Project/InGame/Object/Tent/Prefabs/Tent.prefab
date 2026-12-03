@@ -681,15 +681,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tent
   rescueeGauge: {fileID: 948630477351572105}
-  interactTutorial: {fileID: 3441901251887605767}
-  flashTimer: 0
-  flashTime: 0.4
-  flashIsOn: 0
   rescueeInThis: 0
   maxRescuee: 15
   timerToRescue: 0
   timePerARescuee: 5
   isRescuing: 0
+  gaugeImage: {fileID: 7219524330958769965}
+  backGroundImage: {fileID: 5164179551543885819}
+  escortingGaugeColor: {r: 0.5764706, g: 0.9607844, b: 0, a: 1}
+  rescuingGaugeColor: {r: 0.7372549, g: 0.5254902, b: 0.7490196, a: 1}
+  interactTutorial: {fileID: 3441901251887605767}
+  flashTimer: 0
+  flashTime: 0.4
+  flashIsOn: 0
 --- !u!1 &3441901251887605767
 GameObject:
   m_ObjectHideFlags: 0
