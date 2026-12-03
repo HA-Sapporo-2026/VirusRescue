@@ -8,10 +8,10 @@ namespace VirusRescue
     {
         // このスクリプトはカメラ外のPlayerから一定距離にいる要救助者(Human)を、
         // 何らかのマークで表示するためのものです。
-        public GameObject player;
+        [SerializeField] GameObject player;
 
         // 表示されるマーク
-        public RescueeDirection directionPrefab;
+        [SerializeField] RescueeDirection directionPrefab;
 
         public RescueeDirection[] direction;
 
@@ -21,22 +21,14 @@ namespace VirusRescue
             player = GameObject.FindWithTag("Player");
             // 指定された最大人数分の配列を生成する
             direction = new RescueeDirection[RescueeManager.Instance.GetMaxCanAppear()];
-            for (int i = 0; i < 1; i++)
+            for (int j = 0; j < direction.Length; j++)
             {
-                // このループで生成するプレハブを取得する
-                //DisplayPrefab = prefabs[i];
+                // Object.Instantiateを使用して
+                // 要救助者オブジェクトを自動的に生成する
+                direction[j] = Instantiate(directionPrefab);
 
-                for (int j = 0; j < direction.Length; j++)
-                {
-                    int index = j + (i * direction.Length);
-
-                    // Object.Instantiateを使用して
-                    // 要救助者オブジェクトを自動的に生成する
-                    direction[index] = Instantiate(directionPrefab);
-
-                    // 要救助者オブジェクトを非アクティブにする
-                    direction[index].gameObject.SetActive(false);
-                }
+                // 要救助者オブジェクトを非アクティブにする
+                direction[j].gameObject.SetActive(false);
             }
         }
         // 方角を示すべき要救助者を検索する関数
