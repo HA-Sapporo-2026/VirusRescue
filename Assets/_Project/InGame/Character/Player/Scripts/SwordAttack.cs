@@ -10,8 +10,11 @@ namespace VirusRescue
     public class SwordAttack : MonoBehaviour
     {
         VirusRescue.PlayerStatus playerStatus;
-
+        VirusRescue.EffectManager effectsManager;
         BoxCollider2D boxCollider;
+
+        // 変更点
+        [SerializeField] Camera mainCam;
 
         [SerializeField] VirusRescue.SwordView swordView;
         [SerializeField] VirusRescue.AttackChargeGauge attackChargeGauge;
@@ -62,6 +65,11 @@ namespace VirusRescue
 
             // 剣は最初非表示
             gameObject.SetActive(false);
+        }
+
+        void Start()
+        {
+            effectsManager = FindAnyObjectByType<VirusRescue.EffectManager>();
         }
 
         void OnEnable()
@@ -151,8 +159,10 @@ namespace VirusRescue
             else
             {
                 Vector2 mouseScreenPos = mousePosRef.action.ReadValue<Vector2>();
-                Vector2 screenCenter = new Vector2(Screen.width / 2.0f, Screen.height / 2.0f);
-                Vector2 direction = (mouseScreenPos - screenCenter).normalized;
+                //Vector2 screenCenter = new Vector2(Screen.width / 2.0f, Screen.height / 2.0f);
+                // 変更点
+                Vector2 playerScreenPos = mainCam.WorldToScreenPoint(transform.parent.position);
+                Vector2 direction = (mouseScreenPos - playerScreenPos).normalized;
 
                 SwordRotation(direction);
             }
@@ -247,6 +257,13 @@ namespace VirusRescue
         private void OnTriggerEnter2D(Collider2D collision)
         {
             // ここに攻撃時の処理を書く
+
+            // 以下お試し用(後で消す)
+            Trial trial = collision.GetComponent<Trial>();
+            if (trial != null)
+            {
+                effectsManager.ShowEffect(transform.position,collision.transform.position);
+            }
         }
     }
 }
