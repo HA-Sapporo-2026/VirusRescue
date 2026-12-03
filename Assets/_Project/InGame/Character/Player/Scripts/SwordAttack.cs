@@ -14,6 +14,7 @@ namespace VirusRescue
         BoxCollider2D boxCollider;
 
         [SerializeField] VirusRescue.SwordView swordView;
+        [SerializeField] VirusRescue.AttackChargeGauge attackChargeGauge;
 
         // チャージ用のタイマー
         public float ChargeTimer { get; private set; } = 0.0f;
@@ -91,11 +92,18 @@ namespace VirusRescue
 
             // 剣の見た目を変える
             swordView.ChangeView();
+
+            // ゲージを表示する
+            attackChargeGauge.SetChargeGauge();
         }
 
         public void GetChargeTime()
         {
             IsCharging = false;
+            // ゲージを非表示
+            attackChargeGauge.HideChargeGauge();
+
+            // 時間を一時的に保存
             float chargeTime = ChargeTimer;
             ChargeTimer = 0.0f;
 
