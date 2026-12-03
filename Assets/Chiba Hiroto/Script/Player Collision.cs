@@ -18,20 +18,13 @@ public class PlayerCollision : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        Human human = collision.gameObject.GetComponent<Human>();
-        if (collision.gameObject.tag == "Human")
+        //Human human = collision.gameObject.GetComponent<Human>();
+        VirusRescue.Rescuee rescuee = collision.gameObject.GetComponent<VirusRescue.Rescuee>();
+        //Debug.Log("Human");
+        if (rescuee != null)
         {
-            //if (human != null)
-            //{
-            //    if (human.thereIsWall)
-            //        return;
-            //}
-            //Debug.Log("Human");
-            if (human != null)
-            {
-                //if (human.isHere)
-                status.Escort(collision);
-            }
+            //if (human.isHere)
+            status.Escort(collision);
         }
         else if (collision.gameObject.tag == "Tent")
         {
@@ -41,7 +34,7 @@ public class PlayerCollision : MonoBehaviour
         else if (collision.gameObject.tag == "Heli")
         {
             //Debug.Log("Heli");
-            status.Clear = true;
+            status.clear = true;
             //status.Escape(collision);
         }
         else if (collision.gameObject.tag == "Enemy")

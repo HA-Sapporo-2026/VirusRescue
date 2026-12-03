@@ -20,8 +20,8 @@ public class ResultChanger : MonoBehaviour
     {
         if (player != null)
         {
-            score = player.Score;
-            saved = player.Saved;
+            score = player.score;
+            saved = player.saved;
         }
     }
 }
