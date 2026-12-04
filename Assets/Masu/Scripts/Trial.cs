@@ -3,9 +3,10 @@ using UnityEngine;
 [RequireComponent(typeof(BoxCollider2D))]
 public class Trial: MonoBehaviour
 {
+    [SerializeField] VirusRescue.SerumManager serumManager;
     // お試し用スクリプト
-    private void OnCollisionEnter2D(Collision2D collision)
+    private void OnTriggerEnter2D(Collider2D collision)
     {
-        //gameObject.SetActive(false);
+        serumManager.CreateSerum(5);
     }
 }

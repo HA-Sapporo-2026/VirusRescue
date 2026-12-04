@@ -56,7 +56,7 @@ namespace VirusRescue
         public void Cure(float heal)
         {
             // 最大HPを超えないように回復する
-            Current += Mathf.Max(Current + heal, max);
+            Current = Mathf.Min(Current + heal, max);
         }
     }
 }

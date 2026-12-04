@@ -620,6 +620,8 @@ GameObject:
   - component: {fileID: 2491517481602820617}
   - component: {fileID: 5816933026622440882}
   - component: {fileID: 1266102721670358382}
+  - component: {fileID: 2763897483350661247}
+  - component: {fileID: 6517728261728484979}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -780,6 +782,33 @@ MonoBehaviour:
   smallColor: {r: 0.037659764, g: 1, b: 0, a: 1}
   mediumColor: {r: 1, g: 0.99835134, b: 0, a: 1}
   maxColor: {r: 1, g: 0, b: 0, a: 1}
+--- !u!114 &2763897483350661247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6690932774402519918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7964418bd1097e40bbd857f40ccf895, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VirusRescue.PlayerHealth
+  max: 100
+  virusDamage: 1
+--- !u!114 &6517728261728484979
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6690932774402519918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8dfe4553debd684fa93b1bfaf79ffec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VirusRescue.SerumManager
+  serumActionRef: {fileID: -1565202156469431743, guid: eacc911edde72c5418c5f753e766b4fa, type: 3}
 --- !u!1 &6977186854625756787
 GameObject:
   m_ObjectHideFlags: 0
