@@ -9,11 +9,12 @@ namespace VirusRescue
     {
         VirusRescue.PlayerStatus playerStatus;
         VirusRescue.PlayerHealth playerHealth;
+        [SerializeField] InputActionReference serumActionRef;
+        // 血清の完成度
+        float serumProgress = 0.0f;
         // 現在の血清所持数
         // (UI表示するかもしれないので、念のためプロパティ)
         public int CurrentSerums { get; private set; } = 1;
-        float serumProgress = 0.0f;
-        [SerializeField] InputActionReference serumActionRef;
 
         private void Awake()
         {

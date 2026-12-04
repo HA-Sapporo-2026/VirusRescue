@@ -37,10 +37,7 @@ namespace VirusRescue
         {
             // プレイヤーレベルが99(最大)になっていたら、
             // ウイルスダメージが無効化されるので、falseを返す
-            if (playerStatus.Level >= 99)
-                return false;
-            else
-                return true;
+            return playerStatus.Level < 99;
         }
 
         protected override void OnDead()
