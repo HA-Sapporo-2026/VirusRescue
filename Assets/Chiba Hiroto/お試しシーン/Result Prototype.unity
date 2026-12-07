@@ -202,8 +202,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1693245208}
-        m_TargetAssemblyTypeName: VirusRescue.OutGameSelect, Assembly-CSharp
+      - m_Target: {fileID: 1693245210}
+        m_TargetAssemblyTypeName: VirusRescue.SceneLoader, Assembly-CSharp
         m_MethodName: DisableTitleCheck
         m_Mode: 1
         m_Arguments:
@@ -489,8 +489,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1693245208}
-        m_TargetAssemblyTypeName: VirusRescue.OutGameSelect, Assembly-CSharp
+      - m_Target: {fileID: 1693245210}
+        m_TargetAssemblyTypeName: VirusRescue.SceneLoader, Assembly-CSharp
         m_MethodName: EnableTitleCheck
         m_Mode: 1
         m_Arguments:
@@ -498,7 +498,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: gretqat
+          m_StringArgument: TitleScene
           m_BoolArgument: 0
         m_CallState: 1
 --- !u!114 &214128019
@@ -557,7 +557,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &294133314
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -628,7 +628,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 294133313}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
@@ -1146,6 +1146,81 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 603390680}
   m_CullTransparentMesh: 1
+--- !u!1 &635885376
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 635885377}
+  - component: {fileID: 635885379}
+  - component: {fileID: 635885378}
+  m_Layer: 5
+  m_Name: FadeImage
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &635885377
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 635885376}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 20, y: 12, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1706937017}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &635885378
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 635885376}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &635885379
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 635885376}
+  m_CullTransparentMesh: 1
 --- !u!1 &663421467
 GameObject:
   m_ObjectHideFlags: 0
@@ -1301,7 +1376,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &758495521
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1893,7 +1968,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1693245209}
-  - component: {fileID: 1693245208}
+  - component: {fileID: 1693245210}
   m_Layer: 0
   m_Name: SceneLoader
   m_TagString: Untagged
@@ -1901,7 +1976,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1693245208
+--- !u!4 &1693245209
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1693245207}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1693245210
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1918,22 +2008,7 @@ MonoBehaviour:
   titleCheckCanvas: {fileID: 294133316}
   fadeTime: 0.5
   fadeCanvas: {fileID: 1706937016}
-  fade: {fileID: 0}
---- !u!4 &1693245209
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1693245207}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  nextScene: 
 --- !u!1 &1706937013
 GameObject:
   m_ObjectHideFlags: 0
@@ -1946,7 +2021,6 @@ GameObject:
   - component: {fileID: 1706937016}
   - component: {fileID: 1706937015}
   - component: {fileID: 1706937014}
-  - component: {fileID: 1706937018}
   m_Layer: 5
   m_Name: FadeCanvas
   m_TagString: Untagged
@@ -2028,7 +2102,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 635885377}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -2036,24 +2111,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!114 &1706937018
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1706937013}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 448623d86f85950479f00cc5367d0ca9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FadeImage
-  m_Material: {fileID: 2100000, guid: d9d88d72d65d92d409606deefe2646d6, type: 2}
-  m_Color: {r: 0, g: 0, b: 0, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  maskTexture: {fileID: 0}
-  cutoutRange: 0
 --- !u!1 &1736192347
 GameObject:
   m_ObjectHideFlags: 0
@@ -2137,8 +2194,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1693245208}
-        m_TargetAssemblyTypeName: VirusRescue.SceneSelect, Assembly-CSharp
+      - m_Target: {fileID: 1693245210}
+        m_TargetAssemblyTypeName: VirusRescue.SceneLoader, Assembly-CSharp
         m_MethodName: DisableEndCheck
         m_Mode: 1
         m_Arguments:
@@ -2429,9 +2486,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VirusRescue.FadeOnLoad
   dontDestroyOnLoad: 0
-  time: 1
-  loadSceneName: 
-  fadeImage: {fileID: 1706937018}
+  fadeImage: {fileID: 635885378}
 --- !u!4 &1791341502
 Transform:
   m_ObjectHideFlags: 0
@@ -2530,8 +2585,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1693245208}
-        m_TargetAssemblyTypeName: VirusRescue.SceneSelect, Assembly-CSharp
+      - m_Target: {fileID: 1693245210}
+        m_TargetAssemblyTypeName: VirusRescue.SceneLoader, Assembly-CSharp
         m_MethodName: OnClickedEndGame
         m_Mode: 1
         m_Arguments:
@@ -2539,7 +2594,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: TitleScene
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1810972062
@@ -2663,8 +2718,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1693245208}
-        m_TargetAssemblyTypeName: VirusRescue.SceneSelect, Assembly-CSharp
+      - m_Target: {fileID: 1693245210}
+        m_TargetAssemblyTypeName: VirusRescue.SceneLoader, Assembly-CSharp
         m_MethodName: OnClickedLoadScene
         m_Mode: 5
         m_Arguments:
@@ -3175,8 +3230,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1693245208}
-        m_TargetAssemblyTypeName: VirusRescue.SceneSelect, Assembly-CSharp
+      - m_Target: {fileID: 1693245210}
+        m_TargetAssemblyTypeName: VirusRescue.SceneLoader, Assembly-CSharp
         m_MethodName: OnClickedLoadScene
         m_Mode: 5
         m_Arguments:
@@ -3186,7 +3241,7 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: Chiba Hiroto
           m_BoolArgument: 0
-        m_CallState: 1
+        m_CallState: 2
 --- !u!114 &2109805776
 MonoBehaviour:
   m_ObjectHideFlags: 0

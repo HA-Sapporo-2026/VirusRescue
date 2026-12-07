@@ -12,11 +12,15 @@ namespace VirusRescue
         [SerializeField] Canvas titleCheckCanvas; // タイトルに戻るかどうかの確認用のキャンバスを指定するための変数
         [SerializeField] float fadeTime; // フェード時間
         [SerializeField] Canvas fadeCanvas; // フェードイン・フェードアウトのキャンバスを指定するための変数
-        [SerializeField] Image fade; // フェードイン・フェードアウトの画像を指定するための変数
+        [SerializeField] string nextScene; // フェードイン・フェードアウトのキャンバスを指定するための変数
+        private void Start()
+        {
+            FadeOnLoad.Instance.FadeIn(fadeTime);
+        }
         public void OnClickedEndGame()
         {
-            StartCoroutine(FadeCoroutine(fadeTime));
-            StartCoroutine(EndGameCoroutine("EndScene", fadeTime));
+            FadeOnLoad.Instance.FadeOut(fadeTime, "End");
+            StartCoroutine(EndGameCoroutine("End", fadeTime));
         }
         public IEnumerator EndGameCoroutine(string sceneName, float fadeTime)
         {
@@ -25,20 +29,16 @@ namespace VirusRescue
         }
         public void OnClickedLoadScene(string sceneName)
         {
-            //StartCoroutine(FadeCoroutine(fadeTime));
-            FadeOnLoad.Instance.FadeIn(fadeTime);
+            FadeOnLoad.Instance.FadeOut(fadeTime, nextScene);
             StartCoroutine(LoadSceneCoroutine(sceneName, fadeTime));
         }
         public IEnumerator LoadSceneCoroutine(string sceneName, float fadeTime)
         {
             yield return new WaitForSeconds(fadeTime); // 指定された時間待機
+            if (sceneName == "End")
+                UnityEditor.EditorApplication.isPlaying = false;
+            else
             UnityEngine.SceneManagement.SceneManager.LoadScene(sceneName);
-        }
-        public IEnumerator FadeCoroutine(float fadeTime)
-        {
-            fadeCanvas.gameObject.SetActive(true);
-            fade.color = new Color(0f, 0f, 0f ,fade.color.a - Time.deltaTime);
-            yield return new WaitForSeconds(fadeTime);
         }
         public void EnableEndCheck()
         {

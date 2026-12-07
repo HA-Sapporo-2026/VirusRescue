@@ -1,47 +1,37 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace VirusRescue
 {
     public class FadeOnLoad : SingletonMonoBehaviour<FadeOnLoad>
     {
-        float timer;
-        [SerializeField] float time;
-        [SerializeField] string loadSceneName;
-        [SerializeField] FadeImage fadeImage;
-        public IEnumerator FadeInCoroutine(float time, System.Action action)
+        [SerializeField] Image fadeImage;
+        public void FadeOut(float duration, string sceneName)
         {
-            float endTime = Time.timeSinceLevelLoad + time * (fadeImage.Range);
+            fadeImage.gameObject.SetActive(true);
+            StartCoroutine(Fade(0, 1, duration, SceneLoader.Instance.LoadSceneCoroutine(sceneName, duration)));
 
-            var endFrame = new WaitForEndOfFrame();
-
-            while (Time.timeSinceLevelLoad <= endTime)
-            {
-                fadeImage.Range = (endTime - Time.timeSinceLevelLoad) / time;
-                yield return endFrame;
-            }
-            fadeImage.Range = 0;
-            if(action != null)
-            {
-                action();
-            }
         }
-        //public Coroutine FadeIn(float time, Action action)
-        //{
-        //    StopAllCoroutines();
-        //    return StartCoroutine(FadeInCoroutine(time, action));
-        //}
-        public Coroutine FadeIn(float time)
+        public void FadeIn(float duration)
         {
-            //return FadeIn(time/*, null*/);
-                StopAllCoroutines();
-                return StartCoroutine(FadeInCoroutine(time, null));
+            fadeImage.gameObject.SetActive(true);
+            StartCoroutine(Fade(1, 0, duration, null));
         }
-        public Coroutine FadeInCoroutine(float time)
+        private IEnumerator Fade(float startAlpha, float endAlpha, float duration, IEnumerator load)
         {
-            StopAllCoroutines();
-            return StartCoroutine(SceneLoader.Instance.FadeCoroutine(time));
+            float elapsed = 0f;
+            while (elapsed < duration)
+            {
+                elapsed += Time.deltaTime;
+                fadeImage.color = new Color(0f,0f,0f,Mathf.Lerp(startAlpha, endAlpha, elapsed / duration));
+                if (Mathf.Lerp(startAlpha, endAlpha, elapsed / duration) <= 0)
+                    fadeImage.gameObject.SetActive(false);
+                yield return null;
+            }
+            if (load != null)
+                StartCoroutine(load);
         }
     }
 }
