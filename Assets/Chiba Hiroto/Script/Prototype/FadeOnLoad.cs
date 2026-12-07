@@ -1,6 +1,6 @@
+using System;
+using System.Collections;
 using UnityEngine;
-using UnityEngine.UI;
-using VirusRescue;
 
 namespace VirusRescue
 {
@@ -9,24 +9,39 @@ namespace VirusRescue
         float timer;
         [SerializeField] float time;
         [SerializeField] string loadSceneName;
-        [SerializeField] Image fadeImage;
-        void Update()
+        [SerializeField] FadeImage fadeImage;
+        public IEnumerator FadeInCoroutine(float time, System.Action action)
         {
-			if(timer > 0)
-			{
-				timer -= Time.deltaTime;
-                if (timer <= 0)
-                {
-                    Load(loadSceneName);
-                }
-			}
+            float endTime = Time.timeSinceLevelLoad + time * (fadeImage.Range);
+
+            var endFrame = new WaitForEndOfFrame();
+
+            while (Time.timeSinceLevelLoad <= endTime)
+            {
+                fadeImage.Range = (endTime - Time.timeSinceLevelLoad) / time;
+                yield return endFrame;
+            }
+            fadeImage.Range = 0;
+            if(action != null)
+            {
+                action();
+            }
         }
-        public void Load(string sceneName)
+        //public Coroutine FadeIn(float time, Action action)
+        //{
+        //    StopAllCoroutines();
+        //    return StartCoroutine(FadeInCoroutine(time, action));
+        //}
+        public Coroutine FadeIn(float time)
         {
-            if (sceneName == "End")
-                SceneLoader.Instance.OnClickedEndGame();
-            else
-                SceneLoader.Instance.OnClickedLoadScene(sceneName);
+            //return FadeIn(time/*, null*/);
+                StopAllCoroutines();
+                return StartCoroutine(FadeInCoroutine(time, null));
         }
-	}
+        public Coroutine FadeInCoroutine(float time)
+        {
+            StopAllCoroutines();
+            return StartCoroutine(SceneLoader.Instance.FadeCoroutine(time));
+        }
+    }
 }

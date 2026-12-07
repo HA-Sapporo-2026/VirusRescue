@@ -15,6 +15,7 @@ namespace VirusRescue
         [SerializeField] Image fade; // フェードイン・フェードアウトの画像を指定するための変数
         public void OnClickedEndGame()
         {
+            StartCoroutine(FadeCoroutine(fadeTime));
             StartCoroutine(EndGameCoroutine("EndScene", fadeTime));
         }
         public IEnumerator EndGameCoroutine(string sceneName, float fadeTime)
@@ -24,7 +25,8 @@ namespace VirusRescue
         }
         public void OnClickedLoadScene(string sceneName)
         {
-            StartCoroutine(FadeCoroutine(fadeTime));
+            //StartCoroutine(FadeCoroutine(fadeTime));
+            FadeOnLoad.Instance.FadeIn(fadeTime);
             StartCoroutine(LoadSceneCoroutine(sceneName, fadeTime));
         }
         public IEnumerator LoadSceneCoroutine(string sceneName, float fadeTime)
@@ -35,7 +37,8 @@ namespace VirusRescue
         public IEnumerator FadeCoroutine(float fadeTime)
         {
             fadeCanvas.gameObject.SetActive(true);
-            yield return new FadeUI();
+            fade.color = new Color(0f, 0f, 0f ,fade.color.a - Time.deltaTime);
+            yield return new WaitForSeconds(fadeTime);
         }
         public void EnableEndCheck()
         {
