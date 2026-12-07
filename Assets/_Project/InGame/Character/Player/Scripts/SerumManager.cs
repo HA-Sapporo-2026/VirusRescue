@@ -9,6 +9,7 @@ namespace VirusRescue
     {
         VirusRescue.PlayerStatus playerStatus;
         VirusRescue.PlayerHealth playerHealth;
+        [SerializeField] VirusRescue.SerumIconManager serumIconManager;
         [SerializeField] InputActionReference serumActionRef;
         // 血清の完成度
         float serumProgress = 0.0f;
@@ -49,12 +50,15 @@ namespace VirusRescue
         {
             serumProgress += progress;
             Debug.Log($"血清完成度:{serumProgress}");
+            serumIconManager.SetSerumProgress(serumProgress);
 
             if (serumProgress >= 100.0f)
             {
                 CurrentSerums = Mathf.Min(CurrentSerums + 1, playerStatus.Serums);
                 serumProgress -= 100.0f;
                 Debug.Log($"血清完成！現在の所持数:{CurrentSerums}");
+                serumIconManager.IncreaseSerumImage();
+                serumIconManager.SetSerumProgress(serumProgress);
             }
         }
 
@@ -67,6 +71,7 @@ namespace VirusRescue
                 playerHealth.Cure(playerStatus.SerumRecovery);
                 --CurrentSerums;
                 Debug.Log($"血清を使用しました。現在の所持数:{CurrentSerums}");
+                serumIconManager.DecreaseSerumImage();
             }
             else
             {
