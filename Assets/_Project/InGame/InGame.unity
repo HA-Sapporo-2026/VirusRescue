@@ -2170,6 +2170,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2493225456069020735, guid: 848751468bce1ca4daa60eec796901f2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3687635118179914144, guid: 848751468bce1ca4daa60eec796901f2, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
