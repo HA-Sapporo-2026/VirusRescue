@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2493225456069020735}
   - component: {fileID: 9169938419172085292}
+  - component: {fileID: 4276115901360936790}
   m_Layer: 0
   m_Name: Renderer
   m_TagString: Untagged
@@ -91,6 +92,28 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!95 &4276115901360936790
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 133248326564273465}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 098b09d72d797fe41935306641100584, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &700783262607167190
 GameObject:
   m_ObjectHideFlags: 0
@@ -808,6 +831,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8dfe4553debd684fa93b1bfaf79ffec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VirusRescue.SerumManager
+  serumIconManager: {fileID: 0}
   serumActionRef: {fileID: -1565202156469431743, guid: eacc911edde72c5418c5f753e766b4fa, type: 3}
 --- !u!1 &6977186854625756787
 GameObject:
