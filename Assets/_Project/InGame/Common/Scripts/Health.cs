@@ -19,27 +19,30 @@ namespace VirusRescue
         /// <summary>
         /// ダメージを受ける関数
         /// </summary>
-        public void TakeDamage(float damage)
+        public bool TakeDamage(float damage)
         {
             if (!CanDamage())
             {
                 Debug.Log("ダメージを受けられません。");
-                return;
+                return false;
             }
 
             if (damage < 0)
             {
                 Debug.LogWarning("ダメージが0未満です。");
-                return;
+                return false;
             }
             Debug.Log("ダメージ前 HP: " + Current);
             Current = Mathf.Max(0, Current - damage);
+            OnDamaged(damage);
             Debug.Log("ダメージ後 HP: " + Current);
             if (Current <= 0)
             {
                 // 死亡処理
                 OnDead();
+                return true;
             }
+            return false;
         }
         /// <summary>
         /// このスクリプトがついたオブジェクトが
@@ -51,11 +54,19 @@ namespace VirusRescue
             return true;
         }
         /// <summary>
+        /// ダメージを受けた時呼ぶ関数
+        /// </summary>
+        protected virtual void OnDamaged(float damage)
+        {
+
+        }
+        /// <summary>
         /// 死亡時の処理を行う関数
         /// </summary>
         protected virtual void OnDead()
         {
             Debug.Log("死亡");
+            gameObject.SetActive(false);
         }
     }
 }
