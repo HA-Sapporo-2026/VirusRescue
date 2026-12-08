@@ -11,11 +11,13 @@ public class PlayerStatus : MonoBehaviour
     public int nowEscorted = 0;
 
     // 今、連れている要救助者の人数
-    public int EscortedHumanNum = 0;
+    public int escortedHumanNum = 0;
 
     // 救助した人の現在Hp
     public int[] escorted_Hp;
 
+    // 連れられる要救助者の最大数
+    [SerializeField] int maxCanEscort;
 
     // 救助した人のHp初期化用変数
     public int human_Hp = 5;
@@ -23,16 +25,16 @@ public class PlayerStatus : MonoBehaviour
     public int human_damage = 1;
 
     // レベルアップに使う経験値
-    public int Experience = 0;
+    public int experience = 0;
 
     // 要救助者を避難させて稼ぐスコア
-    public int Score = 0;
+    public int score = 0;
 
-    public int Saved = 0;
+    public int saved = 0;
     // 要救助者一人当たりの経験値
-    public int ExpFor_A_Human = 200;
+    public int expFor_A_Human = 200;
     // 要救助者一人当たりのスコア
-    public int ScoreFor_A_Human = 200;
+    public int scoreFor_A_Human = 200;
 
     public StatusDisplay status_Display;
 
@@ -43,20 +45,16 @@ public class PlayerStatus : MonoBehaviour
 
     public int levelUpBorder = 500;
 
-    // レベルボーダーの上昇量
-    //public int BorderUpValue = 200;
-
     // 次のレベルが10の倍数だった時
-    public int BorderOnTen = 1000;
+    public int borderOnTen = 1000;
     // 次のレベルが5の倍数だった時
-    public int BorderOnFive = 800;
+    public int borderOnFive = 800;
     // 次のレベルが上記に当てはまらなかったとき
-    public int BorderOnOthers = 500;
+    public int borderOnOthers = 500;
 
-    public bool Clear = false;
+    public bool clear = false;
 
     public PlayerMove playerMove;
-    //public PlayerAttack playerAttack;
     public Sword sword;
     public CameraMoving cameraMoving;
     public PlayerAttack playerAttack;
@@ -64,16 +62,13 @@ public class PlayerStatus : MonoBehaviour
 
     public AudioSource audioSource;
     public AudioClip levelUp;
-    //public SceneManager sceneManager;
-    //public static bool GameOver = false;
-    //public static PlayerStatus Instance { get; private set; }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         humanManager = FindAnyObjectByType<HumanManager>();
         status_Display = FindAnyObjectByType<StatusDisplay>();
         cameraMoving = FindAnyObjectByType<CameraMoving>();
-        escorted_Hp = new int[200/*humanManager.maxHuman * 6*/];
+        escorted_Hp = new int[maxCanEscort];
         for (int i = 0; i < escorted_Hp.Length; i++)
         {
             escorted_Hp[i] = -99;
@@ -90,7 +85,7 @@ public class PlayerStatus : MonoBehaviour
         Pause pause = FindAnyObjectByType<Pause>();
         if(pause.Paused)    return;
         //スコア
-        status_Display.score_Num.text = Score.ToString();
+        status_Display.score_Num.text = score.ToString();
         //連れている要救助者の人数
         nowEscorted = 0;
         for (int i = 0; i < escorted_Hp.Length; i++)
@@ -102,34 +97,34 @@ public class PlayerStatus : MonoBehaviour
         }
         status_Display.human_Num.text =
             nowEscorted.ToString();
-        EscortedHumanNum = nowEscorted;
+        escortedHumanNum = nowEscorted;
         nowEscorted = 0;
         //レベル
 
         if ((playerLevel + 1) % 10 == 0)
         {
-            levelUpBorder = BorderOnTen;
+            levelUpBorder = borderOnTen;
         }
         else if ((playerLevel + 1) % 5 == 0)
         {
-            levelUpBorder = BorderOnFive;
+            levelUpBorder = borderOnFive;
         }
         else
         {
-            levelUpBorder = BorderOnOthers;
+            levelUpBorder = borderOnOthers;
         }
-        if (Experience >= levelUpBorder)
+        if (experience >= levelUpBorder)
         {
             playerLevel++;
             LevelUpStatusUp(playerLevel);
 
             if (playerLevel % 10 == 0)
             {
-                BorderOnTen += 500;
-                BorderOnFive += 500;
-                BorderOnOthers += 500;
+                borderOnTen += 500;
+                borderOnFive += 500;
+                borderOnOthers += 500;
             }
-            Experience -= levelUpBorder;
+            experience -= levelUpBorder;
             //levelUpBorder += BorderUpValue;
         }
         status_Display.pl_level.text =
@@ -151,14 +146,24 @@ public class PlayerStatus : MonoBehaviour
     }
     public void Escape(Collider2D tent)
     {
-        for (int i = 0; i < escorted_Hp.Length; i++)
+        Tent tentScript = tent.gameObject.GetComponent<Tent>();
+        if (tentScript != null)
         {
-            if (escorted_Hp[i] > 0)
+            for (int i = 0; i < escorted_Hp.Length; i++)
             {
-                escorted_Hp[i] = -99;
-                Experience += ExpFor_A_Human;
-                Score += ScoreFor_A_Human;
-                Saved++;
+                if (escorted_Hp[i] > 0)
+                {
+                    if(tentScript.GetRescueeCount() >= tentScript.GetMaxRescuee())
+                    {
+                        Debug.Log("テントが満員です");
+                        return;
+                    }
+                    escorted_Hp[i] = -99;
+                    experience += expFor_A_Human;
+                    score += scoreFor_A_Human;
+                    saved++;
+                    tentScript.PlusRescuee(1);
+                }
             }
         }
     }
@@ -187,7 +192,7 @@ public class PlayerStatus : MonoBehaviour
             {
                 nowEscorted++;
             }
-            if (nowEscorted >= humanManager.maxHuman/*escorted_Hp.Length*/)
+            if (nowEscorted >= escorted_Hp.Length)
             {
                 Debug.Log("まんいんです");
             }

@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using VirusRescue;
 
 public class HelpDisplayManager : MonoBehaviour
 {
@@ -19,15 +20,15 @@ public class HelpDisplayManager : MonoBehaviour
 
     // 表示するマークの最大数
     // HumanManagerのmaxHumanで調整します
-    public int maxDisplay;
+    //public int maxDisplay;
 
-    public HumanManager humanManager;
+    //public HumanManager humanManager;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        maxDisplay = humanManager.maxHuman * 6;
+        Player = GameObject.FindWithTag("Player");
         // 指定された最大人数分の配列を生成する
-        displays = new HelpDisplay[maxDisplay];
+        displays = new HelpDisplay[RescueeManager.Instance.GetMaxCanAppear()];
 
         // 要救助者用のプレハブを一つの配列に格納する
         HelpDisplay[] prefabs =
@@ -35,11 +36,11 @@ public class HelpDisplayManager : MonoBehaviour
         for (int i = 0; i < 1; i++)
         {
             // このループで生成するプレハブを取得する
-            DisplayPrefab = prefabs[i];
+            //DisplayPrefab = prefabs[i];
 
-            for (int j = 0; j < maxDisplay; j++)
+            for (int j = 0; j < displays.Length; j++)
             {
-                int index = j + (i * maxDisplay);
+                int index = j + (i * displays.Length);
 
                 // Object.Instantiateを使用して
                 // 要救助者オブジェクトを自動的に生成する
@@ -55,15 +56,15 @@ public class HelpDisplayManager : MonoBehaviour
     {
         for (int i = 0; i < displays.Length; i++)
         {
-            if (humanManager.human[i] != null)
-            if (humanManager.human[i].gameObject.activeInHierarchy/*enabled*/ &&
-                !humanManager.human[i].isTargeted)
+            if (RescueeManager.Instance.Rescuees[i] != null)
+            if (RescueeManager.Instance.Rescuees[i].gameObject.activeInHierarchy
+                    && !RescueeManager.Instance.Rescuees[i].IsTargeted)
             {
                 displays[i].gameObject.SetActive(true);
-                displays[i].targetHuman = humanManager.human[i].gameObject;
-                humanManager.human[i].isTargeted = true;
+                displays[i].targetHuman = RescueeManager.Instance.Rescuees[i].gameObject;
+                RescueeManager.Instance.Targeted(i);
                 displays[i].isTarget = true;
-                return displays[i];
+                    return displays[i];
             }
             //else
             //{
@@ -78,6 +79,6 @@ public class HelpDisplayManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        GetDisplay();
+        //GetDisplay();
     }
 }

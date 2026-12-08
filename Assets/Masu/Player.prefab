@@ -444,6 +444,7 @@ MonoBehaviour:
       m_Action: Move
       m_Flags: 0
     m_Flags: 0
+    m_Priority: 0
   rb: {fileID: 2384525135982370885}
   moveSpeed: 5
 --- !u!114 &3695949253937665642
@@ -475,6 +476,7 @@ MonoBehaviour:
       m_Action: Attack
       m_Flags: 0
     m_Flags: 0
+    m_Priority: 0
   maxChargeTime: 2.1
   mediumChargeTime: 1.1
   smallChargeTime: 0.5
@@ -535,6 +537,7 @@ MonoBehaviour:
       m_Action: Input
       m_Flags: 0
     m_Flags: 0
+    m_Priority: 0
 --- !u!114 &2691772833082020566
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -548,7 +551,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::infectionManager
   infectionLevel: 0
+  serumRecover: 40
   maxInfectionLevel: 100
+  time: 2
   serumCount: 4
   serumProgress: 0
   serum: {fileID: 167906486284625487, guid: 456fed302507e2f4ea6a0e4d493302f9, type: 3}
@@ -572,6 +577,7 @@ MonoBehaviour:
       m_Action: Use Serum
       m_Flags: 0
     m_Flags: 0
+    m_Priority: 0
 --- !u!1 &4155787757342409002
 GameObject:
   m_ObjectHideFlags: 0
@@ -731,7 +737,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 1
+  m_PresetInfoIsWorld: 0
 --- !u!114 &5701830026592863729
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1043,11 +1049,16 @@ MonoBehaviour:
   maxAttack: 50
   attackAverage: 1
   critical: {fileID: 680596072301166909}
+  audioSource: {fileID: 0}
+  criticalAttack: {fileID: 0}
+  Attack: {fileID: 0}
+  slash: {fileID: 0}
   slashEffect: {fileID: 4083570879378322513}
   bloodPrefab: {fileID: 9184159155098224960, guid: 9cdfc660121ac674a848c28282ce0d4e, type: 3}
   attackTime: 0.5
   attackAngle: 180
   cl: {fileID: 7490216257001927172}
+  isAttack: 0
   swordVector: {x: 0, y: 0}
   mousePos: {x: 0, y: 0, z: 0}
   player: {fileID: 3984964624874386071}
@@ -1077,6 +1088,7 @@ MonoBehaviour:
       m_Action: Attack
       m_Flags: 0
     m_Flags: 0
+    m_Priority: 0
 --- !u!114 &680596072301166909
 MonoBehaviour:
   m_ObjectHideFlags: 0
