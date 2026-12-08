@@ -7,6 +7,6 @@ namespace VirusRescue
     /// </summary>
     public interface IDamageable
     {
-        void TakeDamage(float damage);
+        bool TakeDamage(float damage);
     }
 }
