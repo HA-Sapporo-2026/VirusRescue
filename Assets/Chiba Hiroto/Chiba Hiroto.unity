@@ -1211305,9 +1211305,17 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6460729968779734174, guid: f7fccc9dc0ec75a4f8f35663eb5ed1b1, type: 3}
+      propertyPath: weight
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6460729968779734174, guid: f7fccc9dc0ec75a4f8f35663eb5ed1b1, type: 3}
+      propertyPath: rigidbody
+      value: 
+      objectReference: {fileID: 2135028244}
     - target: {fileID: 6723622951239137945, guid: f7fccc9dc0ec75a4f8f35663eb5ed1b1, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7219524330958769965, guid: f7fccc9dc0ec75a4f8f35663eb5ed1b1, type: 3}
       propertyPath: m_FillAmount
@@ -1214416,7 +1214424,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6723622951239137945, guid: f7fccc9dc0ec75a4f8f35663eb5ed1b1, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7219524330958769965, guid: f7fccc9dc0ec75a4f8f35663eb5ed1b1, type: 3}
       propertyPath: m_FillAmount
@@ -1214742,7 +1214750,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6723622951239137945, guid: f7fccc9dc0ec75a4f8f35663eb5ed1b1, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7219524330958769965, guid: f7fccc9dc0ec75a4f8f35663eb5ed1b1, type: 3}
       propertyPath: m_FillAmount
@@ -1214943,6 +1214951,11 @@ Transform:
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2915412068322787947, guid: f7fccc9dc0ec75a4f8f35663eb5ed1b1, type: 3}
   m_PrefabInstance: {fileID: 1843426397}
+  m_PrefabAsset: {fileID: 0}
+--- !u!50 &2135028244 stripped
+Rigidbody2D:
+  m_CorrespondingSourceObject: {fileID: 1223889853039745368, guid: f7fccc9dc0ec75a4f8f35663eb5ed1b1, type: 3}
+  m_PrefabInstance: {fileID: 1216825637}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3139637900049020338
 PrefabInstance:
