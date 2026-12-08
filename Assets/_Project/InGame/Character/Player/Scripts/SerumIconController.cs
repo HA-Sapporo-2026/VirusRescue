@@ -4,9 +4,9 @@ using UnityEngine.UI;
 
 namespace VirusRescue
 {
-    public class SerumIconManager : MonoBehaviour
+    public class SerumIconController : MonoBehaviour
     {
-        [SerializeField] VirusRescue.SerumManager serumManager;
+        [SerializeField] VirusRescue.SerumController serumManager;
         // 完成度を表すSlider
         [SerializeField] Slider progressSlider;
         // 血清の画像

@@ -5,11 +5,11 @@ namespace VirusRescue
 {
     [RequireComponent(typeof(VirusRescue.PlayerStatus))]
     [RequireComponent(typeof(VirusRescue.PlayerHealth))]
-    public class SerumManager : MonoBehaviour
+    public class SerumController : MonoBehaviour
     {
         VirusRescue.PlayerStatus playerStatus;
         VirusRescue.PlayerHealth playerHealth;
-        [SerializeField] VirusRescue.SerumIconManager serumIconManager;
+        [SerializeField] VirusRescue.SerumIconController serumIconManager;
         [SerializeField] InputActionReference serumActionRef;
         // 血清の完成度
         float serumProgress = 0.0f;

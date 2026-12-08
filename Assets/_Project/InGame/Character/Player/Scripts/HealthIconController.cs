@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace VirusRescue
 {
-    public class HealthIconManager : MonoBehaviour
+    public class HealthIconController : MonoBehaviour
     {
         [SerializeField] VirusRescue.PlayerHealth playerHealth;
         [SerializeField] Image healthImage;
@@ -13,6 +13,11 @@ namespace VirusRescue
 
         void Start()
         {
+            if(sprites.Length != 6)
+            {
+                Debug.LogError("HP用のスプライトは6枚必要です。");
+            }
+
             UpdateHealthUI();
         }
 
@@ -32,12 +37,12 @@ namespace VirusRescue
                 healthImage.sprite = sprites[5];
             }
             // HPが20以下になったら、
-            else if(playerHealth.Current <= 20.0f)
+            else if (playerHealth.Current <= 20.0f)
             {
                 healthImage.sprite = sprites[4];
             }
             // HPが40以下になったら、
-            else if ( playerHealth.Current <= 40.0f)
+            else if (playerHealth.Current <= 40.0f)
             {
                 healthImage.sprite = sprites[3];
             }
