@@ -12,6 +12,11 @@ public class CallingBus : MonoBehaviour
     {
         interact.Enable();
     }
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if(collision.TryGetComponent<Tent>(out tent))
+        tent = collision.GetComponent<Tent>();
+    }
 
     // Update is called once per frame
     void Update()
@@ -19,7 +24,7 @@ public class CallingBus : MonoBehaviour
          if (interact.WasPressedThisFrame())
          {
             Debug.Log("バスを呼ぶボタンが押されました。");
-            tent.StartRescue();
+            VirusRescue.RescueRequestManager.Instance.OnRequested(tent);
          }
     }
 }
