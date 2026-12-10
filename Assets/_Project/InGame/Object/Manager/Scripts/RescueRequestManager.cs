@@ -40,7 +40,7 @@ namespace VirusRescue
         /// </summary>
         [SerializeField] float busPosition = 0.5f;
         [SerializeField] Slider timerGauge;
-        [SerializeField] ProtoStatus status;
+        [SerializeField] PlayerStatus status;
         private void Update()
         {
             if (rescueTimer > 0)
@@ -57,7 +57,7 @@ namespace VirusRescue
                     rescuingTent.EndRescue();
                     appearingBus.gameObject.SetActive(false);
                     // バスの退場アニメーションのゲームオブジェクトを有効化する処理
-
+                    status.IncreaseExperience(rescueExperience);
                     rescuingTent = null;
                 }
             }

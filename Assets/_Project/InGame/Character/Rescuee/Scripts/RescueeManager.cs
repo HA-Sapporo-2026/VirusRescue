@@ -157,5 +157,9 @@ namespace VirusRescue
         {
             Rescuees[num].OnTargeted();
         }
+        public void PlusRangeCanSelect()
+        {
+            rangeCanSelect++;
+        }
     }
 }
