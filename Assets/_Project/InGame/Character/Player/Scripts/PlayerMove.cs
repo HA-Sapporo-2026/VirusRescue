@@ -18,6 +18,8 @@ namespace VirusRescue
         // 移動速度
         [SerializeField] float baseSpeed = 5.0f;
 
+        public bool IsWalking { get; private set; }
+
         void Awake()
         {
             rigidbody = GetComponent<Rigidbody2D>();
@@ -43,6 +45,8 @@ namespace VirusRescue
             // PlayerStatusの移動倍率をかける
             var moveSpeed = baseSpeed * playerStatus.MoveMultiplier;
             rigidbody.linearVelocity = moveInput * moveSpeed;
+
+            IsWalking = (rigidbody.linearVelocityX != 0 || rigidbody.linearVelocityY != 0);
         }
     }
 }
