@@ -55,7 +55,6 @@ public class Tent : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            //interactTutorial.SetActive(true);
             FlashIsOn = true;
             flashTimer = 0f;
         }
