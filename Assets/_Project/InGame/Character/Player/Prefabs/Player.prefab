@@ -29,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 5, y: 5, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2290726462490576461}
@@ -83,7 +83,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2118851599361039600, guid: 3a9f3120df4ad4fdbb8d2640c5cf93c8, type: 3}
+  m_Sprite: {fileID: 6930725556940505708, guid: 84764670b5cec483fb220d2690c938d9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -214,7 +214,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 3.6, y: -0.3}
+  m_Offset: {x: 1.8, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -224,7 +224,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.8, y: 0.7}
+  m_Size: {x: 1.3, y: 0.45}
   m_EdgeRadius: 0
 --- !u!114 &7533877925267706454
 MonoBehaviour:
@@ -249,14 +249,14 @@ MonoBehaviour:
   maxAttack: 50
   attackAngle: 180
   attackTime: 1
-  normalSet: {x: 2.5, y: 0}
-  normalSize: {x: 1.5, y: 0.5}
-  smallSet: {x: 2.8, y: 0}
-  smallSize: {x: 2, y: 0.5}
-  mediumSet: {x: 3.6, y: -0.3}
-  mediumSize: {x: 2.8, y: 0.7}
-  maxSet: {x: 4.2, y: -0.5}
-  maxSize: {x: 3.5, y: 1}
+  normalSet: {x: 1.4, y: 0}
+  normalSize: {x: 1, y: 0.35}
+  smallSet: {x: 1.8, y: 0}
+  smallSize: {x: 1.3, y: 0.45}
+  mediumSet: {x: 2.2, y: -0.1}
+  mediumSize: {x: 1.8, y: 0.55}
+  maxSet: {x: 2.8, y: -0.1}
+  maxSize: {x: 2, y: 0.75}
 --- !u!1 &1278718528155325373
 GameObject:
   m_ObjectHideFlags: 0
@@ -284,8 +284,8 @@ Transform:
   m_GameObject: {fileID: 1278718528155325373}
   serializedVersion: 2
   m_LocalRotation: {x: 0.9063079, y: 0.42261827, z: -0, w: 0}
-  m_LocalPosition: {x: 2.8, y: 0, z: 0}
-  m_LocalScale: {x: 10, y: 10, z: 1}
+  m_LocalPosition: {x: 1.5, y: 0, z: 0}
+  m_LocalScale: {x: 2.5, y: 2.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8557462522839188169}
@@ -339,7 +339,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 219350219241575109, guid: d9552f903aae25041ab7421d86818ac8, type: 3}
+  m_Sprite: {fileID: 219350219241575109, guid: c2779165422f24727a0ee88955d9384b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -363,14 +363,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VirusRescue.SwordView
   swordAttack: {fileID: 7533877925267706454}
   playerStatus: {fileID: 3797051067241383117}
-  maxScale: {x: 13, y: 13, z: 1}
-  maxPositionX: 3.3
-  mediumScale: {x: 10, y: 10, z: 1}
-  mediumPositionX: 2.8
-  smallScale: {x: 7, y: 7, z: 1}
-  smallPositionX: 2.2
-  normalScale: {x: 6, y: 6, z: 1}
-  normalPositionX: 2
+  maxScale: {x: 2.5, y: 2.5, z: 1}
+  maxPositionX: 2.1
+  mediumScale: {x: 2, y: 2, z: 1}
+  mediumPositionX: 1.8
+  smallScale: {x: 1.5, y: 1.5, z: 1}
+  smallPositionX: 1.5
+  normalScale: {x: 1, y: 1, z: 1}
+  normalPositionX: 1.2
 --- !u!1 &2609205250791453464
 GameObject:
   m_ObjectHideFlags: 0
@@ -681,7 +681,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.7, y: 0.7, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2493225456069020735}
