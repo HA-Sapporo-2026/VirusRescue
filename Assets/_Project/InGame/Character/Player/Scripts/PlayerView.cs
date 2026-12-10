@@ -9,6 +9,8 @@ namespace VirusRescue
         [SerializeField] Camera mainCam;
         [SerializeField] InputActionReference mousePosRef;
         [SerializeField] InputActionReference stickActionRef;
+        [SerializeField] VirusRescue.SwordAttack swordAttack;
+        [SerializeField] VirusRescue.PlayerMove playerMove;
 
         private void OnEnable()
         {
@@ -25,6 +27,9 @@ namespace VirusRescue
         void Update()
         {
             SetPlayerAnimation();
+
+            animator.SetBool("is_sheathing", !swordAttack.IsCharging && !swordAttack.IsAttacking);
+            animator.SetBool("is_walking", playerMove.IsWalking);
         }
 
         void SetPlayerAnimation()

@@ -131,6 +131,8 @@ MonoBehaviour:
   mainCam: {fileID: 0}
   mousePosRef: {fileID: 4845536927285630077, guid: eacc911edde72c5418c5f753e766b4fa, type: 3}
   stickActionRef: {fileID: -4338592658145517551, guid: eacc911edde72c5418c5f753e766b4fa, type: 3}
+  swordAttack: {fileID: 7533877925267706454}
+  playerMove: {fileID: 5816933026622440882}
 --- !u!1 &700783262607167190
 GameObject:
   m_ObjectHideFlags: 0
