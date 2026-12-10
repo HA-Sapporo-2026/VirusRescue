@@ -55,7 +55,7 @@ public class Tent : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
-            interactTutorial.SetActive(true);
+            //interactTutorial.SetActive(true);
             FlashIsOn = true;
             flashTimer = 0f;
         }
@@ -78,7 +78,7 @@ public class Tent : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (FlashIsOn)
+        if (FlashIsOn && rescueeInThis >0)
         {
             // プレイヤーが触れている間、インタラクトボタンのチュートリアルを点滅させます。
             flashTimer += Time.deltaTime;
@@ -95,18 +95,16 @@ public class Tent : MonoBehaviour
     /// <param name="num"></param>
     public void PlusRescuee(int num)
     {
-        if (!IsRescuing)
-        {
-            rescueeInThis += num;
-            rescueeGauge.value = rescueeInThis;
-            rescueeGauge.gameObject.SetActive(true);
-        }
+        rescueeInThis += num;
+        rescueeGauge.value = rescueeInThis;
+        rescueeGauge.gameObject.SetActive(true);
     }
     /// <summary>
     /// バスを呼び出し、救助開始させる関数です。
     /// </summary>
     public void StartRescue()
     {
+        interactTutorial.SetActive(false);
         IsRescuing = true;
         rescueeInThis = 0;
     }
