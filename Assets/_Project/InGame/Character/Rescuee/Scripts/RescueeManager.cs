@@ -18,8 +18,6 @@ namespace VirusRescue
         [SerializeField] float appearTimer;
         [SerializeField] float appearTime;
 
-
-
         // マップ上に出せる要救助者の最大数
         //public int MaxRescueesCanAppear { get; private set; }
         [SerializeField] int maxRescueesCanAppear = 4;
@@ -156,6 +154,10 @@ namespace VirusRescue
         public void Targeted(int num)
         {
             Rescuees[num].OnTargeted();
+        }
+        public void SetRangeCanSelect(int num)
+        {
+            rangeCanSelect = num;
         }
     }
 }
