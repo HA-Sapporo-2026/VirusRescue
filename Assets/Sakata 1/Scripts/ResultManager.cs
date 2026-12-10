@@ -3,16 +3,16 @@ using UnityEngine;
 
 public class ResultManager : MonoBehaviour
 {
-    public GameObject gameClearPrefab;
-    public GameObject gameOverPrefab;
+    [SerializeField] GameObject gameClearPrefab;
+    [SerializeField] GameObject gameOverPrefab;
 
     [SerializeField] private TextMeshProUGUI scoreText;
     [SerializeField] private TextMeshProUGUI humanScoreText;
 
     // Result画面のSelect
-    public Select[] selects;
-    public ResultChanger result;
-    public bool Clear = false;
+    [SerializeField] Select[] selects;
+    [SerializeField] ResultChanger result;
+    [SerializeField] bool Clear = false;
 
     void Start()
     {

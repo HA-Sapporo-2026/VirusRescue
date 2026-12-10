@@ -8,10 +8,14 @@ public class StartProcess : MonoBehaviour
 {
     Fade fade;
 
-    public string StartSceneName;
-
-    public float fadeTime;
-    public float transitionTime;
+    [SerializeField] string StartSceneName;
+    [SerializeField] float fadeTime;
+    
+    public int FadeTime
+    {
+        get { return (int)fadeTime; }
+    }
+    [SerializeField] float transitionTime;
 
     void Start()
     {
@@ -23,11 +27,11 @@ public class StartProcess : MonoBehaviour
     {
         if (fade != null)
         {
-            Debug.Log("Starting fade process.");
+            Debug.Log("フェード開始");
             fade.FadeIn(fadeTime);
-            Debug.Log("fade transition started.");
+            Debug.Log("フェード遷移開始");
             Invoke(nameof(StartTransition), fadeTime);
-            Debug.Log("fade done.");
+            Debug.Log("フェード完了");
         }
     }
 

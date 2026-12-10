@@ -5,14 +5,20 @@ using UnityEngine.InputSystem;
 public class Pause : MonoBehaviour
 {
 
-    public InputAction PauseButton;
+    [SerializeField] InputAction PauseButton;
 
-    public GameObject[] pauseObj;
-    public GameObject level;
-    public bool Paused;
-    public GameObject mainSelect;
-    public string TitleSceneName;
-    public Select[] selects;
+    [SerializeField] GameObject[] pauseObj;
+    [SerializeField] GameObject level;
+    [SerializeField] bool paused = false;
+    public bool Paused
+    {
+        get { return paused; }
+        set { paused = value; }
+    }
+    [SerializeField] GameObject mainSelect;
+    [SerializeField] string TitleSceneName;
+    [SerializeField] Select[] selects;
+    [SerializeField] NoEndReqObj noEndReq;
     public static Pause Instance;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -29,7 +35,7 @@ public class Pause : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Paused)
+        if (paused)
         {   
             // ポーズされていたら
             // ポーズ画面を表示
@@ -61,22 +67,28 @@ public class Pause : MonoBehaviour
             //screen.SetActive(false);
             level.SetActive(false);
             Time.timeScale = 1.0f;
+
+            // もしEndRequestが表示されていたらPauseButtonを押しても効かないようにする
+            if (!noEndReq.Showed)
+            {
+                Paused = false;
+            }
         }
 
 
 
         //if (PauseButton.IsPressed())
         //{
-            if (PauseButton.WasPressedThisFrame()) { 
+        if (PauseButton.WasPressedThisFrame()) { 
             
-            if (Paused)
+            if (paused)
             {
-                Paused = false;
+                paused = false;
                 return;
             }
-            if (!Paused)
+            if (!paused)
             {
-                Paused = true;
+                paused = true;
                 return;
             }}
         //}

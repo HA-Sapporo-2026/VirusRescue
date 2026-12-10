@@ -7,9 +7,8 @@ public class Button : MonoBehaviour
     TitleManager titleManager;
     Pause pauseManager;
     ResultManager resultManager;
-
-    [SerializeField] NoEndReqObj noEndReq;
     Fade fade;
+    [SerializeField] NoEndReqObj noEndReq;
     [SerializeField] StartProcess startProcess;
 
 
@@ -38,7 +37,6 @@ public class Button : MonoBehaviour
         {
             noEndReq.EndRequest(true, 0);
         }
-
         if (titleManager != null)
         {
             titleManager.ChangeSelect(1);
@@ -58,7 +56,6 @@ public class Button : MonoBehaviour
         {
             noEndReq.EndRequest(false);
         }
-
         if (titleManager != null)
         {
             titleManager.ChangeSelect(0);
@@ -81,7 +78,6 @@ public class Button : MonoBehaviour
         {
             noEndReq.EndRequest(true, 0);
         }
-
         if (pauseManager != null)
         {
             pauseManager.ChangeSelect(1);
@@ -101,7 +97,6 @@ public class Button : MonoBehaviour
         {
             noEndReq.EndRequest(false);
         }
-
         if (pauseManager != null)
         {
             pauseManager.ChangeSelect(0);
@@ -114,7 +109,6 @@ public class Button : MonoBehaviour
         {
             noEndReq.EndRequest(true, 1);
         }
-
         if (pauseManager != null)
         {
             pauseManager.ChangeSelect(2);
@@ -133,7 +127,6 @@ public class Button : MonoBehaviour
         {
             noEndReq.EndRequest(false);
         }
-
         if (pauseManager != null)
         {
             pauseManager.ChangeSelect(0);
@@ -152,7 +145,6 @@ public class Button : MonoBehaviour
         {
             noEndReq.EndRequest(true, 0);
         }
-
         if (resultManager != null)
         {
             resultManager.ChangeSelect(1);
@@ -164,7 +156,7 @@ public class Button : MonoBehaviour
     {
         if (fade != null && startProcess != null)
         {
-            fade.FadeIn(startProcess.fadeTime);
+            fade.FadeIn(startProcess.FadeTime); 
         }
 
         SceneTransition("TitleScene");
@@ -173,11 +165,6 @@ public class Button : MonoBehaviour
     // タイトルへ戻る → NO
     public void ResultTitleNo()
     {
-        if (noEndReq != null)
-        {
-            noEndReq.EndRequest(false);
-        }
-
         if (resultManager != null)
         {
             resultManager.ChangeSelect(0);
