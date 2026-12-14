@@ -25,6 +25,8 @@ namespace VirusRescue
 
         void Update()
         {
+            // ボタンが押された、フラグがtrue、テントの近くにいる、
+            // この３つ全て満たした時に救助イベントを発生させる
             if(interactActionRef.action.WasPressedThisFrame() && 
                 canRescue && currentTent != null)
             {
