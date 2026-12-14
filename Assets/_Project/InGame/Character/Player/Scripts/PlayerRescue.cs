@@ -34,7 +34,8 @@ namespace VirusRescue
                     return;
 
                 Debug.Log("StartRescue");
-                currentTent.StartRescue();
+                RescueRequestManager.Instance.OnRequested(currentTent);
+                //currentTent.StartRescue();
             }
 
         }
