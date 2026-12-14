@@ -180,18 +180,18 @@ public class EnemyController : MonoBehaviour
                 }
             }
         }
-        //for (int i = 0; i < humans.Length; i++)
+        //for (int i = 0; i < rescuees.Length; i++)
         //{
-        //    if (humans[i].gameObject.activeInHierarchy)
-        //    distance[i] = Vector2.Distance(humans[i].transform.position, transform.position);
+        //    if (rescuees[i].gameObject.activeInHierarchy)
+        //    distance[i] = Vector2.Distance(rescuees[i].transform.position, transform.position);
         //    //distanceNum++;
         //}
         //for (int i = 0; i < tents.Length; i++)
         //{
-        //        distance[i+humans.Length] = Vector2.Distance(tents[i].transform.position, transform.position);
+        //        distance[i+rescuees.Length] = Vector2.Distance(tents[i].transform.position, transform.position);
         //    //distanceNum++;
         //}
-        //distance[humans.Length + tents.Length] = Vector2.Distance(player.transform.position, transform.position)*playerDistanceAverage;
+        //distance[rescuees.Length + tents.Length] = Vector2.Distance(player.transform.position, transform.position)*playerDistanceAverage;
         for (int i = 0; i < distance.Length; i++)
         {
             if(targetList[i].activeInHierarchy)
@@ -202,13 +202,13 @@ public class EnemyController : MonoBehaviour
             }
         }
         target = targetList[minDistanceIndex];
-        //if (minDistanceIndex < humans.Length)
+        //if (minDistanceIndex < rescuees.Length)
         //{
-        //    target = humans[minDistanceIndex];
+        //    target = rescuees[minDistanceIndex];
         //}
-        //else if (minDistanceIndex < humans.Length + tents.Length)
+        //else if (minDistanceIndex < rescuees.Length + tents.Length)
         //{
-        //    target = tents[minDistanceIndex - humans.Length];
+        //    target = tents[minDistanceIndex - rescuees.Length];
         //}
         //else
         //{

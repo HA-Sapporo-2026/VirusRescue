@@ -49,6 +49,7 @@ namespace VirusRescue
                 {
                     int index = j + (i * maxRescueesPerType);
                     Rescuees[index] = Instantiate(prefab);
+                    Debug.Log("要救助者を生成");
                     Rescuees[index].gameObject.SetActive(false);
                 }
             }
