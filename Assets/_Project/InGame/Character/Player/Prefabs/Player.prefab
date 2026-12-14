@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 9169938419172085292}
   - component: {fileID: 4276115901360936790}
   - component: {fileID: 345421031787976642}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Renderer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -145,7 +145,7 @@ GameObject:
   - component: {fileID: 8684196875072298292}
   - component: {fileID: 7903261056291212152}
   - component: {fileID: 7533877925267706454}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Sword
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -268,7 +268,7 @@ GameObject:
   - component: {fileID: 8309271847679812902}
   - component: {fileID: 8151013260026034106}
   - component: {fileID: 3732636230114217301}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Renderer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -382,7 +382,7 @@ GameObject:
   - component: {fileID: 2483383851791186481}
   - component: {fileID: 3195659888728846300}
   - component: {fileID: 6792734029925089175}
-  m_Layer: 5
+  m_Layer: 8
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -456,7 +456,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5728260093706641750}
   - component: {fileID: 5711492661551243443}
-  m_Layer: 5
+  m_Layer: 8
   m_Name: Slider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -545,7 +545,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2438981013997181732}
-  m_Layer: 5
+  m_Layer: 8
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -583,7 +583,7 @@ GameObject:
   - component: {fileID: 3687635118179914144}
   - component: {fileID: 4465517926629760880}
   - component: {fileID: 4752944100136878965}
-  m_Layer: 5
+  m_Layer: 8
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -664,9 +664,10 @@ GameObject:
   - component: {fileID: 1266102721670358382}
   - component: {fileID: 2763897483350661247}
   - component: {fileID: 6517728261728484979}
-  m_Layer: 0
+  - component: {fileID: 7618033107998678817}
+  m_Layer: 8
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -760,7 +761,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 1, y: 1.8}
   m_EdgeRadius: 0
 --- !u!114 &3797051067241383117
 MonoBehaviour:
@@ -852,6 +853,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VirusRescue.SerumManager
   serumIconManager: {fileID: 0}
   serumActionRef: {fileID: -1565202156469431743, guid: eacc911edde72c5418c5f753e766b4fa, type: 3}
+--- !u!114 &7618033107998678817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6690932774402519918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e468c73f69574a43879ad5dac758c2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VirusRescue.PlayerRescue
+  rescuedCount: 5
 --- !u!1 &6977186854625756787
 GameObject:
   m_ObjectHideFlags: 0
@@ -863,7 +877,7 @@ GameObject:
   - component: {fileID: 474596839113723017}
   - component: {fileID: 8744580961681040011}
   - component: {fileID: 8997722509645516325}
-  m_Layer: 5
+  m_Layer: 8
   m_Name: Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -936,7 +950,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2791161298431571168}
-  m_Layer: 5
+  m_Layer: 8
   m_Name: Handle Slide Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -975,7 +989,7 @@ GameObject:
   - component: {fileID: 190870514263449317}
   - component: {fileID: 2845835160934242495}
   - component: {fileID: 8251985149976198022}
-  m_Layer: 5
+  m_Layer: 8
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
