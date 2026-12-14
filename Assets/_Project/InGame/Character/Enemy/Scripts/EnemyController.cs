@@ -187,12 +187,6 @@ namespace VirusRescue
                     }
                 }
             }
-            for(int i = 0; i < objects.Length; i++)
-            {
-                //if (objects[i].GetComponent<IDamageable>() == damageables[i])
-                    Debug.Log("ターゲットがオブジェクトとコンポーネントで違う : " + objects[i].name + "と" + damageables[i]);
-                    //Debug.LogError("ターゲットがオブジェクトとコンポーネントで違う : " + objects[i].name + "と" + damageables[i]);
-            }
 
             //player = GameObject.FindWithTag("Player");
             //rescuees = new GameObject[RescueeManager.Instance.GetMaxCanAppear()];
