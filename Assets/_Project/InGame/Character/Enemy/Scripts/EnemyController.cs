@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -5,6 +7,13 @@ using UnityEngine.SceneManagement;
 
 namespace VirusRescue
 {
+    public class EnemyTargetData
+    {
+        public GameObject GameObject { get; }
+        public IDamageable Damageable { get; }
+        //public EnemyTargetData()
+
+    }
     public class MoveState : IState
     {
         Rigidbody2D rigidbody;
@@ -19,36 +28,23 @@ namespace VirusRescue
         // プレイヤーにのみ距離に補正値をかける
         float playerDistanceAverage = 5.0f;
         GameObject target;
-        GameObject[] objects;
-        IDamageable[] damageables;
-
-        //GameObject player;
-        //GameObject[] humans;
-        //GameObject[] tents;
-
         // 敵の進行方向
         Vector2 direction;
+        [SerializeField] (GameObject obj, IDamageable damageable)[] targets;
 
         public MoveState(
             Rigidbody2D rigidbody,
             float moveSpeed,
             Transform transform,
             GameObject target,
-            //GameObject player,
-            //GameObject[] humans,
-            //GameObject[] tents,
-            GameObject[] objects,
-            IDamageable[] damageables
+            (GameObject obj, IDamageable damageable)[] targets
             )
         {
             this.rigidbody = rigidbody;
             this.moveSpeed = moveSpeed;
             this.transform = transform;
             this.target = target;
-            //this.humans = humans;
-            //this.tents = tents;
-            this.objects = objects;
-            this.damageables = damageables;
+            this.targets = targets;
         }
         public void Enter()
         {
@@ -83,66 +79,34 @@ namespace VirusRescue
             // 距離を測った際にIDamageable.Priorityを見る
             // 今現在で一番近いIDamageableとGameObjectをローカル変数として持つ
             // それらとループでみているターゲットとの距離、優先度（Priority）を見ます
-
-            float[] distance;
             IDamageable minDamageable = null;
             int minDamageableIndex = 0;
-            distance = new float[objects.Length];
-            //float minDistance = float.PositiveInfinity;
-            //int minDistanceIndex = 0;
-            //for (int i = 0; i < objects.Length; i++)
-            //{
-            //    Debug.Log("i = " + i);
-            //    if (objects[i].activeInHierarchy)
-            //    {
-            //        distance[i] = Vector2.Distance(objects[i].transform.position, transform.position);
-            //        if (objects[i].gameObject.activeInHierarchy)
-            //            distance[i] -= damageables[i].Priority;
-            //        else
-            //            distance[i] = float.PositiveInfinity;
-            //    }
-            //}
-            //for (int i = 0; i < distance.Length; i++)
-            //{
-            //    if (objects[i].activeInHierarchy)
-            //        if (distance[i] < minDistance /*&& damageables[i].Priority > damageables[minDistanceIndex].Priority*/)
-            //        {
-            //            minDistance = distance[i];
-            //            minDistanceIndex = i;
-            //        }
-            //}
-            //誰より近かったターゲットリストのオブジェクトを
-            //追いかけるターゲットに設定する
-            //target = objects[minDistanceIndex];
-            //if(!target.activeInHierarchy)
-            //{
-
-            //}
-            for(int i = 0;i < damageables.Length; i++)
+            for (int i = 0; i < targets.Length; i++)
             {
-                if (minDamageable == null)
+                if (targets[i].obj.activeInHierarchy)
                 {
-                    minDamageable = damageables[i];
-                    minDamageableIndex = i;
-                }
-                if (objects[i].activeInHierarchy)
-                {
-                    if (damageables[i].Priority > minDamageable.Priority)
+                    if (minDamageable == null)
                     {
-                        minDamageable = damageables[i];
+                        minDamageable = targets[i].damageable;
                         minDamageableIndex = i;
                     }
-                    else if (damageables[i].Priority == minDamageable.Priority)
+                    if (targets[i].damageable.Priority > minDamageable.Priority)
                     {
-                        if (Vector2.Distance(objects[i].transform.position, transform.position) < Vector2.Distance(objects[minDamageableIndex].transform.position, transform.position))
+                        minDamageable = targets[i].damageable;
+                        minDamageableIndex = i;
+                    }
+                    else if (targets[i].damageable.Priority == minDamageable.Priority)
+                    {
+                        if (Vector2.Distance(targets[i].obj.transform.position, transform.position) < Vector2.Distance(targets[minDamageableIndex].obj.transform.position, transform.position))
                         {
-                            minDamageable = damageables[i];
+                            minDamageable = targets[i].damageable;
                             minDamageableIndex = i;
                         }
                     }
-                    target = objects[minDamageableIndex];
+                    target = targets[minDamageableIndex].obj;
                 }
             }
+
             Debug.Log(target.name);
         }
     }
@@ -160,66 +124,27 @@ namespace VirusRescue
         [SerializeField] float playerDistanceAverage = 5.0f;
         [SerializeField] GameObject target;
         [SerializeField] GameObject[] objects;
-
-        //[SerializeField] GameObject player;
-        //[SerializeField] GameObject[] rescuees;
-        //[SerializeField] GameObject[] tents;
         [SerializeField] IDamageable[] damageables;
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
+            Debug.Log("EnemyControlller.Start");
             stateMachine = new StateMachine();
-            damageables = FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None).OfType<IDamageable>().ToArray();
 
-            objects = new GameObject[damageables.Length];
-            GameObject[] components = SceneManager.GetActiveScene().GetRootGameObjects();
-            for (int i = 0; i < components.Length; i++)
-            {
-                if (components[i].TryGetComponent<IDamageable>(out IDamageable damageable))
-                {
-                    for(int f = 0; f < damageables.Length; f++ )
-                    {
-                        if (objects[f] != null) continue;
-                        objects[f] = components[i];
-                        damageables[f] = objects[f].GetComponent<IDamageable>();
-                        break;
-                    }
-                }
-            }
-
-            //player = GameObject.FindWithTag("Player");
-            //rescuees = new GameObject[RescueeManager.Instance.GetMaxCanAppear()];
-            //// ターゲットたちを一つの配列にまとめます。
-            //for (int i = 0; i < rescuees.Length; i++)
-            //{
-            //    Debug.Log("要救助者を検索");
-            //    if (RescueeManager.Instance.Rescuees[i] != null)
-            //    {
-            //        if(RescueeManager.Instance.Rescuees[i].gameObject.activeInHierarchy)
-            //        Debug.Log("要救助者を発見");
-            //        rescuees[i] = RescueeManager.Instance.Rescuees[i].gameObject;
-            //    }
-            //}
-            //objects = new GameObject[1 + rescuees.Length + 3];
-            //for (int i = 0; i < rescuees.Length; i++)
-            //{
-            //    objects[i] = rescuees[i];
-            //}
-            //for (int i = rescuees.Length; i < rescuees.Length + 3; i++)
-            //{
-            //    objects[i] = tents[i - rescuees.Length];
-            //}
-            //objects[rescuees.Length + 3] = player;
-            //target = player;
+            (GameObject obj, IDamageable damageable)[] targets =
+                FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                .Where(x => x is IDamageable)
+                .Where(x => x is not EnemyHealth)
+                .Select(x => (x.gameObject, (IDamageable)x))
+                .ToArray();
 
             MoveState moveState = new MoveState(
                 rigidbody,
                 moveSpeed,
                 transform,
                 target,
-                objects,
-                damageables
+                targets
             );
 
             stateMachine.Register(moveState);
