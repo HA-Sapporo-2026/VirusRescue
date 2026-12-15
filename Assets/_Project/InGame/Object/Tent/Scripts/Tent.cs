@@ -6,7 +6,7 @@ public class Tent : MonoBehaviour
     [SerializeField] Slider rescueeGauge;
 
     // テントの中の要救助者の人数
-    public int RescueeInThis { get; private set; }
+    public int RescueeCount { get; private set; }
     // テントの中に避難できる要救助者の最大人数
     [SerializeField] int maxRescuee;
     // 要救助者がバスに乗り込むためのタイマー変数
@@ -37,9 +37,9 @@ public class Tent : MonoBehaviour
     //[SerializeField] GameObject appearingBus;
     void Start()
     {
-        RescueeInThis = 0;
+        RescueeCount = 0;
         rescueeGauge.maxValue = maxRescuee;
-        rescueeGauge.value = RescueeInThis;
+        rescueeGauge.value = RescueeCount;
         rescueeGauge.gameObject.SetActive(false);
         interactTutorial.SetActive(false);
         FlashIsOn = false;
@@ -77,7 +77,7 @@ public class Tent : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (FlashIsOn && RescueeInThis >0)
+        if (FlashIsOn && RescueeCount >0)
         {
             // プレイヤーが触れている間、インタラクトボタンのチュートリアルを点滅させます。
             flashTimer += Time.deltaTime;
@@ -94,8 +94,8 @@ public class Tent : MonoBehaviour
     /// <param name="num"></param>
     public void PlusRescuee(int num)
     {
-        RescueeInThis += num;
-        rescueeGauge.value = RescueeInThis;
+        RescueeCount += num;
+        rescueeGauge.value = RescueeCount;
         rescueeGauge.gameObject.SetActive(true);
     }
     /// <summary>
@@ -105,16 +105,12 @@ public class Tent : MonoBehaviour
     {
         interactTutorial.SetActive(false);
         IsRescuing = true;
-        RescueeInThis = 0;
+        RescueeCount = 0;
     }
     public void EndRescue()
     {
         IsRescuing = false;
         rescueeGauge.gameObject.SetActive(false);
-    }
-    public int GetRescueeCount()
-    {
-        return RescueeInThis;
     }
     public int GetMaxRescuee()
     {
