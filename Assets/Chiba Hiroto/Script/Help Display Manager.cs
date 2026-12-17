@@ -56,12 +56,12 @@ public class HelpDisplayManager : MonoBehaviour
     {
         for (int i = 0; i < displays.Length; i++)
         {
-            if (RescueeManager.Instance.Rescuees[i] != null)
-            if (RescueeManager.Instance.Rescuees[i].gameObject.activeInHierarchy
-                    && !RescueeManager.Instance.Rescuees[i].IsTargeted)
+            if (RescueeManager.Instance.rescuees[i] != null)
+            if (RescueeManager.Instance.rescuees[i].gameObject.activeInHierarchy
+                    && !RescueeManager.Instance.rescuees[i].IsTargeted)
             {
                 displays[i].gameObject.SetActive(true);
-                displays[i].targetHuman = RescueeManager.Instance.Rescuees[i].gameObject;
+                displays[i].targetHuman = RescueeManager.Instance.rescuees[i].gameObject;
                 RescueeManager.Instance.Targeted(i);
                 displays[i].isTarget = true;
                     return displays[i];

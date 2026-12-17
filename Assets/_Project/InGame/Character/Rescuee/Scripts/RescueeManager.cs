@@ -1,12 +1,11 @@
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UIElements;
-using VirusRescue;
 
 namespace VirusRescue
 {
     public class RescueeManager : SingletonMonoBehaviour<RescueeManager>
     {
-        /*[SerializeField]*/public Rescuee[] Rescuees { get; private set; }
+        [SerializeField] Rescuee[] rescuees;
         [SerializeField] Rescuee[] variants;
         [SerializeField] Rescuee prefab;
 
@@ -40,7 +39,7 @@ namespace VirusRescue
         void Start()
         {
             // 指定された最大人数分の配列を生成する
-            Rescuees = new Rescuee[maxRescueesPerType * rescueesTypeNum];
+            rescuees = new Rescuee[maxRescueesPerType * rescueesTypeNum];
 
             for (int i = 0; i < rescueesTypeNum; i++)
             {
@@ -48,8 +47,8 @@ namespace VirusRescue
                 for (int j = 0; j < maxRescueesPerType; j++)
                 {
                     int index = j + (i * maxRescueesPerType);
-                    Rescuees[index] = Instantiate(prefab);
-                    Rescuees[index].gameObject.SetActive(false);
+                    rescuees[index] = Instantiate(prefab);
+                    rescuees[index].gameObject.SetActive(false);
                 }
             }
             rangeDontSelect = new bool[maxRescueesPerType * rescueesTypeNum];
@@ -61,11 +60,11 @@ namespace VirusRescue
             // 現在の要救助者の数を測定するために、1度リセットします
             int appearedRescuee = 0;
 
-            for (int i = 0; i < Rescuees.Length; i++)
+            for (int i = 0; i < rescuees.Length; i++)
             {
                 // 要救助者がアクティブであれば、加算します。
-                if (Rescuees[i].gameObject.activeInHierarchy) appearedRescuee++;
-                //if (Rescuees[i].gameObject.activeInHierarchy && !Rescuees[i].IsTargeted)
+                if (rescuees[i].gameObject.activeInHierarchy) appearedRescuee++;
+                //if (activeRescuees[i].gameObject.activeInHierarchy && !activeRescuees[i].IsTargeted)
                 //{
                 //    // ここに処理を追加
                 //    RescueeDirectionManager.Instance.GetTarget();
@@ -103,14 +102,14 @@ namespace VirusRescue
                     {
                         int rescueesAppeared = 0;
                         // 生成可能な要救助者を検索
-                        for (int i = 0; i < Rescuees.Length; i++)
+                        for (int i = 0; i < rescuees.Length; i++)
                         {
-                            if (!Rescuees[i].gameObject.activeInHierarchy)
+                            if (!rescuees[i].gameObject.activeInHierarchy)
                             {
-                                //int index = UnityEngine.Random.range(0, Rescuees.Length);
+                                //int index = UnityEngine.Random.range(0, activeRescuees.Length);
                                 PositionSearch(i);
                                 rescueesAppeared++;
-                                Rescuees[i].gameObject.SetActive(true);
+                                rescuees[i].gameObject.SetActive(true);
                             }
                             // 1度に出てくる要救助者の数を超えたら、ループを抜ける
                             if (rescueesAppeared >= rescueesAppearNum)
@@ -144,22 +143,35 @@ namespace VirusRescue
             }
             // ランダムで座標を決める
             Vector3 position = new Vector3(UnityEngine.Random.Range(appearRangeMinus[range].x, appearRangePlus[range].x), UnityEngine.Random.Range(appearRangeMinus[range].y, appearRangePlus[range].y), 0);
-            Rescuees[num].gameObject.transform.position = position;
+            rescuees[num].gameObject.transform.position = position;
         }
         // 同時に有効化していられる要救助者の最大数を返す関数
         public int GetMaxCanAppear()
         {
             return maxRescueesCanAppear;
         }
-        // 指定された要救助者がすでに方角を示されているかどうかを返す関数
+        // 指定された要救助者がすでに方角を示されているとする関数
         // ※　プレイヤー、エネミーには影響しません。
         public void Targeted(int num)
         {
-            Rescuees[num].OnTargeted();
+            rescuees[num].OnTargeted();
         }
         public void PlusRangeCanSelect()
         {
             rangeCanSelect++;
+        }
+        public void GetActiveRescuees(HashSet<Rescuee> activeRescuees)
+        {
+            activeRescuees.Clear();
+            
+            for(int i = 0; i < maxRescueesPerType * variants.Length; i++)
+            {
+                if (rescuees[i].gameObject.activeInHierarchy &&
+                    rescuees[i].IsTargeted)
+                {
+                    activeRescuees.Add(rescuees[i]);
+                }
+            }
         }
     }
 }
