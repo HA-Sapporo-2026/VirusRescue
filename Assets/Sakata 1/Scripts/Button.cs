@@ -120,7 +120,6 @@ public class Button : MonoBehaviour
     {
         SceneTransition(pauseManager.TitleSceneName);
     }
-
     // タイトルへ戻る確認 → NO
     public void PauseTitleNo()
     {
