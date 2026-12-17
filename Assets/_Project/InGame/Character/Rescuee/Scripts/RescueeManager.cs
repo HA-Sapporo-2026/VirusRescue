@@ -4,7 +4,6 @@ using VirusRescue;
 
 namespace VirusRescue
 {
-    [DefaultExecutionOrder(-1)]
     public class RescueeManager : SingletonMonoBehaviour<RescueeManager>
     {
         /*[SerializeField]*/public Rescuee[] Rescuees { get; private set; }
@@ -40,8 +39,6 @@ namespace VirusRescue
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
         {
-            Debug.Log("RescueeManager.Start");
-
             // 指定された最大人数分の配列を生成する
             Rescuees = new Rescuee[maxRescueesPerType * rescueesTypeNum];
 
@@ -52,7 +49,6 @@ namespace VirusRescue
                 {
                     int index = j + (i * maxRescueesPerType);
                     Rescuees[index] = Instantiate(prefab);
-                    Debug.Log("要救助者を生成");
                     Rescuees[index].gameObject.SetActive(false);
                 }
             }
