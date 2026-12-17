@@ -152,6 +152,7 @@ MonoBehaviour:
   variants:
   - {fileID: 4451352250869314146, guid: ad574a179cc3a5349b96059b239dc22b, type: 3}
   prefab: {fileID: 0}
+  mapCollider: {fileID: 890736212}
   maxRescueesPerType: 10
   rescueesTypeNum: 1
   appearTimer: 0
@@ -1102,6 +1103,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 887359870}
   m_CullTransparentMesh: 1
+--- !u!66 &890736212 stripped
+CompositeCollider2D:
+  m_CorrespondingSourceObject: {fileID: 5854255078820176842, guid: 3df3ec981c0a949c5a989efce8e2a8ac, type: 3}
+  m_PrefabInstance: {fileID: 959405350}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &915523094
 GameObject:
   m_ObjectHideFlags: 0
