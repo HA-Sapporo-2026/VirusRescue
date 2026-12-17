@@ -45,13 +45,19 @@ namespace VirusRescue
                     break;
                 }
             }
-            for (int i = 0; i < activeRescuees.Count(); i++)
+
+            foreach (Rescuee rescuee in activeRescuees)
             {
                 direction[directionIndex].gameObject.SetActive(true);
                 // HashSetの変数からGameObjectを取り出す方法が必要
-                direction[directionIndex].SetTarget(activeRescuees.);
+                direction[directionIndex].SetTarget(rescuee.gameObject);
                 // 別のfor文で呼ぶ必要があるかもしれない。
                 RescueeManager.Instance.Targeted(i);
+            }
+
+            for (int i = 0; i < activeRescuees.Count(); i++)
+            {
+                
             }
         }
     }
