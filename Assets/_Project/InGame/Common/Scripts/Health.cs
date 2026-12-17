@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace VirusRescue
@@ -16,6 +17,8 @@ namespace VirusRescue
             // 有効化されたら、HPを最大値に戻す
             Current = max;
         }
+        [SerializeField] int priority;
+        public int Priority => priority;
         /// <summary>
         /// ダメージを受ける関数
         /// </summary>
