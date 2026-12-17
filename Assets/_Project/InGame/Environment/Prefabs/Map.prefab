@@ -29,6 +29,7 @@ GameObject:
   - component: {fileID: 2275055052078560029}
   - component: {fileID: 966027808754503477}
   - component: {fileID: 6468199654302459110}
+  - component: {fileID: 406855416599120831}
   m_Layer: 0
   m_Name: Building Collider
   m_TagString: Untagged
@@ -913,7 +914,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 1
   m_CompositeOrder: 0
-  m_Offset: {x: -2.475, y: 0}
+  m_Offset: {x: -2.475, y: -0.27}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -923,7 +924,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 2}
+  m_Size: {x: 1, y: 2.05}
   m_EdgeRadius: 0
 --- !u!61 &6468199654302459110
 BoxCollider2D:
@@ -971,6 +972,224 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.6, y: 0.6}
   m_EdgeRadius: 0
+--- !u!61 &406855416599120831
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2082856195066240331}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 1
+  m_CompositeOrder: 0
+  m_Offset: {x: -3.725, y: 4.9}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1.55, y: 0.5}
+  m_EdgeRadius: 0
+--- !u!1 &2444765760115997613
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3589515048306148562}
+  - component: {fileID: 7348622477973341460}
+  - component: {fileID: 7544940612729251959}
+  - component: {fileID: 3749924304521001167}
+  m_Layer: 0
+  m_Name: Tent Collider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3589515048306148562
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2444765760115997613}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4557287744823627024}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &7348622477973341460
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2444765760115997613}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 1
+  m_CompositeOrder: 0
+  m_Offset: {x: 3.65, y: 4.1}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.5, y: 0.7}
+  m_EdgeRadius: 0
+--- !u!61 &7544940612729251959
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2444765760115997613}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 1
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.45, y: -0.775}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.5, y: 0.6}
+  m_EdgeRadius: 0
+--- !u!61 &3749924304521001167
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2444765760115997613}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 1
+  m_CompositeOrder: 0
+  m_Offset: {x: -3.75, y: 0.36}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.5, y: 0.6}
+  m_EdgeRadius: 0
 --- !u!1 &3199356718799504096
 GameObject:
   m_ObjectHideFlags: 0
@@ -1003,6 +1222,7 @@ Transform:
   m_Children:
   - {fileID: 9149756191057372523}
   - {fileID: 2639043127751485559}
+  - {fileID: 3589515048306148562}
   m_Father: {fileID: 6307747023853171835}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7936150992059095713
@@ -1293,7 +1513,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6307747023853171835}
   - component: {fileID: 5534818723029809320}
-  - component: {fileID: 5854255078820176842}
+  - component: {fileID: 6411676238589238871}
   m_Layer: 0
   m_Name: Map
   m_TagString: Untagged
@@ -1344,7 +1564,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!66 &5854255078820176842
+--- !u!66 &6411676238589238871
 CompositeCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1379,7 +1599,7 @@ CompositeCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_GeometryType: 0
+  m_GeometryType: 1
   m_GenerationType: 0
   m_EdgeRadius: 0
   m_ColliderPaths:
@@ -1403,16 +1623,6 @@ CompositeCollider2D:
         Y: -495000000
       - X: 517500000
         Y: -495000000
-  - m_Collider: {fileID: 2584812579428828217}
-    m_ColliderPaths:
-    - - X: 495000000
-        Y: -458999968
-      - X: -495000000
-        Y: -458999968
-      - X: -495000000
-        Y: -503999968
-      - X: 495000000
-        Y: -503999968
   - m_Collider: {fileID: 472845881264639364}
     m_ColliderPaths:
     - - X: 495000000
@@ -1423,6 +1633,16 @@ CompositeCollider2D:
         Y: 458999968
       - X: 495000000
         Y: 458999968
+  - m_Collider: {fileID: 2584812579428828217}
+    m_ColliderPaths:
+    - - X: 495000000
+        Y: -458999968
+      - X: -495000000
+        Y: -458999968
+      - X: -495000000
+        Y: -503999968
+      - X: 495000000
+        Y: -503999968
   - m_Collider: {fileID: 8398242810187937917}
     m_ColliderPaths:
     - - X: -76500000
@@ -1603,6 +1823,16 @@ CompositeCollider2D:
         Y: -117450008
       - X: -96750000
         Y: -117450008
+  - m_Collider: {fileID: 966027808754503477}
+    m_ColliderPaths:
+    - - X: -177750000
+        Y: 67950000
+      - X: -267750000
+        Y: 67950000
+      - X: -267750000
+        Y: -116550000
+      - X: -177750000
+        Y: -116550000
   - m_Collider: {fileID: 6468199654302459110}
     m_ColliderPaths:
     - - X: -265500016
@@ -1613,16 +1843,46 @@ CompositeCollider2D:
         Y: -60300004
       - X: -265500016
         Y: -60300004
-  - m_Collider: {fileID: 966027808754503477}
+  - m_Collider: {fileID: 406855416599120831}
     m_ColliderPaths:
-    - - X: -177750000
-        Y: 90000000
-      - X: -267750000
-        Y: 90000000
-      - X: -267750000
-        Y: -90000000
-      - X: -177750000
-        Y: -90000000
+    - - X: -265500000
+        Y: 463500032
+      - X: -405000000
+        Y: 463500032
+      - X: -405000000
+        Y: 418500032
+      - X: -265500000
+        Y: 418500032
+  - m_Collider: {fileID: 7348622477973341460}
+    m_ColliderPaths:
+    - - X: 351000032
+        Y: 400500000
+      - X: 306000000
+        Y: 400500000
+      - X: 306000000
+        Y: 337500000
+      - X: 351000032
+        Y: 337500000
+  - m_Collider: {fileID: 7544940612729251959}
+    m_ColliderPaths:
+    - - X: 62999996
+        Y: -42749996
+      - X: 18000000
+        Y: -42749996
+      - X: 18000000
+        Y: -96750000
+      - X: 62999996
+        Y: -96750000
+  - m_Collider: {fileID: 3749924304521001167}
+    m_ColliderPaths:
+    - - X: -315000000
+        Y: 59400000
+      - X: -360000000
+        Y: 59400000
+      - X: -360000000
+        Y: 5400000
+      - X: -315000000
+        Y: 5400000
   m_CompositePaths:
     m_Paths:
     - - {x: 49.499973, y: -50.399998}
@@ -1637,26 +1897,20 @@ CompositeCollider2D:
       - {x: -51.749973, y: -49.5}
       - {x: -49.5, y: -49.50003}
       - {x: -49.499973, y: -50.399998}
-    - - {x: 7.605001, y: -45.899967}
-      - {x: 7.560001, y: -45.899967}
-      - {x: 7.5599713, y: -25.2}
-      - {x: 2.16, y: -25.20003}
-      - {x: 2.1599705, y: -39.78}
-      - {x: -26.954998, y: -39.78003}
-      - {x: -26.955027, y: -45.899998}
+    - - {x: -26.954998, y: -45.899967}
       - {x: -27, y: -45.899967}
       - {x: -27.000029, y: -42.03}
       - {x: -40.5, y: -42.029972}
       - {x: -40.499973, y: -6.0300007}
       - {x: -26.775, y: -6.03003}
-      - {x: -26.774971, y: -9}
-      - {x: -17.775, y: -8.99997}
-      - {x: -17.775028, y: 9}
-      - {x: -26.775, y: 8.99997}
+      - {x: -26.774971, y: -11.655}
+      - {x: -17.775, y: -11.65497}
+      - {x: -17.775028, y: 6.795}
+      - {x: -26.775, y: 6.7949705}
       - {x: -26.775028, y: -0.62999994}
       - {x: -40.5, y: -0.6299705}
-      - {x: -40.499973, y: 45.899998}
-      - {x: -26.550001, y: 45.899967}
+      - {x: -40.499973, y: 41.850002}
+      - {x: -26.550001, y: 41.849976}
       - {x: -26.54997, y: 21.15}
       - {x: -7.65, y: 21.150028}
       - {x: -7.6499705, y: 39.375004}
@@ -1666,6 +1920,10 @@ CompositeCollider2D:
       - {x: 16.200027, y: 38.52}
       - {x: 27, y: 38.52003}
       - {x: 27.000029, y: 39.375004}
+      - {x: 30.6, y: 39.374973}
+      - {x: 30.600029, y: 33.75}
+      - {x: 35.100002, y: 33.75003}
+      - {x: 35.100033, y: 39.375004}
       - {x: 39.600002, y: 39.374973}
       - {x: 39.599976, y: -8.55}
       - {x: 32.399998, y: -8.55003}
@@ -1673,6 +1931,12 @@ CompositeCollider2D:
       - {x: 32.355, y: -45.899967}
       - {x: 32.35497, y: -20.88}
       - {x: 7.605001, y: -20.880028}
+      - {x: 7.6049714, y: -45.899998}
+      - {x: 7.560001, y: -45.899967}
+      - {x: 7.5599713, y: -25.2}
+      - {x: 2.16, y: -25.20003}
+      - {x: 2.1599705, y: -39.78}
+      - {x: -26.954998, y: -39.78003}
     - - {x: 24.862473, y: 20.925001}
       - {x: 24.862473, y: 33.075}
       - {x: 15.795, y: 33.07503}
@@ -1687,10 +1951,18 @@ CompositeCollider2D:
       - {x: 24.974972, y: 6.7050004}
       - {x: 9.224999, y: 6.7049713}
       - {x: 9.225029, y: -17.145}
+    - - {x: -31.500029, y: 0.54}
+      - {x: -31.500029, y: 5.94}
+      - {x: -36, y: 5.939971}
+      - {x: -35.999973, y: 0.54}
     - - {x: -9.67503, y: -11.745001}
       - {x: -9.67503, y: 1.3050003}
       - {x: -14.625, y: 1.304971}
       - {x: -14.624971, y: -11.745001}
+    - - {x: 6.2999706, y: -9.675}
+      - {x: 6.2999706, y: -4.2749996}
+      - {x: 1.8000001, y: -4.2750287}
+      - {x: 1.8000293, y: -9.675}
     - - {x: -1.3500302, y: -36.405}
       - {x: -1.3500302, y: -25.155}
       - {x: -27, y: -25.15503}
