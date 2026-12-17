@@ -7,14 +7,9 @@ namespace VirusRescue
     {
         StateMachine stateMachine;
 
-        public Vector2 direction;
-
         [SerializeField] Rigidbody2D rigidbody;
 
         [SerializeField] float moveSpeed = 1.0f;
-        // プレイヤーにのみ距離に補正値をかける
-        [SerializeField] float playerDistanceAverage = 5.0f;
-        [SerializeField] GameObject target;
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
@@ -33,7 +28,6 @@ namespace VirusRescue
                 rigidbody,
                 moveSpeed,
                 transform,
-                target,
                 targets
             );
 

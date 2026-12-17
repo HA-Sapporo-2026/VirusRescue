@@ -4,34 +4,21 @@ namespace VirusRescue
 {
     public class MoveState : IState
     {
-        Rigidbody2D rigidbody;
-        Transform transform;
-        float moveSpeed;
-
-        /// <summary>
-        /// 要救助者の管理をするスクリプト
-        /// (後で新調したスクリプトに変更する)
-        /// </summary>
-        HumanManager humanManager;
-        // プレイヤーにのみ距離に補正値をかける
-        float playerDistanceAverage = 5.0f;
-        GameObject target;
-        // 敵の進行方向
-        Vector2 direction;
+        readonly Rigidbody2D rigidbody;
+        readonly Transform transform;
+        readonly float moveSpeed;
         readonly (GameObject obj, IDamageable damageable)[] targets;
 
         public MoveState(
             Rigidbody2D rigidbody,
             float moveSpeed,
             Transform transform,
-            GameObject target,
             (GameObject obj, IDamageable damageable)[] targets
             )
         {
             this.rigidbody = rigidbody;
             this.moveSpeed = moveSpeed;
             this.transform = transform;
-            this.target = target;
             this.targets = targets;
         }
         public void Enter()
@@ -44,18 +31,19 @@ namespace VirusRescue
         }
         public void Update(StateMachine stateMachine)
         {
-            SetTarget();
+            //SetTarget();
+            GameObject target = FindTarget();
 
             Vector2 enemyPos = transform.position;
             Vector2 targetPos = (Vector2)target.transform.position;
-            direction = (targetPos - enemyPos).normalized;
+            Vector2 direction = (targetPos - enemyPos).normalized;
             rigidbody.linearVelocity = direction * moveSpeed;
             //loopSource.Play();
         }
         /// <summary>
         /// 追うべきターゲットを距離を参照して切り替える関数です。
         /// </summary>
-        void SetTarget()
+        GameObject FindTarget()
         {
             // Enterの中か、もしくはEnemyController.Startとかで
             // シーン上に存在するゲームオブジェクトからIDamageableを継承したコンポーネントを持っている
@@ -67,6 +55,8 @@ namespace VirusRescue
             // 距離を測った際にIDamageable.Priorityを見る
             // 今現在で一番近いIDamageableとGameObjectをローカル変数として持つ
             // それらとループでみているターゲットとの距離、優先度（Priority）を見ます
+
+            GameObject target = null;
             IDamageable minDamageable = null;
             int minDamageableIndex = 0;
             for (int i = 0; i < targets.Length; i++)
@@ -96,6 +86,7 @@ namespace VirusRescue
             }
 
             Debug.Log(target.name);
+            return target;
         }
     }
 }
