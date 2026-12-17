@@ -9,6 +9,8 @@ namespace VirusRescue
         /*[SerializeField]*/public Rescuee[] Rescuees { get; private set; }
         [SerializeField] Rescuee[] variants;
         [SerializeField] Rescuee prefab;
+        // マップのコライダー
+        [SerializeField] CompositeCollider2D mapCollider;
 
         // 種類ごとの要救助者の最大数
         [SerializeField] int maxRescueesPerType;
@@ -143,9 +145,38 @@ namespace VirusRescue
                 }
             }
             // ランダムで座標を決める
-            Vector3 position = new Vector3(UnityEngine.Random.Range(appearRangeMinus[range].x, appearRangePlus[range].x), UnityEngine.Random.Range(appearRangeMinus[range].y, appearRangePlus[range].y), 0);
-            Rescuees[num].gameObject.transform.position = position;
+            //Vector3 position = new Vector3(UnityEngine.Random.Range(appearRangeMinus[range].x, appearRangePlus[range].x), UnityEngine.Random.Range(appearRangeMinus[range].y, appearRangePlus[range].y), 0);
+            //Rescuees[num].gameObject.transform.position = position;
+            Vector2 start = new Vector2(-23.0f, 18.0f);
+            Vector2 end = new Vector2(20.0f, -22.0f);
+
+            Vector2 position = GetRescueeSpawnPosition(start, end);
+            Rescuees[num].gameObject.transform.position = new Vector3(position.x, position.y, 0.0f);
         }
+        public Vector2 GetRescueeSpawnPosition(Vector2 start,Vector2 end)
+        {
+            Vector2 position;
+            Vector2 closest;
+
+            do
+            {
+                // ランダムなx座標とy座標を算出する
+                float x = Random.Range(start.x, end.x);
+                float y = Random.Range(start.y, end.y);
+
+                position = new Vector2(x, y);
+
+                // ランダムなスポーン座標候補から、
+                // マップの当たり判定に一番近い座標を算出する
+                closest = mapCollider.ClosestPoint(position);
+
+                // 2点間の距離が0.01f未満なら当たり判定の中に
+                // スポーンしようとしている為、再度計算をする
+            } while ((closest - position).sqrMagnitude < 0.01f);
+
+            return position;
+        }
+
         // 同時に有効化していられる要救助者の最大数を返す関数
         public int GetMaxCanAppear()
         {

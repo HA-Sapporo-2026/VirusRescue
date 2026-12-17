@@ -64,10 +64,10 @@ namespace VirusRescue
         }
         public void OnRequested(Tent tent)
         {
-            if (tent.IsRescuing || tent.GetRescueeCount() <= 0 || rescuingTent != null) return;
+            if (tent.IsRescuing || tent.RescueeCount <= 0 || rescuingTent != null) return;
             timerGauge = tent.GetGauge();
-            rescueTimer = tent.GetRescueeCount() * timeForOneRescuee;
-            rescueExperience = tent.GetRescueeCount() * experienceForOneRescuee;
+            rescueTimer = tent.RescueeCount * timeForOneRescuee;
+            rescueExperience = tent.RescueeCount * experienceForOneRescuee;
             tent.StartRescue();
             timerGauge.maxValue = rescueTimer;
             timerGauge.value = rescueTimer;

@@ -147,14 +147,31 @@ namespace VirusRescue
         {
             switch (Level)
             {
+                case 3:
+                    GameManager.Instance.IncreaseUnLockCount();
+                    break;
+
                 case 5:
                     // 攻撃力10%上昇
                     AttackMultiplier = 1.1f;
+                    GameManager.Instance.IncreaseUnLockCount();
+                    break;
+
+                case 7:
+                    GameManager.Instance.IncreaseUnLockCount();
+                    break;
+
+                case 9:
+                    GameManager.Instance.IncreaseUnLockCount();
                     break;
 
                 case 10:
                     // 血清所持数が4個に増加
                     Serums = 4;
+                    break;
+
+                case 11:
+                    GameManager.Instance.IncreaseUnLockCount();
                     break;
 
                 case 15:
