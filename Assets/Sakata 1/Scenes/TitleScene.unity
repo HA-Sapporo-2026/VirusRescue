@@ -280,6 +280,7 @@ MonoBehaviour:
     m_Flags: 0
     m_Priority: 0
   selectIndex: 0
+  shiftAllow: 310
 --- !u!1 &131375615
 GameObject:
   m_ObjectHideFlags: 0
@@ -429,7 +430,8 @@ MonoBehaviour:
   noEndReqObj:
   - {fileID: 8917800090887734468}
   - {fileID: 8263171477371296659}
-  - {fileID: 0}
+  endRequestNum: 0
+  showed: 0
 --- !u!4 &166457214
 Transform:
   m_ObjectHideFlags: 0
@@ -1218,6 +1220,7 @@ MonoBehaviour:
     m_Flags: 0
     m_Priority: 0
   selectIndex: 0
+  shiftAllow: 310
 --- !u!1 &1662985114
 GameObject:
   m_ObjectHideFlags: 0

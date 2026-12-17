@@ -17,7 +17,7 @@ public class SoundManager : MonoBehaviour
 
     public float seVolume = 0.5f;
 
-    public float mainVloume = 0.5f;
+    public float mainVolume = 0.5f;
 
 
 
@@ -56,7 +56,7 @@ public class SoundManager : MonoBehaviour
             // 引数で受け取ったクリップを割り当てて再生する
             bgmAudioSources[i].clip = clip;
             // マスター音量とBGM個別音量を掛け合わせて最終音量を設定
-            bgmAudioSources[i].volume = Mathf.Clamp01(mainVloume * bgmVolume);
+            bgmAudioSources[i].volume = Mathf.Clamp01(mainVolume * bgmVolume);
             bgmAudioSources[i].Play();
 
             index = i;
@@ -65,7 +65,7 @@ public class SoundManager : MonoBehaviour
 
     public void PlaySe(AudioClip clip)
     {
-        seAudioSource.volume = Mathf.Clamp01(mainVloume * seVolume);
+        seAudioSource.volume = Mathf.Clamp01(mainVolume * seVolume);
 
         seAudioSource.PlayOneShot(clip);
     }
@@ -74,7 +74,7 @@ public class SoundManager : MonoBehaviour
     {
         for (int i = 0; i < maxBgmSources; i++)
         {
-            bgmAudioSources[i].volume = Mathf.Clamp01(mainVloume * bgmVolume);
+            bgmAudioSources[i].volume = Mathf.Clamp01(mainVolume * bgmVolume);
         }
 
 

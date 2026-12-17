@@ -1,4 +1,3 @@
-using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -8,8 +7,8 @@ public class Button : MonoBehaviour
     Pause pauseManager;
     ResultManager resultManager;
     Fade fade;
-    [SerializeField] NoEndReqObj noEndReq;
-    [SerializeField] StartProcess startProcess;
+    NoEndReqObj noEndReq;
+    StartProcess startProcess;
 
 
     void Awake()
@@ -17,6 +16,8 @@ public class Button : MonoBehaviour
         titleManager = FindAnyObjectByType<TitleManager>();
         pauseManager = FindAnyObjectByType<Pause>();
         resultManager = FindAnyObjectByType<ResultManager>();
+        noEndReq = FindAnyObjectByType<NoEndReqObj>();
+        startProcess = FindAnyObjectByType<StartProcess>();
     }
 
 
@@ -117,7 +118,7 @@ public class Button : MonoBehaviour
 
     public void PauseTitleYes()
     {
-        SceneTransition("TitleScene");
+        SceneTransition(pauseManager.TitleSceneName);
     }
 
     // タイトルへ戻る確認 → NO
@@ -194,11 +195,17 @@ public class Button : MonoBehaviour
 
 
     // START処理
-    public void StartRequest()
+    void StartRequest()
     {
+        Debug.Log("1");
         if (startProcess != null)
         {
+            Debug.Log("2");
             startProcess.StartFade();
+        }
+        else
+        {
+            Debug.Log("startProcessが見つかりません");
         }
     }
 }

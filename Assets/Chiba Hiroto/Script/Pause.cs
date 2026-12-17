@@ -16,14 +16,23 @@ public class Pause : MonoBehaviour
         set { paused = value; }
     }
     [SerializeField] GameObject mainSelect;
-    [SerializeField] string TitleSceneName;
+    [SerializeField] string titleSceneName;
+    public string TitleSceneName
+    {
+        get { return titleSceneName; }
+        //set { titleSceneName = value; }
+    }
+    // 0: メイン画面
+    // 1: リスタート確認画面
+    // 2: タイトル移動確認画面
     [SerializeField] Select[] selects;
-    [SerializeField] NoEndReqObj noEndReq;
+    NoEndReqObj noEndReq;
     public static Pause Instance;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
         Instance = this;
+        noEndReq = FindAnyObjectByType<NoEndReqObj>();
     }
 
     void Start()
@@ -36,7 +45,7 @@ public class Pause : MonoBehaviour
     void Update()
     {
         if (paused)
-        {   
+        {
             // ポーズされていたら
             // ポーズ画面を表示
             if (pauseObj != null)
@@ -63,24 +72,30 @@ public class Pause : MonoBehaviour
                     if (pauseObj[j] != null)
                         pauseObj[j].SetActive(false);
                 }
+                for (int i = 0; i < noEndReq.EndRequestObj.Length; i++)
+                {
+                    if (noEndReq.EndRequestObj[i] != null)
+                    {
+                        noEndReq.EndRequestObj[i].SetActive(false);
+                    }
+                }
+                ChangeSelect(0);
+                if (noEndReq != null)
+                {
+                    noEndReq.EndRequest(false);
+                }
             }
             //screen.SetActive(false);
             level.SetActive(false);
             Time.timeScale = 1.0f;
-
-            // もしEndRequestが表示されていたらPauseButtonを押しても効かないようにする
-            if (!noEndReq.Showed)
-            {
-                Paused = false;
-            }
         }
-
 
 
         //if (PauseButton.IsPressed())
         //{
-        if (PauseButton.WasPressedThisFrame()) { 
-            
+        if (PauseButton.WasPressedThisFrame())
+        {
+
             if (paused)
             {
                 paused = false;
@@ -90,7 +105,8 @@ public class Pause : MonoBehaviour
             {
                 paused = true;
                 return;
-            }}
+            }
+        }
         //}
     }
     public void ChangeSelect(int index)
@@ -102,6 +118,7 @@ public class Pause : MonoBehaviour
         {
             if (selects[i] != null)
             {
+                selects[i].gameObject.SetActive(false);
                 selects[i].enabled = false;
             }
         }

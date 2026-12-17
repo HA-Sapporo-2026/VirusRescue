@@ -1,8 +1,5 @@
-using System;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using static System.TimeZoneInfo;
 
 public class StartProcess : MonoBehaviour
 {
@@ -22,9 +19,9 @@ public class StartProcess : MonoBehaviour
         fade = FindAnyObjectByType<Fade>();
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void StartFade()
     {
+        Debug.Log("3");
         if (fade != null)
         {
             Debug.Log("フェード開始");
@@ -32,6 +29,9 @@ public class StartProcess : MonoBehaviour
             Debug.Log("フェード遷移開始");
             Invoke(nameof(StartTransition), fadeTime);
             Debug.Log("フェード完了");
+        } else
+        {
+            Debug.Log("フェードが見つかりません");
         }
     }
 

@@ -3,8 +3,12 @@ using UnityEngine;
 public class NoEndReqObj : MonoBehaviour
 {
 	[SerializeField] GameObject[] endRequestObj;
+	public GameObject[] EndRequestObj
+    {
+        get { return endRequestObj; }
+    }
 
-	[SerializeField] GameObject[] noEndReqObj;
+    [SerializeField] GameObject[] noEndReqObj;
 
 	[SerializeField] int endRequestNum = 0;
 	public int EndRequestNum
@@ -37,8 +41,12 @@ public class NoEndReqObj : MonoBehaviour
 		}
 	}
 
-	// Toggle all end-request objects on/off and invert noEndReqObj visibility
-	public void EndRequest(bool ifClick)
+    //void Update()
+    //{
+
+    //}
+    // Toggle all end-request objects on/off and invert noEndReqObj visibility
+    public void EndRequest(bool ifClick)
 	{
         if (endRequestObj != null)
 		{
