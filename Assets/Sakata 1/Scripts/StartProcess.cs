@@ -1,3 +1,4 @@
+using System.Globalization;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -5,12 +6,12 @@ public class StartProcess : MonoBehaviour
 {
     Fade fade;
 
-    [SerializeField] string StartSceneName;
+    [SerializeField] string startSceneName;
+    [SerializeField] string titleSceneName;
     [SerializeField] float fadeTime;
-    
-    public int FadeTime
+    public float FadeTime
     {
-        get { return (int)fadeTime; }
+        get { return fadeTime; }
     }
     [SerializeField] float transitionTime;
 
@@ -21,13 +22,11 @@ public class StartProcess : MonoBehaviour
 
     public void StartFade()
     {
-        Debug.Log("3");
         if (fade != null)
         {
             Debug.Log("フェード開始");
-            fade.FadeIn(fadeTime);
+            fade.FadeIn(fadeTime, SceneTransitionToStart);
             Debug.Log("フェード遷移開始");
-            Invoke(nameof(StartTransition), fadeTime);
             Debug.Log("フェード完了");
         } else
         {
@@ -35,15 +34,26 @@ public class StartProcess : MonoBehaviour
         }
     }
 
-    void StartTransition()
+    void SceneTransitionToStart()
+    {
+        SceneManager.LoadScene(startSceneName);
+    }
+    public void TitleFade()
     {
         if (fade != null)
         {
-            Invoke(nameof(SceneTransitionToStart), transitionTime);
+            Debug.Log("フェード開始");
+            fade.FadeIn(fadeTime, SceneTransitionToTitle);
+            Debug.Log("フェード遷移開始");
+            Debug.Log("フェード完了");
+        }
+        else
+        {
+            Debug.Log("フェードが見つかりません");
         }
     }
-    void SceneTransitionToStart()
+    void SceneTransitionToTitle()
     {
-        SceneManager.LoadScene(/*StartSceneName*/"Chiba Hiroto");
+        SceneManager.LoadScene(titleSceneName);
     }
 }

@@ -16,11 +16,6 @@ public class NoEndReqObj : MonoBehaviour
 		get { return endRequestNum; }
 	}
 	[SerializeField] bool showed = false;
-	public bool Showed
-    {
-        get { return showed; }
-        set { showed = value; }
-    }
 
     void Start()
 	{

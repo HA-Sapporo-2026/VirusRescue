@@ -49,12 +49,12 @@ public class Fade : MonoBehaviour
 
 	IEnumerator FadeoutCoroutine (float time, System.Action action)
 	{
-		float endTime = Time.timeSinceLevelLoad + time * (cutoutRange);
+		float endTime = Time.unscaledTime + time * (cutoutRange);
 
 		var endFrame = new WaitForEndOfFrame ();
 
-		while (Time.timeSinceLevelLoad <= endTime) {
-			cutoutRange = (endTime - Time.timeSinceLevelLoad) / time;
+		while (Time.unscaledTime <= endTime) {
+			cutoutRange = (endTime - Time.unscaledTime) / time;
 			fade.Range = cutoutRange;
 			yield return endFrame;
 		}
@@ -68,12 +68,12 @@ public class Fade : MonoBehaviour
 
 	IEnumerator FadeinCoroutine (float time, System.Action action)
 	{
-		float endTime = Time.timeSinceLevelLoad + time * (1 - cutoutRange);
+		float endTime = Time.unscaledTime + time * (1 - cutoutRange);
 		
 		var endFrame = new WaitForEndOfFrame ();
 
-		while (Time.timeSinceLevelLoad <= endTime) {
-			cutoutRange = 1 - ((endTime - Time.timeSinceLevelLoad) / time);
+		while (Time.unscaledTime <= endTime) {
+			cutoutRange = 1 - ((endTime - Time.unscaledTime) / time);
 			fade.Range = cutoutRange;
 			yield return endFrame;
 		}

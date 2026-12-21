@@ -1149,7 +1149,6 @@ MonoBehaviour:
   level: {fileID: 1520491899}
   paused: 0
   mainSelect: {fileID: 1036429895}
-  titleSceneName: 
   selects:
   - {fileID: 1036429897}
   - {fileID: 636971522}
@@ -2656,11 +2655,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 22424616, guid: 53c22e1773be7f84aad8ed8b7b58fa6e, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 1920
       objectReference: {fileID: 0}
     - target: {fileID: 22424616, guid: 53c22e1773be7f84aad8ed8b7b58fa6e, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0
+      value: 1080
+      objectReference: {fileID: 0}
+    - target: {fileID: 22424616, guid: 53c22e1773be7f84aad8ed8b7b58fa6e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 22424616, guid: 53c22e1773be7f84aad8ed8b7b58fa6e, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 22424616, guid: 53c22e1773be7f84aad8ed8b7b58fa6e, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 22424616, guid: 53c22e1773be7f84aad8ed8b7b58fa6e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2780,7 +2791,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f3e414037d9eba4cbd7f1dd20522bb3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StartProcess
-  StartSceneName: Chiba Hiroto
+  startSceneName: Chiba Hiroto
+  titleSceneName: TitleScene
   fadeTime: 1
   transitionTime: 0.5
 --- !u!4 &2096489533

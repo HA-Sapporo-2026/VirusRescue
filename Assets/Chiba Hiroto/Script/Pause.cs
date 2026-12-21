@@ -16,12 +16,7 @@ public class Pause : MonoBehaviour
         set { paused = value; }
     }
     [SerializeField] GameObject mainSelect;
-    [SerializeField] string titleSceneName;
-    public string TitleSceneName
-    {
-        get { return titleSceneName; }
-        //set { titleSceneName = value; }
-    }
+
     // 0: メイン画面
     // 1: リスタート確認画面
     // 2: タイトル移動確認画面

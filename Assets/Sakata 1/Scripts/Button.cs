@@ -118,7 +118,7 @@ public class Button : MonoBehaviour
 
     public void PauseTitleYes()
     {
-        SceneTransition(pauseManager.TitleSceneName);
+        TitleRequest();
     }
     // タイトルへ戻る確認 → NO
     public void PauseTitleNo()
@@ -154,12 +154,7 @@ public class Button : MonoBehaviour
     // タイトルへ戻る → YES
     public void ResultTitleYes()
     {
-        if (fade != null && startProcess != null)
-        {
-            fade.FadeIn(startProcess.FadeTime); 
-        }
-
-        SceneTransition("TitleScene");
+        TitleRequest();
     }
 
     // タイトルへ戻る → NO
@@ -196,11 +191,20 @@ public class Button : MonoBehaviour
     // START処理
     void StartRequest()
     {
-        Debug.Log("1");
         if (startProcess != null)
         {
-            Debug.Log("2");
             startProcess.StartFade();
+        }
+        else
+        {
+            Debug.Log("startProcessが見つかりません");
+        }
+    }
+    void TitleRequest()
+    {
+        if (startProcess != null)
+        {
+            startProcess.TitleFade();
         }
         else
         {
