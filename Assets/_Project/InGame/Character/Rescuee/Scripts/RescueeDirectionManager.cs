@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 namespace VirusRescue
@@ -31,6 +30,7 @@ namespace VirusRescue
                 // 要救助者オブジェクトを非アクティブにする
                 direction[j].gameObject.SetActive(false);
             }
+            activeRescuees = new HashSet<Rescuee>(){};
         }
         // 方角を示すべき要救助者を検索する関数
         public void GetTarget()
@@ -38,26 +38,21 @@ namespace VirusRescue
             int directionIndex = 0;
             for (int i = 0; i < direction.Length; i++)
             {
-                // プレハブが無効だったら、そこに方角を示すべき要救助者を格納する
+                //プレハブが無効だったら、そこに方角を示すべき要救助者を格納する
                 if (!direction[i].gameObject.activeInHierarchy)
                 {
                     directionIndex = i;
                     break;
                 }
             }
-
+            RescueeManager.Instance.GetActiveRescuees(activeRescuees);
             foreach (Rescuee rescuee in activeRescuees)
             {
                 direction[directionIndex].gameObject.SetActive(true);
                 // HashSetの変数からGameObjectを取り出す方法が必要
                 direction[directionIndex].SetTarget(rescuee.gameObject);
                 // 別のfor文で呼ぶ必要があるかもしれない。
-                RescueeManager.Instance.Targeted(i);
-            }
-
-            for (int i = 0; i < activeRescuees.Count(); i++)
-            {
-                
+                RescueeManager.Instance.Targeted(rescuee.GetComponentIndex());
             }
         }
     }

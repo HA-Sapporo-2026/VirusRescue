@@ -75,10 +75,6 @@ namespace VirusRescue
                 // スポーンしていない敵が見つかったので
                 // 敵をアクティブ状態にする
 
-                Vector2 direction = new Vector2(
-               UnityEngine.Random.Range(-1.0f, 1.0f),
-               UnityEngine.Random.Range(-0.4f, -1.0f));
-
                 //// スポーンするＸ座標が画面端だった場合
                 //if (Mathf.Abs(position.x) > 3.0f)
                 //{
@@ -90,7 +86,6 @@ namespace VirusRescue
                 //}
 
                 enemies[index].transform.position = position;
-                enemies[index].direction = direction;
                 enemies[index].gameObject.SetActive(true);
                 break;
             }

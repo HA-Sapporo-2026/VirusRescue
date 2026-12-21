@@ -5,14 +5,13 @@ namespace VirusRescue
 {
     public class RescueeManager : SingletonMonoBehaviour<RescueeManager>
     {
+        // プレハブの生存者のクローンを入れるオブジェクトプール
         [SerializeField] Rescuee[] rescuees;
+        // 生存者のプレハブを全種類入れておくための配列
         [SerializeField] Rescuee[] variants;
-        [SerializeField] Rescuee prefab;
 
         // 種類ごとの要救助者の最大数
         [SerializeField] int maxRescueesPerType;
-        // 要救助者のスプライトの種類数
-        [SerializeField] int rescueesTypeNum;
         // 要救助者がマップに現れるまでのタイマー変数
         [SerializeField] float appearTimer;
         [SerializeField] float appearTime;
@@ -39,11 +38,11 @@ namespace VirusRescue
         void Start()
         {
             // 指定された最大人数分の配列を生成する
-            rescuees = new Rescuee[maxRescueesPerType * rescueesTypeNum];
+            rescuees = new Rescuee[maxRescueesPerType * variants.Length];
 
-            for (int i = 0; i < rescueesTypeNum; i++)
+            for (int i = 0; i < variants.Length; i++)
             {
-                prefab = variants[i];
+                Rescuee prefab = variants[i];
                 for (int j = 0; j < maxRescueesPerType; j++)
                 {
                     int index = j + (i * maxRescueesPerType);
@@ -51,7 +50,7 @@ namespace VirusRescue
                     rescuees[index].gameObject.SetActive(false);
                 }
             }
-            rangeDontSelect = new bool[maxRescueesPerType * rescueesTypeNum];
+            rangeDontSelect = new bool[maxRescueesPerType * variants.Length];
             appearTimer = appearTime;
         }
         // Update is called once per frame
@@ -100,19 +99,20 @@ namespace VirusRescue
                     // 生成される確率のチェック
                     if (per >= 100 - appearProbability)
                     {
-                        int rescueesAppeared = 0;
+                        int appeared = 0;
                         // 生成可能な要救助者を検索
                         for (int i = 0; i < rescuees.Length; i++)
                         {
                             if (!rescuees[i].gameObject.activeInHierarchy)
                             {
-                                //int index = UnityEngine.Random.range(0, activeRescuees.Length);
+                                //int index = UnityEngine.Random.Range(0, variants.Length) * maxRescueesPerType;
                                 PositionSearch(i);
-                                rescueesAppeared++;
+                                appeared++;
+                                appearedRescuee++;
                                 rescuees[i].gameObject.SetActive(true);
                             }
                             // 1度に出てくる要救助者の数を超えたら、ループを抜ける
-                            if (rescueesAppeared >= rescueesAppearNum)
+                            if (appearedRescuee >= maxRescueesCanAppear || appeared >= rescueesAppearNum)
                             {
                                 break;
                             }
@@ -163,15 +163,17 @@ namespace VirusRescue
         public void GetActiveRescuees(HashSet<Rescuee> activeRescuees)
         {
             activeRescuees.Clear();
-            
-            for(int i = 0; i < maxRescueesPerType * variants.Length; i++)
+            for (int i = 0; i < rescuees.Length; i++)
             {
-                if (rescuees[i].gameObject.activeInHierarchy &&
-                    rescuees[i].IsTargeted)
+                if (rescuees[i] != null && rescuees[i].gameObject.activeInHierarchy)
                 {
                     activeRescuees.Add(rescuees[i]);
                 }
             }
+        }
+        public Rescuee GetRescuee (int num)
+        {
+            return rescuees[num];
         }
     }
 }
