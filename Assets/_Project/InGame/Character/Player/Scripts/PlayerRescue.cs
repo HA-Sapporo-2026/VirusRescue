@@ -3,16 +3,24 @@ using UnityEngine.InputSystem;
 
 namespace VirusRescue
 {
+    [RequireComponent (typeof (VirusRescue.PlayerStatus))] 
+    
     public class PlayerRescue : MonoBehaviour
     {
         // 一度に助けられる生存者
         [SerializeField] int rescuedCount = 5;
         [SerializeField] InputActionReference interactActionRef;
+        [SerializeField] int oneRescueExperience = 200;
         Tent currentTent;
+        VirusRescue.PlayerStatus playerStatus;
         // 今助けている生存者(プレイヤーが触れた生存者)
         int currentRescuedCount = 0;
         bool canRescue = false;
 
+        private void Awake()
+        {
+            playerStatus = GetComponent<VirusRescue.PlayerStatus>();  
+        }
         private void OnEnable()
         {
             interactActionRef.action.Enable();
@@ -42,6 +50,7 @@ namespace VirusRescue
         private void OnTriggerEnter2D(Collider2D collision)
         {
             // 触れたのが救助者なら
+
             if(collision.TryGetComponent<VirusRescue.Rescuee>(out _))
             {
                 // 助けられる人数に到達していなければ助けることができる
@@ -66,6 +75,9 @@ namespace VirusRescue
                 canRescue = true;
                 currentTent = tent;
                 tent.PlusRescuee(currentRescuedCount);
+                // 経験値を入れる
+                playerStatus.IncreaseExperience(currentRescuedCount * oneRescueExperience);
+                Debug.Log(playerStatus.Level);
                 currentRescuedCount = 0;
                 Debug.Log($"助けている人数:{currentRescuedCount}");
             }
