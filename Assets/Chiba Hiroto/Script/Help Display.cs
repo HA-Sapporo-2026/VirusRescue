@@ -18,7 +18,7 @@ public class HelpDisplay : MonoBehaviour
 
     public float DisplayDistance = 10;
     public SpriteRenderer spriteRenderer;
-    public HelpDisplayManager manager;
+    //public HelpDisplayManager manager;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -30,7 +30,7 @@ public class HelpDisplay : MonoBehaviour
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
         player = GameObject.FindWithTag("Player");
-        manager = FindAnyObjectByType<HelpDisplayManager>();
+        //manager = FindAnyObjectByType<HelpDisplayManager>();
     }
     // Update is called once per frame
     void Update()
@@ -47,7 +47,7 @@ public class HelpDisplay : MonoBehaviour
         }
         if (!isTarget)
         {
-            manager.GetDisplay();
+            //manager.GetDisplay();
         }
         if (targetHuman == null || player == null) return;
         // ここで一定距離離れたら表示を消したい

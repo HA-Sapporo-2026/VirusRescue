@@ -1,6 +1,5 @@
-using System;
+using System.Collections.Generic;
 using UnityEngine;
-using VirusRescue;
 
 namespace VirusRescue
 {
@@ -12,8 +11,9 @@ namespace VirusRescue
 
         // 表示されるマーク
         [SerializeField] RescueeDirection directionPrefab;
+        [SerializeField] HashSet<Rescuee> activeRescuees;
 
-        public RescueeDirection[] direction;
+        [SerializeField] RescueeDirection[] direction;
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Start()
@@ -30,6 +30,7 @@ namespace VirusRescue
                 // 要救助者オブジェクトを非アクティブにする
                 direction[j].gameObject.SetActive(false);
             }
+            activeRescuees = new HashSet<Rescuee>(){};
         }
         // 方角を示すべき要救助者を検索する関数
         public void GetTarget()
@@ -37,25 +38,23 @@ namespace VirusRescue
             int directionIndex = 0;
             for (int i = 0; i < direction.Length; i++)
             {
-                // プレハブが無効だったら、そこに方角を示すべき要救助者を格納する
+                //プレハブが無効だったら、そこに方角を示すべき要救助者を格納する
                 if (!direction[i].gameObject.activeInHierarchy)
                 {
                     directionIndex = i;
                     break;
                 }
             }
-            for (int i = 0; i < RescueeManager.Instance.GetMaxCanAppear(); i++)
+            RescueeManager.Instance.GetActiveRescuees(activeRescuees);
+            foreach (Rescuee rescuee in activeRescuees)
             {
-                if (RescueeManager.Instance.Rescuees[i] != null)
+                if (!rescuee.IsTargeted)
                 {
-                    // 要救助者が有効で、かつまだ方角を示されていなければ、方角を示す
-                    if (RescueeManager.Instance.Rescuees[i].gameObject.activeInHierarchy
-                            && !RescueeManager.Instance.Rescuees[i].IsTargeted)
-                    {
-                        direction[directionIndex].gameObject.SetActive(true);
-                        direction[directionIndex].SetTarget(RescueeManager.Instance.Rescuees[i].gameObject);
-                        RescueeManager.Instance.Targeted(i);
-                    }
+                    direction[directionIndex].gameObject.SetActive(true);
+                    // HashSetの変数からGameObjectを取り出す方法が必要
+                    direction[directionIndex].SetTarget(rescuee.gameObject);
+                    // 別のfor文で呼ぶ必要があるかもしれない。
+                    RescueeManager.Instance.Targeted(rescuee/*.GetComponentIndex()*/);
                 }
             }
         }
