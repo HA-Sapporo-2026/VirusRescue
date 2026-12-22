@@ -26,7 +26,7 @@ public class Goal : MonoBehaviour
     void Start()
     {
         HumanManager = GameObject.FindAnyObjectByType<HumanManager>();
-        PlayerCollider = GameObject.FindAnyObjectByType<PlayerStatus>().GetComponent<Collider2D>();
+        //PlayerCollider = GameObject.FindAnyObjectByType<PlayerStatus>().GetComponent<Collider2D>();
         HeliCollider = Heli.GetComponent<Collider2D>();
         timer = time;
         once = false;
