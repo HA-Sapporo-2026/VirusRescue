@@ -152,9 +152,13 @@ namespace VirusRescue
         }
         // 指定された要救助者がすでに方角を示されているとする関数
         // ※　プレイヤー、エネミーには影響しません。
-        public void Targeted(int num)
+        //public void Targeted(int num)
+        //{
+        //    rescuees[num].OnTargeted();
+        //}
+        public void Targeted(Rescuee rescuee)
         {
-            rescuees[num].OnTargeted();
+            rescuee.OnTargeted();
         }
         public void PlusRangeCanSelect()
         {

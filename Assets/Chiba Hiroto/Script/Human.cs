@@ -11,7 +11,7 @@ public class Human : MonoBehaviour
     // プレイヤーに連れていかれているかどうか
     public bool isEscorted = false;
 
-    public HelpDisplayManager helpDisplayManager;
+    //public HelpDisplayManager helpDisplayManager;
 
     public HumanManager humanManager;
 
@@ -45,8 +45,8 @@ public class Human : MonoBehaviour
         player = GameObject.FindWithTag("Player");
         pl_col = player.GetComponent<Collider2D>();
         humanManager = FindAnyObjectByType<HumanManager>();
-        helpDisplayManager = FindAnyObjectByType<HelpDisplayManager>();
-        helpDisplayManager.GetDisplay();
+        //helpDisplayManager = FindAnyObjectByType<HelpDisplayManager>();
+        //helpDisplayManager.GetDisplay();
         infectTimer = Random.Range(infectTimeSmallest,infectTimeBiggest);
         CallTimer = Random.Range(1f, 3f);
     }
@@ -64,7 +64,7 @@ public class Human : MonoBehaviour
         if (pause.Paused) return;
         if (!isTargeted)
         {
-            helpDisplayManager.GetDisplay();
+            //helpDisplayManager.GetDisplay();
         }
         if (Vector2.Distance(player.transform.position, transform.position) != 0)
         {

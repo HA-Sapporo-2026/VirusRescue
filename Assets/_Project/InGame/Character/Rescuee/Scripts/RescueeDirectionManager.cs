@@ -48,11 +48,14 @@ namespace VirusRescue
             RescueeManager.Instance.GetActiveRescuees(activeRescuees);
             foreach (Rescuee rescuee in activeRescuees)
             {
-                direction[directionIndex].gameObject.SetActive(true);
-                // HashSetの変数からGameObjectを取り出す方法が必要
-                direction[directionIndex].SetTarget(rescuee.gameObject);
-                // 別のfor文で呼ぶ必要があるかもしれない。
-                RescueeManager.Instance.Targeted(rescuee.GetComponentIndex());
+                if (!rescuee.IsTargeted)
+                {
+                    direction[directionIndex].gameObject.SetActive(true);
+                    // HashSetの変数からGameObjectを取り出す方法が必要
+                    direction[directionIndex].SetTarget(rescuee.gameObject);
+                    // 別のfor文で呼ぶ必要があるかもしれない。
+                    RescueeManager.Instance.Targeted(rescuee/*.GetComponentIndex()*/);
+                }
             }
         }
     }
