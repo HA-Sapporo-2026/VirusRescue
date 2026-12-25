@@ -34,7 +34,7 @@ public class HumanManager : MonoBehaviour
 
     public Vector2[] HumanPositionRangeMinus;
 
-    public PlayerStatus playerStatus;
+    //public PlayerStatus playerStatus;
     public GameObject player;
 
     public int RangeCanSelect;
@@ -49,7 +49,7 @@ public class HumanManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        playerStatus = FindAnyObjectByType<PlayerStatus>();
+        //playerStatus = FindAnyObjectByType<PlayerStatus>();
         player = GameObject.FindWithTag("Player");
         mainCamera = FindAnyObjectByType<Camera>();
 
@@ -111,22 +111,22 @@ public class HumanManager : MonoBehaviour
 
             if (HumanCount <= 0)
             {
-                if (playerStatus.playerLevel >= 7)
-                {
-                    RangeCanSelect = 5;
-                }
-                else if (playerStatus.playerLevel >= 5)
-                {
-                    RangeCanSelect = 4;
-                }
-                else if (playerStatus.playerLevel >= 3)
-                {
-                    RangeCanSelect = 3;
-                }
-                else
-                {
-                    RangeCanSelect = 2;
-                }
+                //if (playerStatus.playerLevel >= 7)
+                //{
+                //    RangeCanSelect = 5;
+                //}
+                //else if (playerStatus.playerLevel >= 5)
+                //{
+                //    RangeCanSelect = 4;
+                //}
+                //else if (playerStatus.playerLevel >= 3)
+                //{
+                //    RangeCanSelect = 3;
+                //}
+                //else
+                //{
+                //    RangeCanSelect = 2;
+                //}
                 float Per/*UnityEngine.Random.Range(0, 100f)*/;
                 Per = UnityEngine.Random.Range(0, 100f);
                 int k = 1;
@@ -159,10 +159,10 @@ public class HumanManager : MonoBehaviour
                         for (int f = 0; f < RangeCanSelect; f++)
                         {
                             RangeDontSelect[f] = false;
-                            if (playerStatus.gameObject.transform.position.x! >= HumanPositionRangePlus[f].x && playerStatus.gameObject.transform.position.x! <= HumanPositionRangeMinus[f].x && playerStatus.gameObject.transform.position.y! >= HumanPositionRangePlus[f].y && playerStatus.gameObject.transform.position.y! <= HumanPositionRangeMinus[f].y)
-                            {
-                                RangeDontSelect[f] = true;
-                            }
+                            //if (playerStatus.gameObject.transform.position.x! >= HumanPositionRangePlus[f].x && playerStatus.gameObject.transform.position.x! <= HumanPositionRangeMinus[f].x && playerStatus.gameObject.transform.position.y! >= HumanPositionRangePlus[f].y && playerStatus.gameObject.transform.position.y! <= HumanPositionRangeMinus[f].y)
+                            //{
+                            //    RangeDontSelect[f] = true;
+                            //}
                         }
 
                         if (Vector3.Distance(/*human[k].gameObject.transform.*/position, player/*Status.gameObject*/.transform.position) <= SpawnLimitDistance + i)
