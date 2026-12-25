@@ -4,19 +4,21 @@ using UnityEngine.InputSystem;
 public class Select : MonoBehaviour
 {
     // 選択するButton
-    public UnityEngine.UI.Button[] buttons;
+    [SerializeField] UnityEngine.UI.Button[] buttons;
 
     // 選択中の矢印
-    public RectTransform arrow;
+    [SerializeField] RectTransform arrow;
 
     // 上下移動用Input
-    public InputAction selectMoveAction;
+    [SerializeField] InputAction selectMoveAction;
 
     // 決定用Input
-    public InputAction decisionAction;
+    [SerializeField] InputAction decisionAction;
 
     // 現在選択しているButton番号
-    public int selectIndex = 0;
+    [SerializeField] int selectIndex = 0;
+
+    [SerializeField] float shiftAllow = 310.0f;
 
     // 決定入力の連続実行防止
     bool decisionLock = true;
@@ -167,8 +169,8 @@ public class Select : MonoBehaviour
         Vector3 pos = buttons[selectIndex].transform.position;
 
         arrow.position = new Vector3(
-            pos.x - 250f,
-            pos.y,
+            pos.x - shiftAllow,
+            pos.y - 5.0f,
             arrow.position.z
         );
     }

@@ -4,19 +4,20 @@ using UnityEngine.SceneManagement;
 public class Button : MonoBehaviour
 {
     TitleManager titleManager;
-    PauseManager pauseManager;
+    Pause pauseManager;
     ResultManager resultManager;
-
-    public NoEndReqObj noEndReq;
     Fade fade;
-    public StartProcess startProcess;
+    NoEndReqObj noEndReq;
+    StartProcess startProcess;
 
 
     void Awake()
     {
         titleManager = FindAnyObjectByType<TitleManager>();
-        pauseManager = FindAnyObjectByType<PauseManager>();
+        pauseManager = FindAnyObjectByType<Pause>();
         resultManager = FindAnyObjectByType<ResultManager>();
+        noEndReq = FindAnyObjectByType<NoEndReqObj>();
+        startProcess = FindAnyObjectByType<StartProcess>();
     }
 
 
@@ -37,7 +38,6 @@ public class Button : MonoBehaviour
         {
             noEndReq.EndRequest(true, 0);
         }
-
         if (titleManager != null)
         {
             titleManager.ChangeSelect(1);
@@ -57,7 +57,6 @@ public class Button : MonoBehaviour
         {
             noEndReq.EndRequest(false);
         }
-
         if (titleManager != null)
         {
             titleManager.ChangeSelect(0);
@@ -69,6 +68,10 @@ public class Button : MonoBehaviour
     // PauseScene
     // =========================
 
+    public void PauseContinue()
+    {
+        pauseManager.Paused = false;
+    }
     // リスタート確認画面を表示
     public void PauseRestartRequest()
     {
@@ -76,7 +79,6 @@ public class Button : MonoBehaviour
         {
             noEndReq.EndRequest(true, 0);
         }
-
         if (pauseManager != null)
         {
             pauseManager.ChangeSelect(1);
@@ -86,7 +88,7 @@ public class Button : MonoBehaviour
     // リスタート確認 → YES
     public void PauseRestartYes()
     {
-        // 必要なリスタート処理
+        StartRequest();
     }
 
     // リスタート確認 → NO
@@ -96,7 +98,6 @@ public class Button : MonoBehaviour
         {
             noEndReq.EndRequest(false);
         }
-
         if (pauseManager != null)
         {
             pauseManager.ChangeSelect(0);
@@ -109,7 +110,6 @@ public class Button : MonoBehaviour
         {
             noEndReq.EndRequest(true, 1);
         }
-
         if (pauseManager != null)
         {
             pauseManager.ChangeSelect(2);
@@ -118,9 +118,8 @@ public class Button : MonoBehaviour
 
     public void PauseTitleYes()
     {
-        SceneTransition("TitleScene");
+        TitleRequest();
     }
-
     // タイトルへ戻る確認 → NO
     public void PauseTitleNo()
     {
@@ -128,7 +127,6 @@ public class Button : MonoBehaviour
         {
             noEndReq.EndRequest(false);
         }
-
         if (pauseManager != null)
         {
             pauseManager.ChangeSelect(0);
@@ -147,7 +145,6 @@ public class Button : MonoBehaviour
         {
             noEndReq.EndRequest(true, 0);
         }
-
         if (resultManager != null)
         {
             resultManager.ChangeSelect(1);
@@ -157,22 +154,12 @@ public class Button : MonoBehaviour
     // タイトルへ戻る → YES
     public void ResultTitleYes()
     {
-        if (fade != null && startProcess != null)
-        {
-            fade.FadeIn(startProcess.fadeTime);
-        }
-
-        SceneTransition("TitleScene");
+        TitleRequest();
     }
 
     // タイトルへ戻る → NO
     public void ResultTitleNo()
     {
-        if (noEndReq != null)
-        {
-            noEndReq.EndRequest(false);
-        }
-
         if (resultManager != null)
         {
             resultManager.ChangeSelect(0);
@@ -202,11 +189,26 @@ public class Button : MonoBehaviour
 
 
     // START処理
-    public void StartRequest()
+    void StartRequest()
     {
         if (startProcess != null)
         {
             startProcess.StartFade();
+        }
+        else
+        {
+            Debug.Log("startProcessが見つかりません");
+        }
+    }
+    void TitleRequest()
+    {
+        if (startProcess != null)
+        {
+            startProcess.TitleFade();
+        }
+        else
+        {
+            Debug.Log("startProcessが見つかりません");
         }
     }
 }

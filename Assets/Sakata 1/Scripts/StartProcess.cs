@@ -1,42 +1,59 @@
-using System;
-using Unity.VisualScripting;
+using System.Globalization;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using static System.TimeZoneInfo;
 
 public class StartProcess : MonoBehaviour
 {
     Fade fade;
 
-    public string StartSceneName;
-
-    public float fadeTime;
-    public float transitionTime;
+    [SerializeField] string startSceneName;
+    [SerializeField] string titleSceneName;
+    [SerializeField] float fadeTime;
+    public float FadeTime
+    {
+        get { return fadeTime; }
+    }
+    [SerializeField] float transitionTime;
 
     void Start()
     {
         fade = FindAnyObjectByType<Fade>();
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void StartFade()
     {
         if (fade != null)
         {
-            fade.FadeIn(fadeTime);
-            Invoke(nameof(StartTransition), fadeTime);
+            Debug.Log("フェード開始");
+            fade.FadeIn(fadeTime, SceneTransitionToStart);
+            Debug.Log("フェード遷移開始");
+            Debug.Log("フェード完了");
+        } else
+        {
+            Debug.Log("フェードが見つかりません");
         }
     }
 
-    void StartTransition()
+    void SceneTransitionToStart()
+    {
+        SceneManager.LoadScene(startSceneName);
+    }
+    public void TitleFade()
     {
         if (fade != null)
         {
-            Invoke(nameof(SceneTransitionToStart), transitionTime);
+            Debug.Log("フェード開始");
+            fade.FadeIn(fadeTime, SceneTransitionToTitle);
+            Debug.Log("フェード遷移開始");
+            Debug.Log("フェード完了");
+        }
+        else
+        {
+            Debug.Log("フェードが見つかりません");
         }
     }
-    void SceneTransitionToStart()
+    void SceneTransitionToTitle()
     {
-        SceneManager.LoadScene(/*StartSceneName*/"Chiba Hiroto");
+        SceneManager.LoadScene(titleSceneName);
     }
 }
